@@ -1,0 +1,6 @@
+CiId,Host,OS,Owner,Management
+CI-15001,SRV-W1,Windows Server 2022,gray.s@northwind.example,Managed by policy
+CI-15002,SRV-W2,Windows Server 2022,gray.s@northwind.example,Managed by policy
+CI-15003,SRV-W3,Windows Server 2022,gray.s@northwind.example,Template-managed (cloud image template; Slate cloud owns the template)
+CI-15004,SRV-LNX1,Ubuntu 24.04,parker.j@northwind.example,Managed by configuration
+CI-15005,SRV-LNX2,Ubuntu 24.04,parker.j@northwind.example,Managed by configuration

@@ -1,0 +1,4 @@
+RecordId,Time,Object,Event
+NE-1,2026-11-18T00:40:48Z,rt-spoke3,Route 0.0.0.0/0 next hop Internet added by devon.r@northwind.example
+NE-2,2026-11-18T05:00:00Z,NW-IDPS-01,Firmware 7.1 to 7.2 applied (CR-1)
+NE-3,2026-11-18T05:06:00Z,NW-IDPS-01,Inspection resumed on hub paths

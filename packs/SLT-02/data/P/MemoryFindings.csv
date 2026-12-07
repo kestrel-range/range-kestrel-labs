@@ -1,0 +1,4 @@
+FindingId,Host,Process,Pid,Finding,Indicator
+MEM-1,WS-04,powershell.exe,4120,Injected thread; beacon configuration in memory,203.0.113.47
+MEM-2,WS-04,rundll32.exe,5200,Handle to lsass.exe with read access,
+MEM-3,DISPATCH-01,svchost.exe,880,No finding,

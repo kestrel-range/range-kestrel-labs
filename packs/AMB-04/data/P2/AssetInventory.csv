@@ -1,0 +1,10 @@
+AssetId,Host,FunctionId
+AS-01,dispatch.northwind.example,BF-01
+AS-02,track.northwind.example,BF-01
+AS-03,crm.northwind.example,BF-02
+AS-04,pay.northwind.example,BF-03
+AS-05,tgw.northwind.example,BF-04
+AS-06,hr.northwind.example,BF-05
+AS-07,mail.northwind.example,BF-05
+AS-08,demo-kiosk-01,
+AS-09,lab-printer-02,

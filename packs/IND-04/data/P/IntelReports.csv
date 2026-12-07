@@ -1,0 +1,4 @@
+IntelId,Summary,Technique1,Technique2
+INTEL-1,"Salt Marten uses certutil to download second-stage tools, then creates scheduled tasks for persistence",T1105,T1053.005
+INTEL-2,Salt Marten logs in with stolen credentials from foreign addresses before moving,T1078,
+INTEL-3,Unrelated ransomware report about backup deletion,T1490,

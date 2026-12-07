@@ -1,0 +1,8 @@
+CiId,Name,Class,FunctionId,Owner,Criticality,Dependencies
+CI-13001,dispatch.northwind.example,Application,BF-01,quinn.h@northwind.example,Critical,CI-13008
+CI-13008,track.northwind.example,Web service,BF-01,quinn.h@northwind.example,High,CI-13001
+CI-13002,crm.northwind.example,Application,BF-02,ellis.p@northwind.example,High,IN-1
+CI-13003,pay.northwind.example,Web service,BF-03,jules.n@northwind.example,Critical,IN-3
+CI-13006,tgw.northwind.example (telematics gateway),Network device,BF-04,blake.m@northwind.example,High,IN-5
+CI-13004,hr.northwind.example,Application,BF-05,avery.k@northwind.example,Medium,IN-4
+CI-13005,mail.northwind.example,Service,BF-05,avery.k@northwind.example,High,

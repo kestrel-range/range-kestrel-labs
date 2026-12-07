@@ -1,0 +1,32 @@
+{
+ "scope_statement": [
+  {
+   "asset_group": "TODO",
+   "assets": [
+    "TODO"
+   ],
+   "impact": "TODO"
+  }
+ ],
+ "external_inventory": [
+  {
+   "host": "TODO",
+   "address": "TODO",
+   "in_inventory": "TODO"
+  }
+ ],
+ "expired_certificates": [
+  "TODO"
+ ],
+ "internal_identity_cloud": [
+  {
+   "kind": "TODO",
+   "name": "TODO",
+   "issue": "TODO"
+  }
+ ],
+ "discrepancies": [
+  "TODO"
+ ],
+ "time_spent_minutes": "TODO"
+}

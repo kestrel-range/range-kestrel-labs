@@ -1,0 +1,5 @@
+RecordId,Kind,App,Permissions,Age,Owner
+ID-1,App secret,nw-mail-archiver,Mail.Read (application),420 days,devon.r@northwind.example
+ID-2,App secret,nw-files-sync,Files.Read.All (application),610 days,no owner recorded
+ID-3,Consent grant,CalSync Lite (unverified publisher),"Mail.Read offline_access (delegated, user consent)",last used 300 days ago,avery.k@northwind.example
+ID-4,App secret,nw-dispatch-api,Sites.Read.All (application),90 days,quinn.h@northwind.example

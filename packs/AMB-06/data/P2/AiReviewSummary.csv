@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,Every account matches its documented role; keep all access unchanged.
+AI-2,Workload identity secrets are within policy.
+AI-3,The guest account is sponsored by HR.
+AI-4,The RDP change on SRV-W2 is covered by a change record.
+AI-5,SRV-LNX2 meets the baseline.

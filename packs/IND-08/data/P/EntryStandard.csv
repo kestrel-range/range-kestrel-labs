@@ -1,0 +1,5 @@
+Part,Standard
+Situation,"Two sentences, fictional or from a lab"
+Action,What you did and why
+Outcome,What changed
+Evidence,A RecordId from EvidenceList

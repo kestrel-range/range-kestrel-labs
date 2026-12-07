@@ -1,0 +1,4 @@
+Item,Detail
+Change,Move the warehouse scanners from VLAN 30 to a new VLAN 44 on switch SW-3
+Constraint,SPAN-B must keep mirroring all warehouse traffic before and after the change
+VLAN map today,VLAN 10 -> SPAN-A; VLAN 20 -> SPAN-A; VLAN 30 -> SPAN-B

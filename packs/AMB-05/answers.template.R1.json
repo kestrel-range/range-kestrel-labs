@@ -1,0 +1,41 @@
+{
+ "priority_order": [
+  "TODO"
+ ],
+ "prioritization_rationale": [
+  {
+   "exposure": "TODO",
+   "factors": "TODO"
+  }
+ ],
+ "validation_records": [
+  {
+   "exposure": "TODO",
+   "exploitable": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "mobilization": [
+  {
+   "exposure": "TODO",
+   "ticket": "TODO",
+   "owner": "TODO",
+   "sla_days": 0,
+   "response_option": "TODO"
+  }
+ ],
+ "soc_feed": [
+  {
+   "exposure": "TODO",
+   "entry_type": "TODO",
+   "content": "TODO"
+  }
+ ],
+ "closure_revalidation": [
+  {
+   "exposure": "TODO",
+   "result": "TODO",
+   "evidence": "TODO"
+  }
+ ]
+}

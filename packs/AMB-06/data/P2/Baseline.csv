@@ -1,0 +1,6 @@
+RecordId,OS,Setting,Desired
+BL-1,Windows,RDP NLA (authenticate before the session starts),required
+BL-2,Windows,SMBv1,disabled
+BL-3,Windows,LSA protection,on
+BL-4,Linux,PermitRootLogin,no
+BL-5,Linux,PasswordAuthentication,no

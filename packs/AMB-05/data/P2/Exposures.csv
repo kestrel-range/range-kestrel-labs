@@ -1,0 +1,9 @@
+ExposureId,Asset,Advisory,Cvss,InKevCatalog,Epss,AdversaryIntel,Criticality,Reachability,Owner
+EX-1,vpn.northwind.example (VPN appliance),ADV-2611-VPN auth bypass,8.1,yes,0.94,Named in a current advisory on freight-sector intrusions,Critical,internet,morgan.v@northwind.example
+EX-2,build-lab-03 (isolated test segment),ADV-2611-RCE in build agent,9.8,no,0.02,none,Medium,isolated,lane.d@northwind.example
+EX-3,pay.northwind.example (payment portal),ADV-2611-path traversal,5.4,yes,0.61,none,Critical,internet,quinn.h@northwind.example
+EX-4,"hr.northwind.example (HR app, internal)",ADV-2611-deserialization,9.1,no,0.11,none,High,internal,casey.t@northwind.example
+EX-5,dispatch.northwind.example,ADV-2611-SSRF,7.5,no,0.35,Freight-sector group exploits this class,Critical,internet,lane.d@northwind.example
+EX-6,aoai-dispatch AI service endpoint,Public network access with key authentication,6.5,no,0.0,none,High,internet,jules.n@northwind.example
+EX-7,mail gateway management page (internal),ADV-2611-XSS,6.1,no,0.05,none,High,internal,casey.t@northwind.example
+EX-8,print server PS-02,ADV-2611-driver privilege escalation,8.8,no,0.04,none,Medium,internal,casey.t@northwind.example

@@ -1,0 +1,8 @@
+RecordId,Time,ServicePrincipal,IPAddress,Operation,Result
+SP-001,2026-11-17T09:27:00Z,ChatAssist Connect,192.0.2.40,GET /contacts/{id} (single record sync),Success
+SP-002,2026-11-17T15:51:00Z,ChatAssist Connect,192.0.2.40,GET /contacts/{id} (single record sync),Success
+SP-003,2026-11-18T00:12:48Z,ChatAssist Connect,198.51.100.215,GET /contacts/export (all contacts),Success
+SP-004,2026-11-18T01:40:56Z,ChatAssist Connect,198.51.100.30,GET /contacts/export (all contacts),Success
+SP-005,2026-11-18T02:55:16Z,ChatAssist Connect,198.51.100.112,GET /contacts/export (all contacts),Success
+SP-006,2026-11-18T03:30:46Z,ChatAssist Connect,198.51.100.129,GET /contacts/export (all contacts),Success
+SP-007,2026-11-18T08:42:00Z,ChatAssist Connect,192.0.2.40,GET /contacts/{id} (single record sync),Success

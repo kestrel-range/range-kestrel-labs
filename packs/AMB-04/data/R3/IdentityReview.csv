@@ -1,0 +1,4 @@
+Account,State,Weakness,Inventory
+svc-import-batch,enabled,password never expires,not in inventory
+contractor8,enabled,no MFA,no owner
+avery.k,enabled,MFA,owner HR

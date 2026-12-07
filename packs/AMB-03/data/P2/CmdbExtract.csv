@@ -1,0 +1,5 @@
+CiId,Name,Class,BusinessFunction,Owner,Criticality,Dependencies
+CI-12108,Northwind CRM,Application,Customer service,quinn.h@northwind.example,High,"FS-02 (\\FS-02\crm-exports); integration ChatAssist Connect: Contacts.Read.All, token issued 2026-04-18T09:00:00Z"
+CI-12210,FS-02 file server,Server,Customer service,blake.m@northwind.example,High,CI-12108; backup BV-01
+CI-12220,WS-68 accounts payable workstation,End-user device,Corporate services (finance),finance-lead@northwind.example,Medium,CI-12108
+CI-12230,BKP-01 backup server,Server,All business functions,blake.m@northwind.example,Critical,BV-01

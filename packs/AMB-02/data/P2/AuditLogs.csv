@@ -1,0 +1,3 @@
+RecordId,TimeGenerated,Activity,InitiatedBy,Detail,Result
+AU-001,2026-11-16T10:02:00Z,Update user,hr-sync@northwind.example,Department: Accounts payable,success
+AU-002,2026-11-17T17:35:57Z,User registered security info,finley.w@northwind.example,Microsoft Authenticator app added,success

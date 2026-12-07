@@ -1,0 +1,37 @@
+{
+ "scope_statement": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "reconciliation": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "external_exposures": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "recon_table": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "internal_exposures": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "integrations": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "claim_table": [
+  {
+   "TODO": "TODO"
+  }
+ ]
+}

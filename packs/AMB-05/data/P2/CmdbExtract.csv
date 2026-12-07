@@ -1,0 +1,3 @@
+CiId,Name,Function,Owner,Criticality,Notes
+CI-14001,vpn.northwind.example VPN appliance,BF-01 Dispatch and tracking,morgan.v@northwind.example,Critical,EDR: not supported on this appliance; no change scheduled
+CI-14002,aoai-dispatch AI service endpoint,BF-01 Dispatch and tracking,jules.n@northwind.example,High,Public network access enabled

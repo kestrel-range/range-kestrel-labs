@@ -1,0 +1,4 @@
+ChangeId,WindowStart,WindowEnd,CiId,Description,Requester,State
+CHG-4471,2026-11-17T10:00:00Z,2026-11-17T11:00:00Z,CI-10542,Add dispatch analysts to NWF-Dispatch-Readers,it.admin@northwind.example,Closed - implemented
+CHG-4480,2026-11-19T18:00:00Z,2026-11-19T20:00:00Z,CI-10001,Roll out FIDO2 security keys to finance administrators,identity-team@northwind.example,Scheduled
+CHG-4469,2026-11-17T08:00:00Z,2026-11-17T12:00:00Z,CI-10001,Intune enrollment drive: warehouse tablets (NWF-TAB-*),endpoint-team@northwind.example,Closed - implemented

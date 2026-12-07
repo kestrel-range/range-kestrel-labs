@@ -1,0 +1,9 @@
+Id,Kind,Value
+S1,ASCII,dispatch-update.example-c2.net
+S2,ASCII,Global\B10E52A81D06
+S3,ASCII,cmd.exe /c schtasks /create /tn WinUpdateHelper
+S4,ASCII,Software\Microsoft\Windows\CurrentVersion\Run
+S5,ASCII,MiniDumpWriteDump
+S6,ASCII,This program cannot be run in DOS mode
+S7,ASCII,Copyright Contoso Tools
+S8,ASCII,GetTickCount

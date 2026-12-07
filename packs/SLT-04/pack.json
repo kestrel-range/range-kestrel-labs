@@ -1,0 +1,144 @@
+{
+ "code": "SLT-04",
+ "title": "Slate 04: Platform Watch",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "AzureActivity": {
+   "cols": [
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "OperationName",
+     "string"
+    ],
+    [
+     "Caller",
+     "string"
+    ],
+    [
+     "CallerIpAddress",
+     "string"
+    ],
+    [
+     "Status",
+     "string"
+    ],
+    [
+     "Resource",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ]
+   ]
+  },
+  "PostureFindings": {
+   "cols": [
+    [
+     "FindingId",
+     "string"
+    ],
+    [
+     "Resource",
+     "string"
+    ],
+    [
+     "Finding",
+     "string"
+    ]
+   ]
+  },
+  "PostureConfig": {
+   "cols": [
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Value",
+     "string"
+    ]
+   ]
+  },
+  "PostureStandard": {
+   "cols": [
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Required",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "malicious_operations",
+   "type": "list",
+   "task": "SLT-04-T1",
+   "row": "C1",
+   "help": "The operations the intruder performed (OperationName values)."
+  },
+  {
+   "name": "actor",
+   "type": "object",
+   "task": "SLT-04-T1",
+   "row": "C1",
+   "help": "Object: identity, source_ip."
+  },
+  {
+   "name": "control_plane_summary",
+   "type": "text",
+   "task": "SLT-04-T1",
+   "row": "S1",
+   "help": "What the activity did in order (40+ words)."
+  },
+  {
+   "name": "workload_findings",
+   "type": "list",
+   "task": "SLT-04-T1",
+   "row": "S2",
+   "help": "Objects: resource, finding, evidence (from activity or config)."
+  },
+  {
+   "name": "corrected_config",
+   "type": "object",
+   "task": "SLT-04-T2",
+   "row": "C2",
+   "help": "Your corrected PostureConfig: nested object with the same keys as PostureConfig (for example st_exports.min_tls)."
+  },
+  {
+   "name": "iam_changes",
+   "type": "list",
+   "task": "SLT-04-T2",
+   "row": "S3",
+   "help": "Objects: principal, change, reason."
+  },
+  {
+   "name": "recheck_findings_count",
+   "type": "text",
+   "task": "SLT-04-T2",
+   "row": "S4",
+   "help": "Number of findings open after your re-check (0 when clean)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SLT-04-T1",
+   "name": "Monitor and investigate cloud control-plane and workload activity"
+  },
+  {
+   "id": "SLT-04-T2",
+   "name": "Correct cloud misconfigurations and IAM exposure"
+  }
+ ]
+}

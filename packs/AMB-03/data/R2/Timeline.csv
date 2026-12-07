@@ -1,0 +1,4 @@
+Id,Time,Event
+T1,2026-11-09T03:00:00Z,EDR alert: malicious attachment opened on WS-08
+T2,2026-11-09T03:06:00Z,Outbound connection to 203.0.113.40
+T3,2026-11-09T03:14:00Z,Account devon.r used from WS-08 to reach FS-01

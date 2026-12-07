@@ -1,0 +1,9 @@
+RecordId,ExposureId,Method,Outcome
+VR-1,EX-1,Controlled check,Exploitable: authentication bypass confirmed (and see VL- records: already used)
+VR-2,EX-2,Attack path,Not exploitable here: no path into the isolated segment
+VR-3,EX-3,BAS,Exploitable: file read outside the web root
+VR-4,EX-4,BAS,Run failed: BAS agent offline on the HR app host (log: agent heartbeat missing); no result
+VR-5,EX-5,BAS,Exploitable: internal metadata URL reached
+VR-6,EX-6,Controlled check,Exposed: endpoint answers from the internet; key found in a dispatch script
+VR-7,EX-7,Attack path,Not exploitable here: management page not reachable from user subnets
+VR-8,EX-8,BAS,Not exploitable here: driver already removed

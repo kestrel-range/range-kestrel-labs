@@ -1,0 +1,49 @@
+{
+ "detections": [
+  {
+   "id": "DET-1",
+   "technique": "TODO",
+   "description": "TODO",
+   "version": "1.0",
+   "where": [
+    {
+     "field": "CommandLine",
+     "op": "contains",
+     "value": "TODO"
+    }
+   ]
+  }
+ ],
+ "repo": {
+  "commits": 0,
+  "has_tests": "TODO",
+  "review": "TODO"
+ },
+ "coverage": [
+  "TODO"
+ ],
+ "playbooks": [
+  {
+   "incident_type": "TODO",
+   "steps": [
+    "TODO"
+   ]
+  }
+ ],
+ "playbook_tests": [
+  {
+   "incident_type": "TODO",
+   "steps_results": [
+    "ok"
+   ],
+   "passed": "TODO"
+  }
+ ],
+ "playbook_notes": "TODO",
+ "playbook_flat": [
+  {
+   "incident_type": "TODO",
+   "text": "TODO"
+  }
+ ]
+}

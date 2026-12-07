@@ -1,0 +1,120 @@
+{
+ "code": "SLT-07",
+ "title": "Slate 07: Playbook Studio",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "ScenarioEvents": {
+   "cols": [
+    [
+     "EventId",
+     "string"
+    ],
+    [
+     "FileName",
+     "string"
+    ],
+    [
+     "CommandLine",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Account",
+     "string"
+    ]
+   ]
+  },
+  "IncidentTypes": {
+   "cols": [
+    [
+     "Type",
+     "string"
+    ],
+    [
+     "Trigger",
+     "string"
+    ],
+    [
+     "RequiredResponse",
+     "string"
+    ]
+   ]
+  },
+  "PlaybookStandard": {
+   "cols": [
+    [
+     "Rule",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "detections",
+   "type": "list",
+   "task": "SLT-07-T1",
+   "row": "C1",
+   "help": "Rules as code: objects id, technique (ATT&CK ID), description, version, where (list of field/op/value). Fields: FileName, CommandLine, Host, Account."
+  },
+  {
+   "name": "repo",
+   "type": "object",
+   "task": "SLT-07-T1",
+   "row": "S1",
+   "help": "Object: commits (number), has_tests (yes/no), review (name of reviewer)."
+  },
+  {
+   "name": "coverage",
+   "type": "list",
+   "task": "SLT-07-T1",
+   "row": "S2",
+   "help": "Techniques your rules cover (ATT&CK IDs)."
+  },
+  {
+   "name": "playbooks",
+   "type": "list",
+   "task": "SLT-07-T2",
+   "row": "C2",
+   "help": "Objects: incident_type, steps (ordered list of strings)."
+  },
+  {
+   "name": "playbook_tests",
+   "type": "list",
+   "task": "SLT-07-T2",
+   "row": "S4",
+   "help": "Objects: incident_type, steps_results (list of ok/failed), passed (yes/no)."
+  },
+  {
+   "name": "playbook_notes",
+   "type": "text",
+   "task": "SLT-07-T2",
+   "row": "S3",
+   "help": "Why steps are ordered as they are; approval conditions (40+ words)."
+  },
+  {
+   "name": "playbook_flat",
+   "type": "list",
+   "task": "SLT-07-T2",
+   "row": "C2",
+   "help": "Same steps as `playbooks`, one object per step: incident_type, text."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SLT-07-T1",
+   "name": "Write and version detection content as code that passes tests and fires on the scenario data"
+  },
+  {
+   "id": "SLT-07-T2",
+   "name": "Build and test response playbooks for each simulated incident type"
+  }
+ ]
+}

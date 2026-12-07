@@ -1,0 +1,10 @@
+{
+  "id": "DET-00x",
+  "technique": "Txxxx.xxx",
+  "table": "DeviceProcessEvents",
+  "logic": "",
+  "test_cases": "",
+  "threshold": 7,
+  "tuning": "",
+  "where": [{"field": "CommandLine", "op": "contains", "value": ""}]
+}

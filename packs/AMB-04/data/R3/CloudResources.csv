@@ -1,0 +1,5 @@
+Type,Name,Note
+storage,st-partner,public blob access
+storage,st-logs,private
+vm,vm-trial-07,"unmanaged, not in inventory"
+webapp,app-routes-old,not in inventory

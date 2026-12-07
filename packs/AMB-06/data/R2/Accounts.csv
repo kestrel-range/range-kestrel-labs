@@ -1,0 +1,7 @@
+Account,Role,Groups
+jules.n,Dispatcher,Dispatchers
+lane.d,Dispatcher,Dispatchers; Server Admins
+finley.w,Help desk,Help desk; Domain Admins
+harper.l,Warehouse clerk,Warehouse
+svc-dispatch,Service,Dispatch Services
+contractor9,Contractor,Contractors; Local admin on FS-01

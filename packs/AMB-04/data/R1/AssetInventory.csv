@@ -1,0 +1,8 @@
+AssetId,Host,BusinessFunction
+ASSET-01,dispatch.northwind.example,Dispatch
+ASSET-02,route.northwind.example,Dispatch
+ASSET-03,wms.northwind.example,Warehouse
+ASSET-04,scan-api.northwind.example,Warehouse
+ASSET-05,pay.northwind.example,Finance
+ASSET-06,mail.northwind.example,Customer portal
+ASSET-07,track.northwind.example,Customer portal

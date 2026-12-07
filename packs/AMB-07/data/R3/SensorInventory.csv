@@ -1,0 +1,7 @@
+Sensor,Kind,Covers,EventsLastDay,Status
+SNS-LOG-2,Log forwarder,DISPATCH-01,41000,ok
+SNS-LOG-1,Log forwarder,FS-01,0,silent
+SNS-IDS-1,Network IDS,SPAN-A,9000,ok
+SNS-IDS-2,Network IDS,SPAN-B,120,low volume
+SNS-EDR-1,EDR agent,WS group 1,20000,ok
+SNS-EDR-2,EDR agent,WS group 2,5200,outdated agent

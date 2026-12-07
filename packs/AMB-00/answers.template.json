@@ -1,0 +1,15 @@
+{
+ "tool_check": {
+  "python_version": "TODO",
+  "started_form": "TODO",
+  "tables_loaded": 0
+ },
+ "high_severity_count": "TODO",
+ "open_items": [
+  "TODO"
+ ],
+ "top_category": "TODO",
+ "query_used": "TODO",
+ "minutes_spent": "TODO",
+ "track_reflection": "TODO"
+}

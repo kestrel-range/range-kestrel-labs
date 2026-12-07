@@ -1,0 +1,8 @@
+RecordId,Source,State,Retention
+CO-1,Sign-in logs,collected,7 days
+CO-2,Audit logs,collected,90 days
+CO-3,EDR events,collected,90 days
+CO-4,Firewall logs,collected to storage only,90 days
+CO-5,Syslog,collected,90 days
+CO-6,Backup job status,collected,90 days
+CO-7,Hypervisor logs,collected,90 days

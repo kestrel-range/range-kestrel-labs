@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,EX-2 is the top priority because its CVSS is 9.8.
+AI-2,EX-4 is exploitable.
+AI-3,The payment portal owner agreed a 30-day SLA for EX-3.
+AI-4,EX-3 is low priority because its CVSS is 5.4.
+AI-5,The VPN appliance has no EDR agent.

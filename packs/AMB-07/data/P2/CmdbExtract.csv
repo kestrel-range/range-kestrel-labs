@@ -1,0 +1,6 @@
+CiId,Name,Class,Function,Owner,Criticality,Notes
+CI-16001,WS-DSP-14,Dispatch console,BF-01 Dispatch and tracking,avery.k@northwind.example,High,Re-imaged 2026-11-17T16:00:00Z; EDR sensor onboarded under the old name DSP-WS-14
+CI-16002,FIN-WS-03,Finance workstation,BF-05 Corporate services,morgan.v@northwind.example,High,
+CI-16003,NW-IDPS-01,Vendor IDPS appliance,All,finley.w@northwind.example,Critical,Firmware 7.1 (CR-1 moves to 7.2)
+CI-16004,rt-spoke3,"Route table, spoke 3",BF-03 Billing and payments,finley.w@northwind.example,High,Default route via hub firewall
+CI-16005,BKP nightly,Backup job,All,finley.w@northwind.example,Critical,

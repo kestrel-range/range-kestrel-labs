@@ -1,0 +1,5 @@
+Asset,Role,Safety
+PLC-A,Conveyor control,Safety-critical: do not power-cycle
+PLC-B,Sorting gate,Safety-critical: do not power-cycle
+HMI-1,Operator screen,Normal
+SW-OT-1,OT switch,Normal

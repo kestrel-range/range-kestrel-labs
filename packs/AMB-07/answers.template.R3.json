@@ -1,0 +1,46 @@
+{
+ "faults": [
+  {
+   "sensor": "TODO",
+   "fault": "TODO",
+   "root_cause": "TODO",
+   "fix": "TODO"
+  }
+ ],
+ "corrected_configs": {
+  "SNS-LOG-1": {
+   "forwarding": "disabled",
+   "destination": "sentinel-workspace",
+   "tls": "on",
+   "port": 514
+  },
+  "SNS-IDS-2": {
+   "monitored_interface": "eth1",
+   "span_mapping": "VLAN 20 only",
+   "rules_loaded": false,
+   "promiscuous": false
+  },
+  "SNS-EDR-2": {
+   "agent_version": "7.2.1",
+   "policy": "audit-only",
+   "last_checkin_hours": 70
+  }
+ },
+ "telemetry_restored": [
+  {
+   "sensor": "TODO",
+   "events_after_fix": 0,
+   "confirmed_in_siem": "TODO"
+  }
+ ],
+ "fault_finding_notes": "TODO",
+ "network_change": {
+  "steps": [
+   "TODO"
+  ],
+  "span_mapping_after": "TODO",
+  "rollback": "TODO",
+  "monitoring_gap_minutes": 0
+ },
+ "documentation": "TODO"
+}

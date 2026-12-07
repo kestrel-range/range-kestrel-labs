@@ -1,0 +1,6 @@
+RecordId,Group,FunctionId
+SD-1,"Dispatch group (dispatch, track)",BF-01
+SD-2,Customer service group (crm),BF-02
+SD-3,Billing group (pay),BF-03
+SD-4,"Corporate group (hr, mail)",BF-05
+SD-5,Statement: every business function is covered by an in-scope group,

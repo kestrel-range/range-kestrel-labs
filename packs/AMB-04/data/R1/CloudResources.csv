@@ -1,0 +1,5 @@
+Type,Name,Note
+storage,st-partner,public blob access
+storage,st-logs,private
+vm,vm-lab-08,"unmanaged, not in inventory"
+webapp,app-fleet-old,not in inventory

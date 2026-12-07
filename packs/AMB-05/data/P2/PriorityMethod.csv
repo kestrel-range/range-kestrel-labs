@@ -1,0 +1,2 @@
+Rule
+"Score = 40 if in the KEV catalog + 20 x EPSS + 15 if adversary intelligence names it + criticality (Critical 15, High 10, Medium 5) + reachability (internet 10, internal 3, isolated 0) + CVSS. Highest first. EPSS is itself an estimate."

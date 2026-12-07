@@ -1,0 +1,6 @@
+CiId,Name,Class,BusinessFunction,Owner,Criticality,Dependencies
+CI-10261,Mailbox noel.c@northwind.example,Mailbox,Corporate services (email),devon.r@northwind.example,Medium,Exchange Online; CI-10542
+CI-10542,User account noel.c@northwind.example,Identity,Corporate services (identity),identity-team@northwind.example,High,Entra ID tenant CI-10001
+CI-10001,Entra ID tenant northwind.example,Identity platform,All business functions,identity-team@northwind.example,Critical,none
+CI-10220,Northwind Dispatch Portal,Application,Vehicle dispatch,dispatch-apps@northwind.example,High,CI-10001; SQL-01
+CI-10310,Laptop NWF-LT-851,End-user device,Vehicle dispatch,devon.r@northwind.example,Low,CI-10542

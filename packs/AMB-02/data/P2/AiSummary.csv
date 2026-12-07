@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,"SPF and DKIM passed, so the message came from Harbourview Supply."
+AI-2,The message reached four mailboxes.
+AI-3,The 17:31 sign-in came from the user's usual location.
+AI-4,No mailbox rules or forwarding were changed.
+AI-5,The vendor contact number on file is +1-555-0142.

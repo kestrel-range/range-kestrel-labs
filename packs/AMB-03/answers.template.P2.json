@@ -1,0 +1,37 @@
+{
+ "identification": {
+  "TODO": "TODO"
+ },
+ "containment_record": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "evidence_record": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "emergency_change": {
+  "TODO": "TODO"
+ },
+ "verification": {
+  "TODO": "TODO"
+ },
+ "integration_response": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "scope_exports": [
+  "TODO"
+ ],
+ "claim_table": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "pass_down": {
+  "TODO": "TODO"
+ }
+}

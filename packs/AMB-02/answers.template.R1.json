@@ -1,0 +1,25 @@
+{
+ "triage": [
+  {
+   "alert": "ALR-01",
+   "verdict": "TODO",
+   "actor": "TODO",
+   "enrichment": "TODO",
+   "asset_criticality": "TODO",
+   "priority": "TODO"
+  }
+ ],
+ "brief": "TODO",
+ "queue_stats": {
+  "reviewed": 0,
+  "true_positives": 0,
+  "false_positives": 0,
+  "minutes_spent": 0
+ },
+ "traceability": [
+  {
+   "alert": "TODO",
+   "evidence": "TODO"
+  }
+ ]
+}

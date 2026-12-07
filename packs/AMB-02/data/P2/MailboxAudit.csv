@@ -1,0 +1,5 @@
+RecordId,CreationTime,UserId,Operation,ClientIP,Parameters
+MA-001,2026-11-02T09:00:00Z,finley.w@northwind.example,UpdateInboxRules,198.51.100.221,"Rule ""Newsletters"": move from news@carrierweekly.example to folder Newsletters"
+MA-002,2026-11-17T11:05:00Z,noel.c@northwind.example,MailItemsAccessed,198.51.100.142,Sync; 14 items
+MA-003,2026-11-17T17:42:21Z,finley.w@northwind.example,New-InboxRule,203.0.113.11,"Name ""..""; SubjectOrBodyContainsWords ""invoice""; MoveToFolder ""RSS Subscriptions""; MarkAsRead True"
+MA-004,2026-11-17T17:46:21Z,finley.w@northwind.example,Set-Mailbox,203.0.113.11,"ForwardingSmtpAddress ""smtp:ap-archive@harbourveiw.example""; DeliverToMailboxAndForward True"

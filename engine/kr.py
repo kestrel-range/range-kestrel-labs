@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""KESTREL training range: learner tool for every course. Author: Paul Gault. Standard library only.
+
+  kr list                              courses with a lab and their forms
+  kr start CODE [--form P|P2|R1|R2|R3] [--no-hints]
+                                       P = practice (full feedback). Sets up work/CODE/
+                                       P2 = a second practice form (a combined case) where a pack has one; it works in work/CODE-P2/.
+                                       R1, R2 = timed rehearsals, R3 = the practice Final Practical: fresh data, no hints (work/CODE-R1/ ...).
+                                       --no-hints runs any form under Final Practical conditions (also: export KR_NO_HINTS=1).
+                                       Every lab here is practice only. The graded Final Practicals are part of each track's
+                                       Final Evaluation, which staff run in person, not this repository.
+  kr tables                            tables in your lab data
+  kr sql "select ..."                  quick SQL over the lab tables (SQLite; works everywhere)
+  kr query "<KQL>" | -f file.kql       KQL in the Kusto emulator (Sentinel-style; needs the KQL workspace)
+  kr check [--no-hints]                preflight: is every answer field filled in and well formed? (--no-hints: status only)
+  kr submit --learner USER [--task T] [--no-hints]
+                                       send answers to the grader; saves a signed score report in results/.
+                                       R forms, --no-hints or KR_NO_HINTS=1: pass or fail per check, no feedback and no hints.
+"""
+import argparse, csv, glob, json, os, shutil, sqlite3, sys, time, urllib.request, urllib.error, datetime as dt
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GRADER = os.environ.get('GRADER_URL', 'https://kestrel-range-grader.onrender.com').rstrip('/')
+KUSTO = os.environ.get('KUSTO_URL', 'http://localhost:8080').rstrip('/'); DB = 'NetDefaultDB'
+STATE = os.path.join(ROOT, 'work', '.state.json')
+def packs(): return sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'packs', '*')) if os.path.exists(os.path.join(p, 'pack.json')))
+def pack(code): return json.load(open(os.path.join(ROOT, 'packs', code, 'pack.json')))
+def state(): return json.load(open(STATE)) if os.path.exists(STATE) else sys.exit('Run first: python3 engine/kr.py start <CODE> --form P')
+def practice(form): f = str(form or '').upper(); return f.startswith('P') or f.startswith('R')   # R1, R2, R3: rehearsal sets (no attempt limit)
+def rehearsal(form): return str(form or '').upper().startswith('R')
+def no_hints(a, st=None):
+    """Final Practical conditions: R forms always; any form with --no-hints, KR_NO_HINTS=1 or a start made with --no-hints."""
+    return bool(getattr(a, 'no_hints', False) or os.environ.get('KR_NO_HINTS', '').strip().lower() in ('1', 'yes', 'true', 'on')
+                or (st and (st.get('no_hints') or rehearsal(st.get('form')))))
+def wname(code, form): return code if form == 'P' else f'{code}-{form}'
+def wdir(st): return os.path.join(ROOT, 'work', wname(st['code'], st.get('form', 'P')))
+def meta(p, form):
+    """Tables and fields for one form. A pack may give a second practice form its own tables and fields under form_meta."""
+    m = (p.get('form_meta') or {}).get(form) or {}
+    return dict(tables=m.get('tables', p['tables']), fields=m.get('fields', p['fields']), template=m.get('template', 'answers.template.json'))
+def cmd_list(a):
+    for c in packs():
+        p = pack(c); print(f'{c:8} {p["title"]:44} engine {p["engine"]:6} forms {",".join(p["forms"])}  ' + (f'Final Practical {p["time_limit"]} min' if p.get('time_limit') else 'practice only'))
+def cmd_start(a):
+    c = a.code.upper(); p = pack(c)
+    a.form = a.form.upper()
+    if not practice(a.form): sys.exit('Labs in this repository are practice only: use --form P, P2, R1, R2 or R3 where the pack has it (see the lab guide). The graded Final Practicals are part of each track\'s Final Evaluation, not this repository.')
+    if a.form not in p['forms']: sys.exit('Forms available: ' + ', '.join(p['forms']))
+    m = meta(p, a.form); d = os.path.join(ROOT, 'work', wname(c, a.form)); os.makedirs(os.path.join(d, 'data'), exist_ok=True)
+    for f in glob.glob(os.path.join(d, 'data', '*.csv')): os.remove(f)   # only this form's tables
+    for f in glob.glob(os.path.join(ROOT, 'packs', c, 'data', a.form, '*.csv')): shutil.copy(f, os.path.join(d, 'data'))
+    ap = os.path.join(d, 'answers.json')
+    if not os.path.exists(ap) or a.reset: shutil.copy(os.path.join(ROOT, 'packs', c, m['template']), ap)
+    os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
+    nh = no_hints(a, dict(form=a.form))
+    json.dump(dict(code=c, form=a.form, no_hints=nh, started=dt.datetime.now(dt.timezone.utc).isoformat()), open(STATE, 'w'))
+    w = wname(c, a.form)
+    print(f'{c} {p["title"]}: form {a.form} ready.\n  Guide:   packs/{c}/LAB_GUIDE.md\n  Data:    work/{w}/data/\n  Answers: work/{w}/answers.json  (fill in every field)')
+    if p['engine'] == 'kusto':
+        try: load_kusto(c, a.form, p)
+        except SystemExit as e: print('  (KQL emulator not ready:', e, ')  You can still use: kr sql')
+    if nh: print('\nNo hints: Final Practical conditions. Work on your own and keep your own time. check shows only what is missing; submit shows pass or fail per check, with no feedback and no hints.')
+# ---------- SQL (SQLite) ----------
+def connect(st):
+    con = sqlite3.connect(':memory:')
+    for f in sorted(glob.glob(os.path.join(wdir(st), 'data', '*.csv'))):
+        t = os.path.basename(f)[:-4]
+        with open(f, newline='') as fh:
+            rd = csv.reader(fh); cols = next(rd)
+            con.execute(f'create table "{t}" (' + ','.join(f'"{c}"' for c in cols) + ')')
+            con.executemany(f'insert into "{t}" values (' + ','.join('?' * len(cols)) + ')', rd)
+    return con
+def show(cols, rows, limit=60):
+    if not cols: return print('(no rows)')
+    w = [min(48, max([len(str(c))] + [len(str(r[i])) for r in rows[:limit]])) for i, c in enumerate(cols)]
+    print(' | '.join(str(c).ljust(w[i]) for i, c in enumerate(cols)))
+    for r in rows[:limit]: print(' | '.join(str(v)[:48].ljust(w[i]) for i, v in enumerate(r)))
+    print(f'({len(rows)} rows)' + (f', first {limit} shown' if len(rows) > limit else ''))
+def cmd_tables(a):
+    st = state(); con = connect(st)
+    for (t,) in con.execute("select name from sqlite_master where type='table'"):
+        n = con.execute(f'select count(*) from "{t}"').fetchone()[0]; cols = [r[1] for r in con.execute(f'pragma table_info("{t}")')]
+        print(f'{t} ({n} rows): ' + ', '.join(cols))
+def cmd_sql(a):
+    st = state(); con = connect(st)
+    try: cur = con.execute(a.sql); show([c[0] for c in cur.description], cur.fetchall(), a.limit)
+    except sqlite3.Error as e: print('SQL error:', e)
+# ---------- KQL (Kusto emulator) ----------
+def _post(path, csl, timeout=120):
+    req = urllib.request.Request(KUSTO + path, data=json.dumps({'db': DB, 'csl': csl}).encode(), headers={'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r: return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors='replace')
+        try: msg = json.loads(body)['error']['@message']
+        except Exception: msg = body[:600]
+        raise RuntimeError(msg)
+def kquery(csl):
+    res = _post('/v1/rest/query', csl)
+    if isinstance(res, dict): t = res['Tables'][0]; return [c['ColumnName'] for c in t['Columns']], t['Rows']
+    for f in res:
+        if f.get('FrameType') == 'DataTable' and f.get('TableKind') == 'PrimaryResult': return [c['ColumnName'] for c in f['Columns']], f['Rows']
+    return [], []
+def load_kusto(code, form, p, wait=8):
+    t0 = time.time()
+    while True:
+        try: _post('/v1/rest/mgmt', '.show version'); break
+        except Exception:
+            if time.time() - t0 > wait: sys.exit('Kusto emulator is not answering on ' + KUSTO + ' (it needs a minute after the workspace starts; run: python3 engine/kr.py start ' + code + ' --form ' + form + ' again)')
+            time.sleep(3)
+    for t, spec in meta(p, form)['tables'].items():
+        _post('/v1/rest/mgmt', f'.drop table {t} ifexists'); _post('/v1/rest/mgmt', f'.create table {t} (' + ', '.join(f'{c}:{ty}' for c, ty in spec['cols']) + ')')
+        with open(os.path.join(ROOT, 'packs', code, 'data', form, t + '.csv'), newline='') as f:
+            rd = csv.reader(f); next(rd); rows = list(rd)
+        for i in range(0, len(rows), 800):
+            _post('/v1/rest/mgmt', f'.ingest inline into table {t} <|\n' + '\n'.join(','.join('"' + v.replace('"', '""') + '"' for v in r) for r in rows[i:i + 800]))
+        print(f'  {t}: {len(rows)} rows loaded')
+def cmd_query(a):
+    csl = open(a.file).read() if a.file else a.kql
+    if not csl: sys.exit('Give a KQL query or -f file.kql')
+    csl = '\n'.join(l for l in csl.splitlines() if not l.strip().startswith('//'))
+    try: show(*kquery(csl), limit=a.limit)
+    except Exception as e: print('KQL error:', e)
+# ---------- check / submit ----------
+def cmd_check(a):
+    st = state(); p = pack(st['code']); ans = json.load(open(os.path.join(wdir(st), 'answers.json'))); bad = 0; nh = no_hints(a, st)
+    for f in meta(p, st['form'])['fields']:
+        v = ans.get(f['name'])
+        empty = v in (None, '', [], {}) or (isinstance(v, str) and v.strip().upper().startswith('TODO')) or (isinstance(v, list) and v and isinstance(v[0], dict) and any(str(x).upper().startswith('TODO') for x in v[0].values()))
+        wrongtype = not empty and ((f['type'] == 'list' and not isinstance(v, list)) or (f['type'] == 'text' and not isinstance(v, str)) or (f['type'] == 'object' and not isinstance(v, dict)))
+        print(f'  {"OK     " if not empty and not wrongtype else "MISSING" if empty else "TYPE   "} {f["name"]:24}' + ('' if nh else f' {f["help"]}')); bad += empty or wrongtype
+    print('\nReady to submit.' if not bad else f'\n{bad} field(s) need work. The grader will mark empty fields as not met.')
+def prior_receipts(course, form, learner):
+    out = []
+    d = os.path.join(ROOT, 'results')
+    if not os.path.isdir(d): return out
+    for f in glob.glob(os.path.join(d, '*.json')):
+        try: r = json.load(open(f))
+        except Exception: continue
+        if isinstance(r, dict) and r.get('course') == course and r.get('form') == form and str(r.get('learner', '')).strip().casefold() == str(learner).strip().casefold() and r.get('receipt'):
+            out.append(r)
+    return out
+def cmd_submit(a):
+    st = state(); c = st['code']; ans = json.load(open(os.path.join(wdir(st), 'answers.json')))
+    body = dict(course=c, form=st['form'], learner=a.learner, answers=ans, only_task=a.task, submitted_at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    nh = no_hints(a, st)
+    if nh: body['no_hints'] = True
+    if not practice(st['form']):
+        body['prior_receipts'] = prior_receipts(c, st['form'], a.learner)
+    if GRADER == 'local':   # staff testing only
+        sys.path.insert(0, os.path.join(ROOT, 'grader')); import krgrade; os.environ.setdefault('KEYS_DIR', os.environ.get('KR_LOCAL_KEYS', '')); k = krgrade.load_keys()[(c, st['form'])]; rep = krgrade.grade(k, body)
+    else:
+        req = urllib.request.Request(GRADER + '/api/grade', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r: rep = json.load(r)
+        except urllib.error.HTTPError as e: sys.exit('Grader said: ' + e.read().decode(errors='replace')[:300])
+        except Exception as e: sys.exit(f'Could not reach the grader ({e}). It sleeps when idle: wait a minute and try again.')
+    if nh and isinstance(rep.get('checks'), list) and any(c.get('hint') or c.get('feedback') for c in rep['checks']):
+        sys.exit('The grader sent hints for a no-hints run (it may be an older version). Nothing was saved; tell your instructor.')
+    os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True); base = os.path.join(ROOT, 'results', f'{c}-{st["form"]}_score_report')
+    json.dump(rep, open(base + '.json', 'w'), indent=1); open(base + '.md', 'w').write(rep.get('report_markdown') or '')
+    if not practice(st['form']) and rep.get('attempt') is not None:
+        hist = os.path.join(ROOT, 'results', f'{c}-{st["form"]}_{a.learner}_attempt{rep["attempt"]}_score_report')
+        json.dump(rep, open(hist + '.json', 'w'), indent=1); open(hist + '.md', 'w').write(rep.get('report_markdown') or '')
+    print(rep.get('report_markdown') or json.dumps(rep, indent=1)); print('Saved', os.path.relpath(base, ROOT) + '.md/.json. Download the .md and .json and upload them to the Moodle assignment.')
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='cmd', required=True)
+    s.add_parser('list').set_defaults(f=cmd_list)
+    x = s.add_parser('start'); x.add_argument('code'); x.add_argument('--form', default='P'); x.add_argument('--reset', action='store_true'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_start)
+    s.add_parser('tables').set_defaults(f=cmd_tables)
+    x = s.add_parser('sql'); x.add_argument('sql'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_sql)
+    x = s.add_parser('query'); x.add_argument('kql', nargs='?'); x.add_argument('-f', '--file'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_query)
+    x = s.add_parser('check'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_check)
+    x = s.add_parser('submit'); x.add_argument('--learner', required=True); x.add_argument('--task'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_submit)
+    a = ap.parse_args(); a.f(a)
+if __name__ == '__main__': main()

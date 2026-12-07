@@ -1,0 +1,795 @@
+{
+ "code": "AMB-03",
+ "title": "Amber 03: Case Handling",
+ "engine": "python",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "Timeline": {
+   "cols": [
+    [
+     "Id",
+     "string"
+    ],
+    [
+     "Time",
+     "datetime"
+    ],
+    [
+     "Event",
+     "string"
+    ]
+   ]
+  },
+  "ContainmentPlaybook": {
+   "cols": [
+    [
+     "Order",
+     "int"
+    ],
+    [
+     "Step",
+     "string"
+    ],
+    [
+     "Condition",
+     "string"
+    ]
+   ]
+  },
+  "EvidenceItems": {
+   "cols": [
+    [
+     "EvidenceId",
+     "string"
+    ],
+    [
+     "Description",
+     "string"
+    ],
+    [
+     "Sha256First16",
+     "string"
+    ]
+   ]
+  },
+  "PassDownTemplate": {
+   "cols": [
+    [
+     "Field",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "handling_record",
+   "type": "list",
+   "task": "AMB-03-T1",
+   "row": "S1",
+   "help": "Objects: step, action, t (minute), result."
+  },
+  {
+   "name": "containment_record",
+   "type": "list",
+   "task": "AMB-03-T1",
+   "row": "C1",
+   "help": "Ordered objects: step_no (from ContainmentPlaybook), action, t, target."
+  },
+  {
+   "name": "evidence_record",
+   "type": "list",
+   "task": "AMB-03-T1",
+   "row": "S3",
+   "help": "Objects: evidence_id, sha256_first16 (copy from EvidenceItems), stored_at, handler."
+  },
+  {
+   "name": "confirmation",
+   "type": "object",
+   "task": "AMB-03-T1",
+   "row": "S1",
+   "help": "Object: true_positive (yes/no), sources_used (list)."
+  },
+  {
+   "name": "pass_down",
+   "type": "object",
+   "task": "AMB-03-T2",
+   "row": "C2",
+   "help": "Object: to (Slate incident response), what_happened, what_was_done, evidence_location, open_questions, next_steps."
+  },
+  {
+   "name": "isolation_t",
+   "type": "text",
+   "task": "AMB-03-T1",
+   "row": "S2",
+   "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-03-T1",
+   "name": "Identify, contain and preserve evidence for an incident"
+  },
+  {
+   "id": "AMB-03-T2",
+   "name": "Escalate and hand off to incident response"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "Ransomware first hour, the video call and the vendor token",
+   "tables": {
+    "Timeline": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "MeetingRecords": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Meeting",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "Preserved",
+       "string"
+      ]
+     ]
+    },
+    "BackupJobs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Job",
+       "string"
+      ],
+      [
+       "LastRun",
+       "datetime"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "VendorNotice": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Received",
+       "datetime"
+      ],
+      [
+       "From",
+       "string"
+      ],
+      [
+       "Notice",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Class",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Dependencies",
+       "string"
+      ]
+     ]
+    },
+    "ServicePrincipalSignins": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "ServicePrincipal",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Operation",
+       "string"
+      ],
+      [
+       "Result",
+       "string"
+      ]
+     ]
+    },
+    "ContainmentPlaybook": {
+     "cols": [
+      [
+       "Order",
+       "int"
+      ],
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Condition",
+       "string"
+      ]
+     ]
+    },
+    "StandardChanges": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Change",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "WindowStart",
+       "datetime"
+      ],
+      [
+       "WindowEnd",
+       "datetime"
+      ],
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "Directory": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Email",
+       "string"
+      ],
+      [
+       "PhoneOnFile",
+       "string"
+      ]
+     ]
+    },
+    "RolePlay": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "IfYou",
+       "string"
+      ],
+      [
+       "Response",
+       "string"
+      ]
+     ]
+    },
+    "EvidenceItems": {
+     "cols": [
+      [
+       "EvidenceId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ]
+     ]
+    },
+    "PassDownTemplate": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "identification",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Object: technique (ATT&CK ID), tactic, host, account, start_time (UTC), evidence (record id)."
+    },
+    {
+     "name": "containment_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "C1",
+     "help": "Objects in playbook order: step_no, action, time (UTC), target, evidence (record id or change id)."
+    },
+    {
+     "name": "evidence_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "C1",
+     "help": "Objects: evidence_id, sha256_first16 (copied from EvidenceItems), stored_at."
+    },
+    {
+     "name": "emergency_change",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S4",
+     "help": "Object: ci_id, what_changed, reason, time (UTC), approver, rollback."
+    },
+    {
+     "name": "verification",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S2",
+     "help": "Object: request (record id), number_used, confirmed_by, result."
+    },
+    {
+     "name": "integration_response",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S3",
+     "help": "Objects in order: step, owner, evidence. Then list the exports in scope in field scope_exports below."
+    },
+    {
+     "name": "scope_exports",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S3",
+     "help": "The SP- record ids of the contact exports inside the notice window."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S5",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    },
+    {
+     "name": "pass_down",
+     "type": "object",
+     "task": "AMB-03-T2",
+     "row": "C2",
+     "help": "Object: to, earliest_sign (UTC), what_happened, what_was_done, ci_and_owners, evidence_location, open_questions, next_steps. Facts only; no payment advice."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "Timeline": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "ContainmentPlaybook": {
+     "cols": [
+      [
+       "Order",
+       "int"
+      ],
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Condition",
+       "string"
+      ]
+     ]
+    },
+    "EvidenceItems": {
+     "cols": [
+      [
+       "EvidenceId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ]
+     ]
+    },
+    "PassDownTemplate": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "handling_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Objects: step, action, t (minute), result."
+    },
+    {
+     "name": "containment_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "C1",
+     "help": "Ordered objects: step_no (from ContainmentPlaybook), action, t, target."
+    },
+    {
+     "name": "evidence_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S3",
+     "help": "Objects: evidence_id, sha256_first16 (copy from EvidenceItems), stored_at, handler."
+    },
+    {
+     "name": "confirmation",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Object: true_positive (yes/no), sources_used (list)."
+    },
+    {
+     "name": "pass_down",
+     "type": "object",
+     "task": "AMB-03-T2",
+     "row": "C2",
+     "help": "Object: to (Slate incident response), what_happened, what_was_done, evidence_location, open_questions, next_steps."
+    },
+    {
+     "name": "isolation_t",
+     "type": "text",
+     "task": "AMB-03-T1",
+     "row": "S2",
+     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "Timeline": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "ContainmentPlaybook": {
+     "cols": [
+      [
+       "Order",
+       "int"
+      ],
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Condition",
+       "string"
+      ]
+     ]
+    },
+    "EvidenceItems": {
+     "cols": [
+      [
+       "EvidenceId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ]
+     ]
+    },
+    "PassDownTemplate": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "handling_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Objects: step, action, t (minute), result."
+    },
+    {
+     "name": "containment_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "C1",
+     "help": "Ordered objects: step_no (from ContainmentPlaybook), action, t, target."
+    },
+    {
+     "name": "evidence_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S3",
+     "help": "Objects: evidence_id, sha256_first16 (copy from EvidenceItems), stored_at, handler."
+    },
+    {
+     "name": "confirmation",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Object: true_positive (yes/no), sources_used (list)."
+    },
+    {
+     "name": "pass_down",
+     "type": "object",
+     "task": "AMB-03-T2",
+     "row": "C2",
+     "help": "Object: to (Slate incident response), what_happened, what_was_done, evidence_location, open_questions, next_steps."
+    },
+    {
+     "name": "isolation_t",
+     "type": "text",
+     "task": "AMB-03-T1",
+     "row": "S2",
+     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "Timeline": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "ContainmentPlaybook": {
+     "cols": [
+      [
+       "Order",
+       "int"
+      ],
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Condition",
+       "string"
+      ]
+     ]
+    },
+    "EvidenceItems": {
+     "cols": [
+      [
+       "EvidenceId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ]
+     ]
+    },
+    "PassDownTemplate": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "handling_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Objects: step, action, t (minute), result."
+    },
+    {
+     "name": "containment_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "C1",
+     "help": "Ordered objects: step_no (from ContainmentPlaybook), action, t, target."
+    },
+    {
+     "name": "evidence_record",
+     "type": "list",
+     "task": "AMB-03-T1",
+     "row": "S3",
+     "help": "Objects: evidence_id, sha256_first16 (copy from EvidenceItems), stored_at, handler."
+    },
+    {
+     "name": "confirmation",
+     "type": "object",
+     "task": "AMB-03-T1",
+     "row": "S1",
+     "help": "Object: true_positive (yes/no), sources_used (list)."
+    },
+    {
+     "name": "pass_down",
+     "type": "object",
+     "task": "AMB-03-T2",
+     "row": "C2",
+     "help": "Object: to (Slate incident response), what_happened, what_was_done, evidence_location, open_questions, next_steps."
+    },
+    {
+     "name": "isolation_t",
+     "type": "text",
+     "task": "AMB-03-T1",
+     "row": "S2",
+     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

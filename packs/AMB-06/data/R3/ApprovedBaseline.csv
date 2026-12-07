@@ -1,0 +1,11 @@
+Setting,Required
+smb1_enabled,False
+firewall_domain_profile,on
+password_min_length,14
+audit_logon,success_failure
+local_admin_members,only Administrator
+ssh_permit_root_login,no
+ssh_password_auth,no
+ufw,active
+auditd,running
+world_writable_files,0

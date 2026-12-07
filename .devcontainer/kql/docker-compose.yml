@@ -1,0 +1,19 @@
+services:
+  lab:
+    image: mcr.microsoft.com/devcontainers/python:3.12
+    volumes:
+      - ../..:/workspaces/range:cached
+    command: sleep infinity
+    # Share the emulator's network so the lab reaches it on localhost:8080.
+    network_mode: service:kusto
+    environment:
+      KUSTO_URL: http://localhost:8080
+    depends_on:
+      - kusto
+  kusto:
+    # Microsoft Azure Data Explorer (Kusto) emulator, free for local development and testing.
+    image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+    environment:
+      ACCEPT_EULA: "Y"
+    mem_limit: 6g
+    restart: unless-stopped

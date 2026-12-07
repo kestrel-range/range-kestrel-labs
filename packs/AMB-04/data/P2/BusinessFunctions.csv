@@ -1,0 +1,6 @@
+FunctionId,Function,Owner
+BF-01,Dispatch and tracking,quinn.h@northwind.example
+BF-02,Customer service,ellis.p@northwind.example
+BF-03,Billing and payments,jules.n@northwind.example
+BF-04,Fleet maintenance,blake.m@northwind.example
+BF-05,"Corporate services (finance, HR, mail)",avery.k@northwind.example

@@ -1,0 +1,28 @@
+code,title,workspace,codespaces_url_template
+AMB-00,"Amber 00: Start (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+AMB-01,"Amber 01: Foundations (practice)",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+AMB-02,"Amber 02: Queue Review (practice)",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+AMB-03,"Amber 03: Case Handling (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+AMB-04,"Amber 04: Surface Mapping (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+AMB-05,"Amber 05: Exposure Routing (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+AMB-06,"Amber 06: Systems Care (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+AMB-07,"Amber 07: Sensor Care (practice)",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-00,"Indigo 00: Start",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-01,"Indigo 01: Foundations",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-02,"Indigo 02: Signal Design",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+IND-03,"Indigo 03: Floor Direction",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-04,"Indigo 04: Hypothesis Studio",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+IND-05,"Indigo 05: Trace Analysis",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+IND-06,"Indigo 06: Data Pipelines",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-07,"Indigo 07: Model Studio",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+IND-08,"Indigo 08: Leadership Record",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-00,"Slate 00: Start",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-01,"Slate 01: Foundations",kql,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/kql/devcontainer.json
+SLT-02,"Slate 02: Incident Casework",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-03,"Slate 03: Sample and Process Analysis",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-04,"Slate 04: Platform Watch",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-05,"Slate 05: Pipeline Assurance",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-06,"Slate 06: Scripted Workflows",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-07,"Slate 07: Playbook Studio",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-08,"Slate 08: Range Practice",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json
+SLT-09,"Slate 09: Joint Exercise",light,https://codespaces.new/kestrel-range/range-kestrel-labs?quickstart=1&devcontainer_path=.devcontainer/light/devcontainer.json

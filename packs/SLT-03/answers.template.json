@@ -1,0 +1,39 @@
+{
+ "capabilities": [
+  "TODO"
+ ],
+ "indicators": [
+  "TODO"
+ ],
+ "attack_mapping": [
+  {
+   "technique": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "detections": [
+  {
+   "technique": "TODO",
+   "where": [
+    {
+     "field": "Behavior",
+     "op": "equals",
+     "value": "TODO"
+    }
+   ]
+  }
+ ],
+ "report_summary": "TODO",
+ "ot_scope": {
+  "source": "TODO",
+  "target": "TODO",
+  "function": "TODO",
+  "first_seen": "TODO"
+ },
+ "ot_actions": [
+  "TODO"
+ ],
+ "segmentation_gaps": [
+  "TODO"
+ ]
+}

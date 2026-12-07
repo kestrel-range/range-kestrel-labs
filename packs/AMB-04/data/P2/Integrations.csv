@@ -1,0 +1,6 @@
+RecordId,Integration,Owner,Permissions,TokenAge,AlgorithmSeen
+IN-1,ChatAssist Connect on the CRM,ellis.p@northwind.example,Contacts.Read.All,214 days,RSA-2048 key exchange
+IN-2,Maps API for dispatch,quinn.h@northwind.example,Read-only API key,45 days,AES-256
+IN-3,Payment processor gateway,jules.n@northwind.example,Payments.Write,30 days,unknown
+IN-4,Payroll file transfer (SFTP),avery.k@northwind.example,Upload to /payroll,120 days,
+IN-5,PartsLink supplier portal (fleet parts),,"Orders.ReadWrite, Vehicles.Read",200 days,

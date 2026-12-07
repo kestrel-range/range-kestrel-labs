@@ -1,0 +1,10 @@
+TestId,Technique,ReportId,Table
+PT-01,T1059.001,7c5292e901f9,DeviceProcessEvents
+PT-02,T1059.001,324f594329fe,DeviceProcessEvents
+PT-03,T1059.001,79cb5d3d6cf0,DeviceProcessEvents
+PT-04,T1059.001,045a9ea5c827,DeviceProcessEvents
+PT-05,T1003.001,59a5755f046b,DeviceProcessEvents
+PT-06,T1003.001,06cf7b5873be,DeviceProcessEvents
+PT-07,T1003.001,96f90d07bdac,DeviceProcessEvents
+PT-08,T1547.001,91a0e8d0d9f3,DeviceRegistryEvents
+PT-09,T1547.001,cf0596f9b55e,DeviceRegistryEvents

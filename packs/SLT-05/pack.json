@@ -1,0 +1,144 @@
+{
+ "code": "SLT-05",
+ "title": "Slate 05: Pipeline Assurance",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "RepoSearch": {
+   "cols": [
+    [
+     "File",
+     "string"
+    ],
+    [
+     "Line",
+     "int"
+    ],
+    [
+     "Text",
+     "string"
+    ]
+   ]
+  },
+  "Dependencies": {
+   "cols": [
+    [
+     "Package",
+     "string"
+    ],
+    [
+     "Version",
+     "string"
+    ],
+    [
+     "Advisory",
+     "string"
+    ],
+    [
+     "Severity",
+     "string"
+    ],
+    [
+     "FixedIn",
+     "string"
+    ]
+   ]
+  },
+  "Dockerfile": {
+   "cols": [
+    [
+     "Line",
+     "string"
+    ]
+   ]
+  },
+  "PipelineToday": {
+   "cols": [
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Value",
+     "string"
+    ]
+   ]
+  },
+  "PipelineStandard": {
+   "cols": [
+    [
+     "Control",
+     "string"
+    ],
+    [
+     "Requirement",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "pipeline",
+   "type": "object",
+   "task": "SLT-05-T1",
+   "row": "C1",
+   "help": "Object: stages (ordered list), gates (object: secret_scan, dependency_scan, image_scan each with enabled and blocking), on_gate_failure."
+  },
+  {
+   "name": "injected_defect_run",
+   "type": "object",
+   "task": "SLT-05-T1",
+   "row": "S2",
+   "help": "Object: defect_type, build_result (failed/passed), release_blocked (yes/no) from your test run."
+  },
+  {
+   "name": "corrected_run",
+   "type": "object",
+   "task": "SLT-05-T1",
+   "row": "S2",
+   "help": "Object: build_result, release_blocked after correction."
+  },
+  {
+   "name": "secrets_found",
+   "type": "list",
+   "task": "SLT-05-T2",
+   "row": "C2",
+   "help": "Objects: file, line. Only real secrets."
+  },
+  {
+   "name": "secrets_remediation",
+   "type": "list",
+   "task": "SLT-05-T2",
+   "row": "S3",
+   "help": "Objects: file, action (rotate and move to vault), rotated (yes/no)."
+  },
+  {
+   "name": "dependency_fixes",
+   "type": "list",
+   "task": "SLT-05-T2",
+   "row": "S4",
+   "help": "Objects: package, from_version, to_version."
+  },
+  {
+   "name": "image_fixes",
+   "type": "object",
+   "task": "SLT-05-T2",
+   "row": "S4",
+   "help": "Object: base_image, user, debug_env (removed yes/no)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SLT-05-T1",
+   "name": "Integrate required security controls into CI/CD so failures block release"
+  },
+  {
+   "id": "SLT-05-T2",
+   "name": "Identify and correct vulnerable or exposed secrets, dependencies, and images"
+  }
+ ]
+}

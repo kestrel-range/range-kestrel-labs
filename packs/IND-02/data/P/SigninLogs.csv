@@ -1,0 +1,324 @@
+TimeGenerated,ReportId,UserPrincipalName,AppDisplayName,IPAddress,Location,ResultType,AuthenticationRequirement
+2026-11-02T06:23:43Z,85f186534f58,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.0.9,US,0,multiFactorAuthentication
+2026-11-02T06:34:43Z,7dcc4a2b32a0,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.2.120,US,0,multiFactorAuthentication
+2026-11-02T07:35:28Z,7ea35ddf838d,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.3.48,US,0,multiFactorAuthentication
+2026-11-02T07:45:15Z,a08803ca9d77,tchen@nwfreight.example,Office 365 Exchange Online,198.18.2.107,US,0,multiFactorAuthentication
+2026-11-02T08:02:22Z,f28c0599cb85,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.2.139,US,0,multiFactorAuthentication
+2026-11-02T08:27:25Z,8320e297d216,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.3.94,US,0,multiFactorAuthentication
+2026-11-02T08:29:14Z,28af16dd5f25,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.1.89,US,0,multiFactorAuthentication
+2026-11-02T08:38:04Z,befbcbfe0399,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.3.45,US,0,multiFactorAuthentication
+2026-11-02T09:19:55Z,50bab9487208,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.1.152,US,0,multiFactorAuthentication
+2026-11-02T09:28:35Z,c12f495779b7,tchen@nwfreight.example,Office 365 Exchange Online,198.18.2.154,US,0,multiFactorAuthentication
+2026-11-02T09:37:12Z,719833e7c3a7,ewright@nwfreight.example,Office 365 Exchange Online,198.18.3.225,US,0,multiFactorAuthentication
+2026-11-02T09:38:45Z,d724c245e9b5,ewright@nwfreight.example,Office 365 Exchange Online,198.18.3.183,US,0,multiFactorAuthentication
+2026-11-02T09:58:31Z,f192d9fc57ca,ltran@nwfreight.example,Office 365 Exchange Online,198.18.3.237,US,0,multiFactorAuthentication
+2026-11-02T10:44:22Z,f555aa57c4e1,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.1.11,US,0,multiFactorAuthentication
+2026-11-02T11:11:27Z,cf9340759899,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.0.222,US,0,multiFactorAuthentication
+2026-11-02T11:35:23Z,1b6fd196fe6b,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.3.216,US,0,multiFactorAuthentication
+2026-11-02T11:43:55Z,b4587d3fa957,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.1.130,US,0,multiFactorAuthentication
+2026-11-02T12:02:01Z,9de87fb52b94,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.2.113,US,0,multiFactorAuthentication
+2026-11-02T12:24:43Z,2d58dc8bb60e,ewright@nwfreight.example,Office 365 Exchange Online,198.18.0.71,US,0,multiFactorAuthentication
+2026-11-02T12:36:48Z,f1aa9a1380e4,cevans@nwfreight.example,Office 365 Exchange Online,198.18.3.23,US,0,multiFactorAuthentication
+2026-11-02T12:43:16Z,a72392c2789a,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.1.75,US,0,multiFactorAuthentication
+2026-11-02T13:18:58Z,c077e0bd32b1,vross@nwfreight.example,Northwind Dispatch Portal,198.18.1.249,US,0,multiFactorAuthentication
+2026-11-02T13:24:44Z,25be3c8e1e62,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.0.197,US,0,multiFactorAuthentication
+2026-11-02T13:29:34Z,901085e222dc,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.0.141,US,0,multiFactorAuthentication
+2026-11-02T14:19:22Z,a2e0759d76b2,jparks@nwfreight.example,Office 365 Exchange Online,198.18.0.241,US,0,multiFactorAuthentication
+2026-11-02T14:49:34Z,2af6201dac90,rcole@nwfreight.example,Office 365 Exchange Online,198.18.2.52,US,0,multiFactorAuthentication
+2026-11-02T15:33:13Z,ec11a75e96f7,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.1.37,US,0,multiFactorAuthentication
+2026-11-02T15:54:50Z,a5cb33e29681,mreyes@nwfreight.example,Office 365 Exchange Online,198.18.1.88,US,0,multiFactorAuthentication
+2026-11-02T15:59:37Z,f53eb1a378ae,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.2.11,US,0,multiFactorAuthentication
+2026-11-02T16:11:18Z,782d65558d0e,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.0.134,US,0,multiFactorAuthentication
+2026-11-02T16:44:25Z,ee5f37fa9edc,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.0.189,US,0,multiFactorAuthentication
+2026-11-02T16:49:17Z,5fc98cecebcf,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.1.248,US,0,multiFactorAuthentication
+2026-11-02T17:11:26Z,b6ec1971d0b8,vross@nwfreight.example,Office 365 Exchange Online,198.18.2.72,US,0,multiFactorAuthentication
+2026-11-02T17:29:32Z,9a5e5f703b3d,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.0.182,US,0,multiFactorAuthentication
+2026-11-02T17:57:30Z,0e1d7de4e08e,hkim@nwfreight.example,Office 365 Exchange Online,198.18.0.225,US,0,multiFactorAuthentication
+2026-11-02T18:14:38Z,9f0d2aaa0216,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.0.10,US,0,multiFactorAuthentication
+2026-11-02T19:16:14Z,2d5e09afe57f,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.2.49,US,0,multiFactorAuthentication
+2026-11-02T19:34:10Z,fae8b7c2a511,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.3.2,US,0,multiFactorAuthentication
+2026-11-02T19:51:11Z,d850b4fd0565,hkim@nwfreight.example,Office 365 Exchange Online,198.18.2.76,US,0,multiFactorAuthentication
+2026-11-02T19:57:15Z,ec57949ece49,tchen@nwfreight.example,Office 365 Exchange Online,198.18.2.171,US,0,multiFactorAuthentication
+2026-11-03T06:03:23Z,6a470e8f2fcd,vross@nwfreight.example,Northwind Dispatch Portal,198.18.3.183,US,0,multiFactorAuthentication
+2026-11-03T06:15:41Z,8853f30b5dd0,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.0.212,US,0,multiFactorAuthentication
+2026-11-03T06:18:21Z,b25ec45cb74a,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.1.106,US,0,multiFactorAuthentication
+2026-11-03T06:24:46Z,620a67bae8be,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.2.26,US,0,multiFactorAuthentication
+2026-11-03T06:54:03Z,d2ebe902116d,ewright@nwfreight.example,Office 365 Exchange Online,198.18.0.28,US,0,multiFactorAuthentication
+2026-11-03T07:16:12Z,628e1911b30e,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.0.30,US,0,multiFactorAuthentication
+2026-11-03T07:55:16Z,ef21e4ae0506,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.3.30,US,0,multiFactorAuthentication
+2026-11-03T09:20:20Z,d73c6b74ed50,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.3.51,US,0,multiFactorAuthentication
+2026-11-03T09:29:10Z,76a74481276a,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.3.106,US,0,multiFactorAuthentication
+2026-11-03T09:35:15Z,408c100841d6,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.3.154,US,0,multiFactorAuthentication
+2026-11-03T10:10:09Z,c87a311840a9,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.1.187,US,0,multiFactorAuthentication
+2026-11-03T10:11:02Z,ac106386bb6b,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.1.231,US,0,multiFactorAuthentication
+2026-11-03T11:34:11Z,eabcec93eb1e,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.0.211,US,0,multiFactorAuthentication
+2026-11-03T11:49:18Z,ee32b7f91bff,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.2.22,US,0,multiFactorAuthentication
+2026-11-03T12:16:34Z,7ea944b0d2c5,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.3.69,US,0,multiFactorAuthentication
+2026-11-03T12:55:09Z,5c178574d230,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.0.11,US,0,multiFactorAuthentication
+2026-11-03T13:11:43Z,a36708358d6f,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.2.117,US,0,multiFactorAuthentication
+2026-11-03T13:55:34Z,e4eab09f312b,nbrooks@nwfreight.example,Northwind Dispatch Portal,198.18.2.89,US,0,multiFactorAuthentication
+2026-11-03T14:03:43Z,f88e76a30703,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.3.72,US,0,multiFactorAuthentication
+2026-11-03T14:10:18Z,b40ccd2f9cad,cevans@nwfreight.example,Office 365 Exchange Online,198.18.2.145,US,0,multiFactorAuthentication
+2026-11-03T14:17:51Z,464b1e473bb5,kpatel@nwfreight.example,Northwind Dispatch Portal,198.18.2.10,US,0,multiFactorAuthentication
+2026-11-03T14:37:49Z,eb9767d1f808,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.1.243,US,0,multiFactorAuthentication
+2026-11-03T14:38:59Z,8ac6272c6bbb,jparks@nwfreight.example,Office 365 Exchange Online,198.18.3.179,US,0,multiFactorAuthentication
+2026-11-03T14:45:25Z,bc2825a121ab,ltran@nwfreight.example,Office 365 Exchange Online,198.18.3.123,US,0,multiFactorAuthentication
+2026-11-03T14:49:16Z,f865dc983eb7,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.0.45,US,0,multiFactorAuthentication
+2026-11-03T15:01:06Z,763841dab052,aokafor@nwfreight.example,Northwind Dispatch Portal,198.18.1.12,US,0,multiFactorAuthentication
+2026-11-03T15:32:40Z,97de5b46021d,dlopez@nwfreight.example,Office 365 Exchange Online,198.18.0.8,US,0,multiFactorAuthentication
+2026-11-03T15:47:34Z,2554d15969d6,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.3.44,US,0,multiFactorAuthentication
+2026-11-03T16:17:44Z,9016fc07a173,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.2.14,US,0,multiFactorAuthentication
+2026-11-03T16:44:47Z,2e3700d7031e,hkim@nwfreight.example,Office 365 Exchange Online,198.18.1.108,US,0,multiFactorAuthentication
+2026-11-03T16:46:21Z,7c61b02bc08c,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.2.100,US,0,multiFactorAuthentication
+2026-11-03T17:07:43Z,004cea81d22d,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.2.236,US,0,multiFactorAuthentication
+2026-11-03T17:19:51Z,6a273a9abb06,tchen@nwfreight.example,Office 365 Exchange Online,198.18.0.183,US,0,multiFactorAuthentication
+2026-11-03T17:23:29Z,9fd825cf2d8e,tchen@nwfreight.example,Office 365 Exchange Online,198.18.0.136,US,0,multiFactorAuthentication
+2026-11-03T17:34:43Z,faeb1b7e5fde,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.0.26,US,0,multiFactorAuthentication
+2026-11-03T18:26:22Z,46c9d510e365,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.0.177,US,0,multiFactorAuthentication
+2026-11-03T18:41:50Z,37e9f113c035,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.2.143,US,0,multiFactorAuthentication
+2026-11-03T18:47:21Z,147f2ebb96d4,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.1.23,US,0,multiFactorAuthentication
+2026-11-03T19:10:35Z,1b4807882f49,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.1.199,US,0,multiFactorAuthentication
+2026-11-03T19:12:19Z,1e87c6cf2210,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.1.142,US,0,multiFactorAuthentication
+2026-11-04T06:04:08Z,a980cd30193f,vross@nwfreight.example,Office 365 Exchange Online,198.18.1.148,US,0,multiFactorAuthentication
+2026-11-04T06:13:31Z,7d866745cd4d,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.2.69,US,0,multiFactorAuthentication
+2026-11-04T06:16:40Z,4cd55a42e51a,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.3.70,US,0,multiFactorAuthentication
+2026-11-04T06:28:29Z,7b49891fa81b,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.0.239,US,0,multiFactorAuthentication
+2026-11-04T06:55:30Z,6ca2d23ec66e,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.0.245,US,0,multiFactorAuthentication
+2026-11-04T07:26:29Z,525c7dde3a5f,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.1.173,US,0,multiFactorAuthentication
+2026-11-04T07:45:56Z,1b7ec0b91843,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.3.93,US,0,multiFactorAuthentication
+2026-11-04T08:14:07Z,7caa72436544,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.2.159,US,0,multiFactorAuthentication
+2026-11-04T08:16:29Z,71e5476f8635,bharris@nwfreight.example,Office 365 Exchange Online,198.18.1.239,US,0,multiFactorAuthentication
+2026-11-04T08:24:58Z,44f7b8deb32a,hkim@nwfreight.example,Office 365 Exchange Online,198.18.1.110,US,0,multiFactorAuthentication
+2026-11-04T08:29:30Z,c74a6bdd4628,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.2.218,US,0,multiFactorAuthentication
+2026-11-04T08:50:38Z,a9af04f1fe9c,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.2.5,US,0,multiFactorAuthentication
+2026-11-04T09:13:59Z,bab9717e558a,vross@nwfreight.example,Northwind Dispatch Portal,198.18.2.173,US,0,multiFactorAuthentication
+2026-11-04T09:14:20Z,55819e5b3705,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.0.112,US,0,multiFactorAuthentication
+2026-11-04T09:17:54Z,d4b6a6cd5303,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.0.163,US,0,multiFactorAuthentication
+2026-11-04T09:25:21Z,51d5c97aa2c6,cevans@nwfreight.example,Office 365 Exchange Online,198.18.3.69,US,0,multiFactorAuthentication
+2026-11-04T10:12:56Z,0a87c9e63225,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.2.47,US,0,multiFactorAuthentication
+2026-11-04T10:54:00Z,ad7895de5cd6,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.2.204,US,0,multiFactorAuthentication
+2026-11-04T11:29:55Z,1699c2d403d8,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.2.116,US,0,multiFactorAuthentication
+2026-11-04T12:59:52Z,2ca42eff236d,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.1.110,US,0,multiFactorAuthentication
+2026-11-04T13:20:40Z,dd5fd98557bc,vross@nwfreight.example,Northwind Dispatch Portal,198.18.2.63,US,0,multiFactorAuthentication
+2026-11-04T14:09:38Z,fb5df7e04249,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.0.222,US,0,multiFactorAuthentication
+2026-11-04T14:14:22Z,57bf727a81ef,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.0.59,US,0,multiFactorAuthentication
+2026-11-04T14:45:31Z,f2564334eeb4,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.0.34,US,0,multiFactorAuthentication
+2026-11-04T15:09:38Z,8facf891e927,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.2.166,US,0,multiFactorAuthentication
+2026-11-04T15:21:27Z,dd624cb3078f,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.0.118,US,0,multiFactorAuthentication
+2026-11-04T15:38:19Z,3983f3aa6239,tchen@nwfreight.example,Office 365 Exchange Online,198.18.3.47,US,0,multiFactorAuthentication
+2026-11-04T16:17:52Z,b48806367cf9,mjames@nwfreight.example,Office 365 Exchange Online,198.18.1.98,US,0,multiFactorAuthentication
+2026-11-04T16:31:38Z,c6d1b51f3177,ltran@nwfreight.example,Office 365 Exchange Online,198.18.0.66,US,0,multiFactorAuthentication
+2026-11-04T16:35:14Z,54ba3dfef499,vross@nwfreight.example,Northwind Dispatch Portal,198.18.0.202,US,0,multiFactorAuthentication
+2026-11-04T16:42:56Z,ad61f5070669,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.3.184,US,0,multiFactorAuthentication
+2026-11-04T16:48:32Z,291dc27c8e22,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.3.203,US,0,multiFactorAuthentication
+2026-11-04T17:22:49Z,40d1132d6f12,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.1.116,US,0,multiFactorAuthentication
+2026-11-04T17:49:47Z,dc54ef4cf235,cevans@nwfreight.example,Office 365 Exchange Online,198.18.0.73,US,0,multiFactorAuthentication
+2026-11-04T18:08:15Z,eb52c9e866c3,kpatel@nwfreight.example,Northwind Dispatch Portal,198.18.1.35,US,0,multiFactorAuthentication
+2026-11-04T18:16:05Z,129f78817914,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.3.180,US,0,multiFactorAuthentication
+2026-11-04T18:26:01Z,c12a846c342a,bharris@nwfreight.example,Office 365 Exchange Online,198.18.0.34,US,0,multiFactorAuthentication
+2026-11-04T19:09:19Z,d5c7e3d0490d,hkim@nwfreight.example,Office 365 Exchange Online,198.18.0.238,US,0,multiFactorAuthentication
+2026-11-04T19:29:58Z,d65256daa5af,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.2.38,US,0,multiFactorAuthentication
+2026-11-04T19:58:34Z,a19dcc3e3806,mreyes@nwfreight.example,Office 365 Exchange Online,198.18.1.169,US,0,multiFactorAuthentication
+2026-11-05T06:24:13Z,e436a6706802,hkim@nwfreight.example,Office 365 Exchange Online,198.18.1.105,US,0,multiFactorAuthentication
+2026-11-05T06:40:54Z,978065907d0c,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.1.104,US,0,multiFactorAuthentication
+2026-11-05T07:12:51Z,e557e5382fb5,hkim@nwfreight.example,Office 365 Exchange Online,198.18.2.80,US,0,multiFactorAuthentication
+2026-11-05T07:15:29Z,130da9fca198,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.1.131,US,0,multiFactorAuthentication
+2026-11-05T07:28:36Z,ab87cd3e749b,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.0.185,US,0,multiFactorAuthentication
+2026-11-05T07:43:30Z,9981989dcfff,vross@nwfreight.example,Northwind Dispatch Portal,198.18.0.71,US,0,multiFactorAuthentication
+2026-11-05T07:54:01Z,5c498e005d88,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.2.250,US,0,multiFactorAuthentication
+2026-11-05T08:14:37Z,3a1509ed1a50,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.3.183,US,0,multiFactorAuthentication
+2026-11-05T08:33:45Z,24bd293ec0ac,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.2.22,US,0,multiFactorAuthentication
+2026-11-05T08:52:59Z,2d8824db573e,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.2.37,US,0,multiFactorAuthentication
+2026-11-05T09:05:44Z,5d462127e639,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.0.197,US,0,multiFactorAuthentication
+2026-11-05T09:25:40Z,dba5302d7b47,rcole@nwfreight.example,Office 365 Exchange Online,198.18.3.240,US,0,multiFactorAuthentication
+2026-11-05T09:46:19Z,0b905dcc318a,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.1.23,US,0,multiFactorAuthentication
+2026-11-05T10:13:35Z,e714d47cd47c,mreyes@nwfreight.example,Office 365 Exchange Online,198.18.2.200,US,0,multiFactorAuthentication
+2026-11-05T10:32:27Z,f28263d26306,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.1.90,US,0,multiFactorAuthentication
+2026-11-05T11:04:02Z,940ceaa88146,jparks@nwfreight.example,Office 365 Exchange Online,198.18.1.196,US,0,multiFactorAuthentication
+2026-11-05T11:22:41Z,37f6acb10ef5,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.3.124,US,0,multiFactorAuthentication
+2026-11-05T11:23:38Z,d35cd12bcb63,hkim@nwfreight.example,Office 365 Exchange Online,198.18.1.152,US,0,multiFactorAuthentication
+2026-11-05T11:26:33Z,cc8746dc1661,ltran@nwfreight.example,Office 365 Exchange Online,198.18.2.86,US,0,multiFactorAuthentication
+2026-11-05T11:37:51Z,4ed0b30a9c24,vross@nwfreight.example,Office 365 Exchange Online,198.18.1.220,US,0,multiFactorAuthentication
+2026-11-05T12:35:53Z,dca1d899955d,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.3.156,US,0,multiFactorAuthentication
+2026-11-05T12:38:18Z,bdf8b56c5c1b,vross@nwfreight.example,Office 365 Exchange Online,198.18.1.137,US,0,multiFactorAuthentication
+2026-11-05T12:41:21Z,c52ff94e8864,mjames@nwfreight.example,Office 365 Exchange Online,198.18.3.92,US,0,multiFactorAuthentication
+2026-11-05T12:44:53Z,e0d9c013249a,rcole@nwfreight.example,Office 365 Exchange Online,198.18.1.188,US,0,multiFactorAuthentication
+2026-11-05T12:53:36Z,0c4c6fcdc6b5,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.1.243,US,0,multiFactorAuthentication
+2026-11-05T12:56:29Z,e15c510eaaee,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.3.218,US,0,multiFactorAuthentication
+2026-11-05T13:05:23Z,05059e1085ec,ltran@nwfreight.example,Office 365 Exchange Online,198.18.2.11,US,0,multiFactorAuthentication
+2026-11-05T13:51:16Z,889e195b998b,hkim@nwfreight.example,Office 365 Exchange Online,198.18.2.45,US,0,multiFactorAuthentication
+2026-11-05T14:06:51Z,1480ddb5a469,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.1.250,US,0,multiFactorAuthentication
+2026-11-05T14:14:17Z,af60665ae653,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.2.184,US,0,multiFactorAuthentication
+2026-11-05T15:36:08Z,51d9d3b444ab,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.2.127,US,0,multiFactorAuthentication
+2026-11-05T17:12:15Z,a90c1c09fdd5,ewright@nwfreight.example,Office 365 Exchange Online,198.18.0.206,US,0,multiFactorAuthentication
+2026-11-05T17:17:13Z,d9334a3538ae,ewright@nwfreight.example,Office 365 Exchange Online,198.18.1.221,US,0,multiFactorAuthentication
+2026-11-05T17:41:17Z,a2b5200c2ae5,ltran@nwfreight.example,Office 365 Exchange Online,198.18.1.236,US,0,multiFactorAuthentication
+2026-11-05T18:49:13Z,3131acc5eea8,vross@nwfreight.example,Northwind Dispatch Portal,198.18.1.38,US,0,multiFactorAuthentication
+2026-11-05T19:05:17Z,947b41e61b42,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.1.33,US,0,multiFactorAuthentication
+2026-11-05T19:20:34Z,13c77f17082c,vross@nwfreight.example,Northwind Dispatch Portal,198.18.0.102,US,0,multiFactorAuthentication
+2026-11-05T19:25:55Z,ee5f51661294,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.2.195,US,0,multiFactorAuthentication
+2026-11-05T19:45:00Z,e21210ee4c49,tchen@nwfreight.example,Office 365 Exchange Online,198.18.2.190,US,0,multiFactorAuthentication
+2026-11-05T19:54:18Z,4b1307483faf,jparks@nwfreight.example,Office 365 Exchange Online,198.18.1.6,US,0,multiFactorAuthentication
+2026-11-06T06:40:46Z,db0cb7da79b6,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.2.120,US,0,multiFactorAuthentication
+2026-11-06T06:47:02Z,26752c7c64a4,mjames@nwfreight.example,Office 365 Exchange Online,198.18.0.154,US,0,multiFactorAuthentication
+2026-11-06T07:17:44Z,63a84d6e28b0,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.3.205,US,0,multiFactorAuthentication
+2026-11-06T07:27:18Z,a578ae11cd6d,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.2.49,US,0,multiFactorAuthentication
+2026-11-06T07:33:12Z,bdfcafbc2b30,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.1.211,US,0,multiFactorAuthentication
+2026-11-06T07:41:01Z,5426da7b65ca,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.0.116,US,0,multiFactorAuthentication
+2026-11-06T07:47:57Z,adb2e33c0abd,cevans@nwfreight.example,Office 365 Exchange Online,198.18.2.162,US,0,multiFactorAuthentication
+2026-11-06T07:56:44Z,a99c97ac4091,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.0.141,US,0,multiFactorAuthentication
+2026-11-06T08:48:06Z,2d9f63654805,nbrooks@nwfreight.example,Northwind Dispatch Portal,198.18.1.69,US,0,multiFactorAuthentication
+2026-11-06T08:52:29Z,3ebdf99e1135,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.2.184,US,0,multiFactorAuthentication
+2026-11-06T08:52:53Z,7fb25d745ee6,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.0.99,US,0,multiFactorAuthentication
+2026-11-06T09:26:54Z,4177f195e187,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.0.30,US,0,multiFactorAuthentication
+2026-11-06T09:46:32Z,37caed9896d2,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.0.150,US,0,multiFactorAuthentication
+2026-11-06T11:17:49Z,5e81fb2b7546,hkim@nwfreight.example,Office 365 Exchange Online,198.18.0.124,US,0,multiFactorAuthentication
+2026-11-06T11:25:15Z,7a33c9d706da,hkim@nwfreight.example,Office 365 Exchange Online,198.18.0.95,US,0,multiFactorAuthentication
+2026-11-06T12:32:36Z,7968766eb2db,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.2.57,US,0,multiFactorAuthentication
+2026-11-06T12:55:12Z,26533ca183ee,mreyes@nwfreight.example,Office 365 Exchange Online,198.18.3.183,US,0,multiFactorAuthentication
+2026-11-06T12:57:58Z,cc2b4e58266d,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.3.75,US,0,multiFactorAuthentication
+2026-11-06T13:36:09Z,686b8652f3c2,rcole@nwfreight.example,Office 365 Exchange Online,198.18.1.61,US,0,multiFactorAuthentication
+2026-11-06T14:05:50Z,a66f6e273033,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.0.84,US,0,multiFactorAuthentication
+2026-11-06T15:02:37Z,2611415363fc,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.3.99,US,0,multiFactorAuthentication
+2026-11-06T15:54:54Z,bce384db109b,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.0.121,US,0,multiFactorAuthentication
+2026-11-06T15:57:41Z,00825a6eb594,mjames@nwfreight.example,Office 365 Exchange Online,198.18.2.104,US,0,multiFactorAuthentication
+2026-11-06T16:01:18Z,dc298ae1a9e1,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.0.82,US,0,multiFactorAuthentication
+2026-11-06T16:39:06Z,27d6fdb985ab,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.2.83,US,0,multiFactorAuthentication
+2026-11-06T16:54:15Z,3bc27a75824c,aokafor@nwfreight.example,Northwind Dispatch Portal,198.18.3.153,US,0,multiFactorAuthentication
+2026-11-06T17:02:04Z,a3a6521cece9,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.2.17,US,0,multiFactorAuthentication
+2026-11-06T17:22:07Z,ea1c7dee1aeb,kpatel@nwfreight.example,Northwind Dispatch Portal,198.18.0.35,US,0,multiFactorAuthentication
+2026-11-06T17:46:57Z,e2a74aefd547,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.3.152,US,0,multiFactorAuthentication
+2026-11-06T18:06:56Z,d2ea69f68d8c,tchen@nwfreight.example,Office 365 Exchange Online,198.18.3.80,US,0,multiFactorAuthentication
+2026-11-06T18:29:42Z,9efa96e42ef6,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.3.30,US,0,multiFactorAuthentication
+2026-11-06T18:33:26Z,ff8076a63152,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.1.234,US,0,multiFactorAuthentication
+2026-11-06T18:49:44Z,a7b86a2b8f18,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.0.225,US,0,multiFactorAuthentication
+2026-11-06T18:57:22Z,4b386ea811e9,aokafor@nwfreight.example,Office 365 Exchange Online,198.18.3.198,US,0,multiFactorAuthentication
+2026-11-06T19:07:53Z,d910b50852f6,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.1.74,US,0,multiFactorAuthentication
+2026-11-06T19:15:20Z,3862a03ab87e,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.0.33,US,0,multiFactorAuthentication
+2026-11-06T19:34:39Z,f453c224de8f,vross@nwfreight.example,Northwind Dispatch Portal,198.18.3.2,US,0,multiFactorAuthentication
+2026-11-06T19:38:12Z,0916257f3549,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.1.119,US,0,multiFactorAuthentication
+2026-11-06T19:40:29Z,63ea1a8eff98,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.2.55,US,0,multiFactorAuthentication
+2026-11-06T19:58:32Z,5f29fd56a9c8,mjames@nwfreight.example,Office 365 Exchange Online,198.18.3.236,US,0,multiFactorAuthentication
+2026-11-07T06:18:55Z,c8b30a1780c7,hkim@nwfreight.example,Office 365 Exchange Online,198.18.1.96,US,0,multiFactorAuthentication
+2026-11-07T06:40:55Z,0a7a0dd188b6,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.0.191,US,0,multiFactorAuthentication
+2026-11-07T07:07:17Z,309991206cdb,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.0.222,US,0,multiFactorAuthentication
+2026-11-07T07:39:20Z,5d61e0e4f3cd,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.2.88,US,0,multiFactorAuthentication
+2026-11-07T09:25:11Z,5979093b294d,mjames@nwfreight.example,Office 365 Exchange Online,198.18.0.98,US,0,multiFactorAuthentication
+2026-11-07T09:57:32Z,9e8aaaac1900,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.3.81,US,0,multiFactorAuthentication
+2026-11-07T09:58:56Z,9610bee39453,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.0.97,US,0,multiFactorAuthentication
+2026-11-07T09:59:45Z,231062bd0c0c,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.1.189,US,0,multiFactorAuthentication
+2026-11-07T10:01:51Z,0dac7557af82,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.1.139,US,0,multiFactorAuthentication
+2026-11-07T10:14:43Z,f29a331ebfaa,ltran@nwfreight.example,Office 365 Exchange Online,198.18.2.68,US,0,multiFactorAuthentication
+2026-11-07T10:37:19Z,d80f96f87004,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.3.43,US,0,multiFactorAuthentication
+2026-11-07T11:13:09Z,9c103e3cf67e,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.1.64,US,0,multiFactorAuthentication
+2026-11-07T11:27:12Z,2cf99b61415c,vross@nwfreight.example,Office 365 Exchange Online,198.18.0.25,US,0,multiFactorAuthentication
+2026-11-07T11:48:09Z,8fce783c004f,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.1.205,US,0,multiFactorAuthentication
+2026-11-07T12:23:19Z,a85599eb21ec,mjames@nwfreight.example,Office 365 Exchange Online,198.18.2.134,US,0,multiFactorAuthentication
+2026-11-07T13:03:53Z,4b37652d5862,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.3.41,US,0,multiFactorAuthentication
+2026-11-07T13:23:31Z,7c2664629fed,cevans@nwfreight.example,Office 365 Exchange Online,198.18.2.198,US,0,multiFactorAuthentication
+2026-11-07T13:26:45Z,da6d654a8fe7,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.1.103,US,0,multiFactorAuthentication
+2026-11-07T13:30:08Z,95cdcc6f8c21,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.0.231,US,0,multiFactorAuthentication
+2026-11-07T13:33:34Z,a3e434660b83,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.1.27,US,0,multiFactorAuthentication
+2026-11-07T13:42:10Z,0fcf2322a1c3,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.3.106,US,0,multiFactorAuthentication
+2026-11-07T14:09:40Z,d4a627133882,vross@nwfreight.example,Office 365 Exchange Online,198.18.2.173,US,0,multiFactorAuthentication
+2026-11-07T15:42:54Z,9b0ffce7233e,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.2.62,US,0,multiFactorAuthentication
+2026-11-07T15:43:51Z,f528b153e74b,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.0.74,US,0,multiFactorAuthentication
+2026-11-07T16:16:20Z,356a26f37c7d,aokafor@nwfreight.example,Northwind Dispatch Portal,198.18.1.144,US,0,multiFactorAuthentication
+2026-11-07T16:33:47Z,b5016d897a49,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.2.7,US,0,multiFactorAuthentication
+2026-11-07T16:54:07Z,f0865015a558,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.3.164,US,0,multiFactorAuthentication
+2026-11-07T17:04:39Z,ef99a284459d,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.0.7,US,0,multiFactorAuthentication
+2026-11-07T17:12:34Z,2340ef7a9572,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.0.109,US,0,multiFactorAuthentication
+2026-11-07T17:34:16Z,d012bb9b17d2,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.0.113,US,0,multiFactorAuthentication
+2026-11-07T18:18:55Z,6bc2c099a854,vross@nwfreight.example,Office 365 Exchange Online,198.18.3.98,US,0,multiFactorAuthentication
+2026-11-07T18:40:02Z,09d9372198a8,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.0.211,US,0,multiFactorAuthentication
+2026-11-07T18:48:52Z,8581c4379bb6,mjames@nwfreight.example,Office 365 Exchange Online,198.18.2.179,US,0,multiFactorAuthentication
+2026-11-07T18:50:07Z,4793aa7abcca,mjames@nwfreight.example,Office 365 Exchange Online,198.18.3.183,US,0,multiFactorAuthentication
+2026-11-07T18:52:12Z,06eb0e33aab2,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.1.111,US,0,multiFactorAuthentication
+2026-11-07T19:20:51Z,c6252e8aabe0,kpatel@nwfreight.example,Northwind Dispatch Portal,198.18.3.45,US,0,multiFactorAuthentication
+2026-11-07T19:25:25Z,80e887a8db38,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.2.202,US,0,multiFactorAuthentication
+2026-11-07T19:38:33Z,d408e222ece1,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.2.147,US,0,multiFactorAuthentication
+2026-11-07T19:44:50Z,ccf378bdf87a,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.0.23,US,0,multiFactorAuthentication
+2026-11-07T19:57:32Z,381b79763f79,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.3.244,US,0,multiFactorAuthentication
+2026-11-08T06:03:23Z,cc5c5a5eab16,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.2.186,US,0,multiFactorAuthentication
+2026-11-08T06:48:13Z,a00993844706,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.1.193,US,0,multiFactorAuthentication
+2026-11-08T06:54:14Z,0eade4f77aba,tchen@nwfreight.example,Northwind Dispatch Portal,198.18.2.204,US,0,multiFactorAuthentication
+2026-11-08T06:55:21Z,e5c6ce6bc105,dlopez@nwfreight.example,Office 365 Exchange Online,198.18.2.182,US,0,multiFactorAuthentication
+2026-11-08T07:50:26Z,a7f5912a8dbb,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.0.144,US,0,multiFactorAuthentication
+2026-11-08T08:03:34Z,84a72895393d,rcole@nwfreight.example,Northwind Dispatch Portal,198.18.1.110,US,0,multiFactorAuthentication
+2026-11-08T08:08:58Z,a56f455debc0,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.0.96,US,0,multiFactorAuthentication
+2026-11-08T08:14:01Z,70067d699a87,bharris@nwfreight.example,Office 365 Exchange Online,198.18.2.236,US,0,multiFactorAuthentication
+2026-11-08T09:40:41Z,f0fa2ccf0480,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.2.6,US,0,multiFactorAuthentication
+2026-11-08T10:10:54Z,191a75959e71,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.1.41,US,0,multiFactorAuthentication
+2026-11-08T10:51:03Z,d2e09b1f000b,jparks@nwfreight.example,Office 365 Exchange Online,198.18.2.94,US,0,multiFactorAuthentication
+2026-11-08T11:34:12Z,103c735def9c,ewright@nwfreight.example,Office 365 Exchange Online,198.18.3.135,US,0,multiFactorAuthentication
+2026-11-08T11:34:23Z,331d7413943b,rcole@nwfreight.example,Office 365 Exchange Online,198.18.2.9,US,0,multiFactorAuthentication
+2026-11-08T11:44:12Z,125c6121b6d3,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.1.102,US,0,multiFactorAuthentication
+2026-11-08T11:55:02Z,45d3be763e1c,hkim@nwfreight.example,Office 365 Exchange Online,198.18.2.188,US,0,multiFactorAuthentication
+2026-11-08T12:00:45Z,bc311fee3bde,ltran@nwfreight.example,Office 365 Exchange Online,198.18.1.71,US,0,multiFactorAuthentication
+2026-11-08T12:09:31Z,c493c677a1e0,jparks@nwfreight.example,Office 365 Exchange Online,198.18.3.145,US,0,multiFactorAuthentication
+2026-11-08T12:46:41Z,611c7eedaf91,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.3.34,US,0,multiFactorAuthentication
+2026-11-08T13:23:07Z,547197eb486a,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.3.244,US,0,multiFactorAuthentication
+2026-11-08T13:23:20Z,dee517b18641,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.0.2,US,0,multiFactorAuthentication
+2026-11-08T13:26:06Z,d6a1ffc03401,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.1.59,US,0,multiFactorAuthentication
+2026-11-08T13:59:37Z,2ce335614341,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.2.155,US,0,multiFactorAuthentication
+2026-11-08T14:22:53Z,102e320f2fbe,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.1.33,US,0,multiFactorAuthentication
+2026-11-08T14:33:26Z,4c1b50feee9c,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.0.195,US,0,multiFactorAuthentication
+2026-11-08T14:52:00Z,42540cbdda83,cevans@nwfreight.example,Office 365 Exchange Online,198.18.3.118,US,0,multiFactorAuthentication
+2026-11-08T15:18:58Z,0ae425ef4e12,mreyes@nwfreight.example,Northwind Dispatch Portal,198.18.1.84,US,0,multiFactorAuthentication
+2026-11-08T15:36:26Z,1b4a0af55f6b,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.0.111,US,0,multiFactorAuthentication
+2026-11-08T16:15:00Z,4e879c580388,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.3.192,US,0,multiFactorAuthentication
+2026-11-08T16:49:54Z,df21f4e72b19,mreyes@nwfreight.example,Office 365 Exchange Online,198.18.3.104,US,0,multiFactorAuthentication
+2026-11-08T17:01:52Z,36cfdce1ba70,rcole@nwfreight.example,Office 365 Exchange Online,198.18.1.78,US,0,multiFactorAuthentication
+2026-11-08T17:10:17Z,a55f4feb0e35,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.1.235,US,0,multiFactorAuthentication
+2026-11-08T17:16:11Z,df2ea31f9513,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.1.58,US,0,multiFactorAuthentication
+2026-11-08T17:22:58Z,cd2ddc5cb698,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.2.115,US,0,multiFactorAuthentication
+2026-11-08T17:31:46Z,422d0a841066,ewright@nwfreight.example,Office 365 Exchange Online,198.18.3.69,US,0,multiFactorAuthentication
+2026-11-08T17:49:18Z,9e0801ed206c,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.1.71,US,0,multiFactorAuthentication
+2026-11-08T18:08:41Z,e478fdd438cf,nbrooks@nwfreight.example,Northwind Dispatch Portal,198.18.3.180,US,0,multiFactorAuthentication
+2026-11-08T18:15:00Z,a7c58f2ac1f1,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.3.136,US,0,multiFactorAuthentication
+2026-11-08T18:54:23Z,142ccd434155,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.1.229,US,0,multiFactorAuthentication
+2026-11-08T19:49:42Z,a695334ab03c,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.3.62,US,0,multiFactorAuthentication
+2026-11-08T19:50:34Z,189d50bc2133,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.3.143,US,0,multiFactorAuthentication
+2026-11-09T02:28:19Z,f0fb696e942f,svc-dispatch@nwfreight.example,Northwind Dispatch Portal,203.0.113.45,RO,50074,singleFactorAuthentication
+2026-11-09T02:35:52Z,aed1fa70f775,svc-dispatch@nwfreight.example,Northwind Dispatch Portal,203.0.113.45,RO,0,singleFactorAuthentication
+2026-11-09T03:29:47Z,a1d7f9df9079,svc-dispatch@nwfreight.example,Northwind Dispatch Portal,203.0.113.45,RO,50074,singleFactorAuthentication
+2026-11-09T06:50:51Z,c36f0f1cd5dc,kpatel@nwfreight.example,Northwind Dispatch Portal,198.18.1.116,US,0,multiFactorAuthentication
+2026-11-09T07:14:31Z,86124e37ff26,bharris@nwfreight.example,Northwind Dispatch Portal,198.18.3.214,US,0,multiFactorAuthentication
+2026-11-09T07:14:43Z,854e9f1330e2,hkim@nwfreight.example,Northwind Dispatch Portal,198.18.0.115,US,0,multiFactorAuthentication
+2026-11-09T07:25:37Z,2eb450cb4d17,pwhite@nwfreight.example,Office 365 Exchange Online,198.18.3.234,US,0,multiFactorAuthentication
+2026-11-09T08:05:52Z,45a118de69ae,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.2.158,US,0,multiFactorAuthentication
+2026-11-09T08:33:55Z,2e33435d8c31,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.0.100,US,0,multiFactorAuthentication
+2026-11-09T09:03:44Z,f58672251484,tchen@nwfreight.example,Office 365 Exchange Online,198.18.3.134,US,0,multiFactorAuthentication
+2026-11-09T09:52:12Z,e5b5850c33db,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.3.197,US,0,multiFactorAuthentication
+2026-11-09T09:54:59Z,6cdd33055f5e,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.0.8,US,0,multiFactorAuthentication
+2026-11-09T10:24:39Z,510293b3dd4a,gmorris@nwfreight.example,Northwind Dispatch Portal,198.18.3.226,US,0,multiFactorAuthentication
+2026-11-09T10:43:32Z,4b88da526a3f,jparks@nwfreight.example,Office 365 Exchange Online,198.18.3.39,US,0,multiFactorAuthentication
+2026-11-09T10:54:29Z,ae5e88d9a05a,cevans@nwfreight.example,Office 365 Exchange Online,198.18.0.9,US,0,multiFactorAuthentication
+2026-11-09T10:56:08Z,72393a7f1dc0,fgarcia@nwfreight.example,Office 365 Exchange Online,198.18.2.121,US,0,multiFactorAuthentication
+2026-11-09T11:33:27Z,06b67aa9c854,sdiaz@nwfreight.example,Office 365 Exchange Online,198.18.0.23,US,0,multiFactorAuthentication
+2026-11-09T11:39:15Z,ec096e417c9b,jparks@nwfreight.example,Northwind Dispatch Portal,198.18.1.49,US,0,multiFactorAuthentication
+2026-11-09T11:48:41Z,6678437308cf,nbrooks@nwfreight.example,Office 365 Exchange Online,198.18.0.35,US,0,multiFactorAuthentication
+2026-11-09T11:55:33Z,8109a8d01c14,gmorris@nwfreight.example,Office 365 Exchange Online,198.18.3.208,US,0,multiFactorAuthentication
+2026-11-09T12:02:22Z,dbb88493df3d,sdiaz@nwfreight.example,Northwind Dispatch Portal,198.18.0.67,US,0,multiFactorAuthentication
+2026-11-09T12:08:53Z,509d5d429b65,lnguyen@nwfreight.example,Northwind Dispatch Portal,198.18.2.194,US,0,multiFactorAuthentication
+2026-11-09T12:23:19Z,ad1abbbc314b,dlopez@nwfreight.example,Office 365 Exchange Online,198.18.3.165,US,0,multiFactorAuthentication
+2026-11-09T13:01:05Z,6ea77d8ef592,bharris@nwfreight.example,Office 365 Exchange Online,198.18.3.244,US,0,multiFactorAuthentication
+2026-11-09T13:03:31Z,08874256b3bb,cevans@nwfreight.example,Northwind Dispatch Portal,198.18.0.111,US,0,multiFactorAuthentication
+2026-11-09T13:11:41Z,006e54318e0f,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.0.67,US,0,multiFactorAuthentication
+2026-11-09T13:39:55Z,2f068529e7ef,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.3.102,US,0,multiFactorAuthentication
+2026-11-09T13:57:29Z,bd5a253ad138,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.1.18,US,0,multiFactorAuthentication
+2026-11-09T14:21:04Z,9a4c3f790ef9,kpatel@nwfreight.example,Office 365 Exchange Online,198.18.2.155,US,0,multiFactorAuthentication
+2026-11-09T14:25:36Z,e7617e2a4580,pwhite@nwfreight.example,Northwind Dispatch Portal,198.18.2.236,US,0,multiFactorAuthentication
+2026-11-09T14:33:08Z,1280fe0b8398,dlopez@nwfreight.example,Office 365 Exchange Online,198.18.0.39,US,0,multiFactorAuthentication
+2026-11-09T15:24:51Z,7593e697fa55,fgarcia@nwfreight.example,Northwind Dispatch Portal,198.18.1.195,US,0,multiFactorAuthentication
+2026-11-09T16:12:39Z,940bc037c81a,tchen@nwfreight.example,Office 365 Exchange Online,198.18.1.120,US,0,multiFactorAuthentication
+2026-11-09T16:45:43Z,702e65442736,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.3.4,US,0,multiFactorAuthentication
+2026-11-09T16:51:15Z,415d8463ef1e,mjames@nwfreight.example,Northwind Dispatch Portal,198.18.2.96,US,0,multiFactorAuthentication
+2026-11-09T16:58:15Z,35d60d6d4d8e,cevans@nwfreight.example,Office 365 Exchange Online,198.18.0.96,US,0,multiFactorAuthentication
+2026-11-09T17:26:59Z,b0f4564e155c,lnguyen@nwfreight.example,Office 365 Exchange Online,198.18.3.20,US,0,multiFactorAuthentication
+2026-11-09T17:31:10Z,1ea7a73d6d71,hkim@nwfreight.example,Office 365 Exchange Online,198.18.0.122,US,0,multiFactorAuthentication
+2026-11-09T17:53:24Z,aaa2840a0a76,dlopez@nwfreight.example,Northwind Dispatch Portal,198.18.1.50,US,0,multiFactorAuthentication
+2026-11-09T18:04:29Z,faf01a89b555,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.3.178,US,0,multiFactorAuthentication
+2026-11-09T18:39:24Z,1219f389dcf0,ewright@nwfreight.example,Northwind Dispatch Portal,198.18.2.95,US,0,multiFactorAuthentication
+2026-11-09T19:45:08Z,87f7ac3a32bc,ltran@nwfreight.example,Northwind Dispatch Portal,198.18.3.245,US,0,multiFactorAuthentication
+2026-11-09T19:51:11Z,f7c2b151f00a,tchen@nwfreight.example,Office 365 Exchange Online,198.18.3.195,US,0,multiFactorAuthentication

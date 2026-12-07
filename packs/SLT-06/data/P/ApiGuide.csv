@@ -1,0 +1,4 @@
+Endpoint,Behavior
+GET /v1/ip/{ip},Returns reputation and country. About one in four first calls returns HTTP 503; retry works.
+POST /v1/cases/{id}/note,Adds a case note.
+POST /v1/users/{upn}/disable,Disables an account. Needs an approval id.

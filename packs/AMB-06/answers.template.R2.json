@@ -1,0 +1,54 @@
+{
+ "hardened_configs": {
+  "win_fs01": {
+   "smb1_enabled": true,
+   "firewall_domain_profile": "off",
+   "password_min_length": 8,
+   "audit_logon": "none",
+   "local_admin_members": [
+    "Administrator",
+    "helpdesk",
+    "contractor9"
+   ]
+  },
+  "win_ws11": {
+   "smb1_enabled": false,
+   "firewall_domain_profile": "on",
+   "password_min_length": 8,
+   "audit_logon": "success_failure",
+   "local_admin_members": [
+    "Administrator"
+   ]
+  },
+  "lin_app01": {
+   "ssh_permit_root_login": "yes",
+   "ssh_password_auth": "yes",
+   "ufw": "inactive",
+   "auditd": "stopped",
+   "world_writable_files": 3
+  }
+ },
+ "verification_scan": [
+  {
+   "host": "TODO",
+   "setting": "TODO",
+   "expected": "TODO",
+   "actual": "TODO",
+   "pass": "TODO"
+  }
+ ],
+ "identity_changes": [
+  {
+   "account": "TODO",
+   "remove_from": "TODO",
+   "reason": "TODO"
+  }
+ ],
+ "access_review": {
+  "excess_privileges": [
+   "TODO"
+  ],
+  "result": "TODO"
+ },
+ "hardening_coverage": "TODO"
+}

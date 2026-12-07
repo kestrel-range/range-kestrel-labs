@@ -1,0 +1,16 @@
+Indicator,Actor,Confidence,Type
+203.0.113.178,Salt Marten,high,credential stuffing
+203.0.113.12,Grey Heron,high,credential stuffing
+203.0.113.166,Salt Marten,high,phishing infrastructure
+203.0.113.69,Grey Heron,high,phishing infrastructure
+203.0.113.27,Salt Marten,high,phishing infrastructure
+203.0.113.197,Salt Marten,high,credential stuffing
+203.0.113.205,Grey Heron,high,credential stuffing
+203.0.113.90,Salt Marten,high,phishing infrastructure
+203.0.113.86,Grey Heron,high,credential stuffing
+198.51.100.102,unattributed,low,scanner
+198.51.100.145,unattributed,low,scanner
+198.51.100.170,unattributed,low,scanner
+198.51.100.114,unattributed,low,scanner
+198.51.100.134,unattributed,low,scanner
+198.51.100.152,unattributed,low,scanner

@@ -1,0 +1,8 @@
+RecordId,activityDateTime,category,activityDisplayName,initiatedBy_user,targetResources_displayName,targetResources_modifiedProperties,result,correlationId
+AU-001,2026-10-29T09:00:00Z,UserManagement,Change user password,noel.c@northwind.example,noel.c@northwind.example,Self-service password change,success,00000000-0000-0000-0000-000000007001
+AU-002,2026-11-16T09:30:00Z,UserManagement,Update user,hr-sync@northwind.example,noel.c@northwind.example,Department: Dispatch,success,00000000-0000-0000-0000-000000007003
+AU-003,2026-11-16T15:02:00Z,Device,Update device,intune@northwind.example,NWF-LT-851,Compliance: compliant,success,00000000-0000-0000-0000-000000007004
+AU-004,2026-11-17T10:14:00Z,GroupManagement,Add member to group,it.admin@northwind.example,noel.c@northwind.example,Group: NWF-Dispatch-Readers (change CHG-4471),success,00000000-0000-0000-0000-000000007002
+AU-005,2026-11-17T16:40:00Z,ApplicationManagement,Consent to application,it.admin@northwind.example,PlanBoard,Admin consent: User.Read,success,00000000-0000-0000-0000-000000007005
+AU-006,2026-11-18T09:18:50Z,UserManagement,User registered security info,noel.c@northwind.example,noel.c@northwind.example,StrongAuthenticationMethod: Microsoft Authenticator app added,success,00000000-0000-0000-0000-000000009101
+AU-007,2026-11-18T09:19:31Z,Device,Register device,noel.c@northwind.example,LAPTOP-JX4T9WQ,OS: Windows 10; trustType: Workplace,success,00000000-0000-0000-0000-000000009102

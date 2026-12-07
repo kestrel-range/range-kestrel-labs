@@ -1,0 +1,12 @@
+work/
+results/
+__pycache__/
+*.pyc
+# Never commit answer material.
+keys/
+solutions/
+*.key.json
+
+keys_bundle.json
+receipt_secret
+*.secret

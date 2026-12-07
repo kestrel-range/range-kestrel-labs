@@ -1,0 +1,7 @@
+RecordId,App,What it does,Use,Owner,Status
+CD-1,Browser extension PageGist,Sends page content to an external model service,14 users in customer service,ellis.p@northwind.example,Unsanctioned
+CD-2,TeamChat AI Pro subscription,Team chatbot paid on a team card; uploads dispatch documents,9 users in dispatch,quinn.h@northwind.example,Unsanctioned
+CD-3,finance-close-agent (service principal),AI agent with Sites.ReadWrite.All on the finance share; job needs read on one site,Runs nightly,parker.j@northwind.example,Unsanctioned
+CD-4,aoai-test endpoint in subscription sub-sandbox-07,"AI service endpoint, public network access, key authentication, unmanaged subscription",Called from 3 devices,unknown,Unsanctioned
+CD-5,Approved assistant (Northwind tenant),Sanctioned; data stays in the tenant,310 users,lane.d@northwind.example,Sanctioned
+CD-6,Translation service (approved),Sanctioned under contract,22 users,ellis.p@northwind.example,Sanctioned

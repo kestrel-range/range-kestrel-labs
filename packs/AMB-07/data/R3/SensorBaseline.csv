@@ -1,0 +1,7 @@
+Sensor,Setting,Required
+SNS-LOG-1,forwarding,enabled
+SNS-IDS-2,span_mapping,"VLAN 10, VLAN 20, VLAN 30"
+SNS-IDS-2,rules_loaded,True
+SNS-IDS-2,promiscuous,True
+SNS-EDR-2,agent_version,7.4.0 or later
+SNS-EDR-2,policy,prevent

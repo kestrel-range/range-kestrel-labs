@@ -1,0 +1,4 @@
+Type,Trigger,RequiredResponse
+Ransomware precursor,Shadow copies deleted on a host,Isolate the host; block the account; notify Slate incident response
+Privilege escalation,User added to Domain Admins,Remove the user from the group; disable the account; notify Slate incident response
+Phishing report,User reports a suspicious email,Search and purge the message; notify the reporter

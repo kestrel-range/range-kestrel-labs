@@ -1,0 +1,34 @@
+{
+ "faults": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "change_record": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "logging_gaps": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "logging_memo": "TODO",
+ "silent_sensor": {
+  "TODO": "TODO"
+ },
+ "security_signals": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "automation_request": {
+  "TODO": "TODO"
+ },
+ "claim_table": [
+  {
+   "TODO": "TODO"
+  }
+ ]
+}

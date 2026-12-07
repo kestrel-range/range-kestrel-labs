@@ -1,0 +1,36 @@
+{
+ "priority_order": [
+  "TODO"
+ ],
+ "rerank_notes": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "incident": {
+  "TODO": "TODO"
+ },
+ "first_seen": {
+  "TODO": "TODO"
+ },
+ "validation": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "mobilization": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "soc_entries": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "claim_table": [
+  {
+   "TODO": "TODO"
+  }
+ ]
+}

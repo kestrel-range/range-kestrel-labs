@@ -1,0 +1,37 @@
+EvidenceId,Time,Host,Type,Detail
+EV-24,2026-11-09T00:28:22Z,WS-19,Network,chrome.exe renderer
+EV-25,2026-11-09T00:31:54Z,WS-06,Network,svchost netsvcs
+EV-14,2026-11-09T00:49:25Z,WS-17,Logon,chrome.exe renderer
+EV-19,2026-11-09T01:14:40Z,DISPATCH-02,Process,svchost netsvcs
+EV-10,2026-11-09T01:34:09Z,WS-17,Network,Windows Update check
+EV-12,2026-11-09T01:35:57Z,WS-05,Process,svchost netsvcs
+EV-01,2026-11-09T02:00:00Z,WS-04,Process,winword.exe spawned powershell.exe -enc
+EV-02,2026-11-09T02:09:00Z,WS-04,Network,Outbound HTTPS to 203.0.113.47
+EV-03,2026-11-09T02:25:00Z,WS-04,Process,rundll32 comsvcs.dll MiniDump lsass.exe
+EV-16,2026-11-09T02:31:25Z,WS-17,Network,Interactive logon by a dispatcher
+EV-04,2026-11-09T02:40:00Z,SQL-01,Logon,Network logon by svc-dispatch from WS-04
+EV-15,2026-11-09T03:04:00Z,WS-14,Logon,svchost netsvcs
+EV-05,2026-11-09T03:10:00Z,DISPATCH-01,Logon,Network logon by svc-dispatch from SQL-01
+EV-33,2026-11-09T03:12:50Z,WS-09,Logon,chrome.exe renderer
+EV-06,2026-11-09T03:22:00Z,DISPATCH-01,File,C:\Dispatch\exports renamed to *.locked (staged encryption test)
+EV-09,2026-11-09T03:31:14Z,WS-06,Network,Windows Update check
+EV-27,2026-11-09T04:08:10Z,WS-03,Logon,Windows Update check
+EV-07,2026-11-09T04:29:56Z,WS-06,Process,chrome.exe renderer
+EV-26,2026-11-09T04:49:20Z,DISPATCH-01,Logon,Interactive logon by a dispatcher
+EV-17,2026-11-09T04:50:47Z,WS-13,Network,Windows Update check
+EV-29,2026-11-09T04:51:44Z,WS-10,Process,Windows Update check
+EV-28,2026-11-09T04:54:48Z,FS-01,Process,Windows Update check
+EV-36,2026-11-09T05:03:27Z,WS-03,Logon,svchost netsvcs
+EV-23,2026-11-09T05:05:49Z,WS-19,Process,svchost netsvcs
+EV-13,2026-11-09T05:20:14Z,SQL-01,Network,Interactive logon by a dispatcher
+EV-18,2026-11-09T05:30:02Z,WS-04,Logon,chrome.exe renderer
+EV-21,2026-11-09T06:20:00Z,DISPATCH-02,Logon,Windows Update check
+EV-35,2026-11-09T06:57:51Z,DISPATCH-02,Network,svchost netsvcs
+EV-32,2026-11-09T08:38:49Z,WS-12,Process,Windows Update check
+EV-22,2026-11-09T09:00:23Z,WS-08,Network,chrome.exe renderer
+EV-31,2026-11-09T09:02:18Z,DISPATCH-01,Network,svchost netsvcs
+EV-11,2026-11-09T09:42:46Z,WS-06,Process,Interactive logon by a dispatcher
+EV-20,2026-11-09T10:27:42Z,WS-06,Network,chrome.exe renderer
+EV-30,2026-11-09T10:57:40Z,WS-03,Network,Interactive logon by a dispatcher
+EV-08,2026-11-09T11:02:38Z,WS-20,Logon,Interactive logon by a dispatcher
+EV-34,2026-11-09T11:57:04Z,DISPATCH-01,Network,svchost netsvcs

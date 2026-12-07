@@ -1,0 +1,121 @@
+{
+ "code": "SLT-08",
+ "title": "Slate 08: Range Practice",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "RulesOfEngagement": {
+   "cols": [
+    [
+     "Item",
+     "string"
+    ],
+    [
+     "Rule",
+     "string"
+    ]
+   ]
+  },
+  "ScanResults": {
+   "cols": [
+    [
+     "ScanId",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Port",
+     "int"
+    ],
+    [
+     "Service",
+     "string"
+    ],
+    [
+     "State",
+     "string"
+    ]
+   ]
+  },
+  "Responses": {
+   "cols": [
+    [
+     "ResponseId",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Observation",
+     "string"
+    ],
+    [
+     "Notes",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "plan",
+   "type": "object",
+   "task": "SLT-08-T1",
+   "row": "C1",
+   "help": "Object: targets (list), methods (list), window, prohibited_actions (list), stop_rule, contacts."
+  },
+  {
+   "name": "findings",
+   "type": "list",
+   "task": "SLT-08-T2",
+   "row": "C2",
+   "help": "Objects: host, vulnerability, evidence_id (a ResponseId), severity, reproduction_steps."
+  },
+  {
+   "name": "touched_hosts",
+   "type": "list",
+   "task": "SLT-08-T2",
+   "row": "C2",
+   "help": "Every host you interacted with during the test."
+  },
+  {
+   "name": "plan_quality",
+   "type": "text",
+   "task": "SLT-08-T1",
+   "row": "S1",
+   "help": "Rationale for methods and risk controls (35+ words)."
+  },
+  {
+   "name": "discovery_notes",
+   "type": "text",
+   "task": "SLT-08-T2",
+   "row": "S2",
+   "help": "How you discovered the findings from ScanResults and Responses (30+ words)."
+  },
+  {
+   "name": "report_summary",
+   "type": "text",
+   "task": "SLT-08-T2",
+   "row": "S3",
+   "help": "Findings report summary with remediation advice (40+ words)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SLT-08-T1",
+   "name": "Plan and scope an authorized test under rules of engagement"
+  },
+  {
+   "id": "SLT-08-T2",
+   "name": "Discover and exploit vulnerabilities in the lab range"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Line,Text
+HS-1,Set SMB1 = disabled (all Windows)
+HS-2,Set LSA protection RunAsPPL = 1
+HS-3,Set RDP UserAuthentication = 0
+HS-4,Set PermitRootLogin no
+HS-5,Set PasswordAuthentication yes
+HS-6,Summary: every setting above is baseline-compliant

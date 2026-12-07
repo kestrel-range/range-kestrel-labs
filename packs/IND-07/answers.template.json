@@ -1,0 +1,27 @@
+{
+ "predictions": {
+  "TE0000": 0
+ },
+ "reported_f1": "TODO",
+ "problem_framing": {
+  "use_case": "TODO",
+  "target": "TODO",
+  "cost_of_miss": "TODO",
+  "cost_of_false_alarm": "TODO"
+ },
+ "model_card": {
+  "data_used": "TODO",
+  "features": "TODO",
+  "split_method": "TODO",
+  "leakage_check": "TODO",
+  "method": "TODO"
+ },
+ "operational_use": {
+  "intended_use": "TODO",
+  "limits": "TODO",
+  "human_oversight": "TODO",
+  "monitoring": "TODO",
+  "failure_modes": "TODO"
+ },
+ "leadership_summary": "TODO"
+}

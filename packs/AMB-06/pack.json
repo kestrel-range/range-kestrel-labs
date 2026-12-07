@@ -1,0 +1,724 @@
+{
+ "code": "AMB-06",
+ "title": "Amber 06: Systems Care",
+ "engine": "python",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "HostConfigs": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Value",
+     "string"
+    ]
+   ]
+  },
+  "ApprovedBaseline": {
+   "cols": [
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Required",
+     "string"
+    ]
+   ]
+  },
+  "Accounts": {
+   "cols": [
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "Role",
+     "string"
+    ],
+    [
+     "Groups",
+     "string"
+    ]
+   ]
+  },
+  "RoleMatrix": {
+   "cols": [
+    [
+     "Role",
+     "string"
+    ],
+    [
+     "AllowedGroups",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "hardened_configs",
+   "type": "object",
+   "task": "AMB-06-T1",
+   "row": "C1",
+   "help": "Object per host (win_fs01, win_ws07, lin_app01) with the same settings as HostConfigs after hardening."
+  },
+  {
+   "name": "verification_scan",
+   "type": "list",
+   "task": "AMB-06-T1",
+   "row": "S2",
+   "help": "Objects: host, setting, expected, actual, pass (yes/no) for every setting you changed."
+  },
+  {
+   "name": "identity_changes",
+   "type": "list",
+   "task": "AMB-06-T2",
+   "row": "S3",
+   "help": "Objects: account, remove_from (group), reason."
+  },
+  {
+   "name": "access_review",
+   "type": "object",
+   "task": "AMB-06-T2",
+   "row": "C2",
+   "help": "Object: excess_privileges (list of accounts with more access than their role), result (no excess remaining yes/no)."
+  },
+  {
+   "name": "hardening_coverage",
+   "type": "text",
+   "task": "AMB-06-T1",
+   "row": "S1",
+   "help": "Which hosts and settings you covered, and what you left (30+ words)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-06-T1",
+   "name": "Harden Windows and Linux to the approved baseline"
+  },
+  {
+   "id": "AMB-06-T2",
+   "name": "Apply identity and access to least privilege, verified by access review"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "Drift, the agent and the access review",
+   "tables": {
+    "Hosts": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "OS",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Management",
+       "string"
+      ]
+     ]
+    },
+    "Baseline": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "OS",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Desired",
+       "string"
+      ]
+     ]
+    },
+    "ScanFindings": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "BaselineId",
+       "string"
+      ],
+      [
+       "Actual",
+       "string"
+      ],
+      [
+       "ChangedAt",
+       "datetime"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "WindowStart",
+       "datetime"
+      ],
+      [
+       "WindowEnd",
+       "datetime"
+      ],
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "AiHardeningScript": {
+     "cols": [
+      [
+       "Line",
+       "string"
+      ],
+      [
+       "Text",
+       "string"
+      ]
+     ]
+    },
+    "TrialScan": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "BaselineId",
+       "string"
+      ],
+      [
+       "Result",
+       "string"
+      ]
+     ]
+    },
+    "ExceptionPolicy": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "ExceptionRequests": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Reason",
+       "string"
+      ],
+      [
+       "CompensatingControl",
+       "string"
+      ],
+      [
+       "Approver",
+       "string"
+      ],
+      [
+       "Expiry",
+       "string"
+      ]
+     ]
+    },
+    "RoleCatalog": {
+     "cols": [
+      [
+       "RoleId",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Documented access",
+       "string"
+      ]
+     ]
+    },
+    "Accounts": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "RoleId",
+       "string"
+      ],
+      [
+       "Actual access",
+       "string"
+      ],
+      [
+       "Notes",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ]
+     ]
+    },
+    "ReviewPolicy": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "AiReviewSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "drift",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "C1",
+     "help": "One object per drifted setting: finding (SC- id), host, change (CHG- id or \"none\"), action (\"fix at source\" or \"possible intrusion\"), source (where you fixed it or who you raised it to)."
+    },
+    {
+     "name": "exceptions",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "C1",
+     "help": "One object per request: request (EXR- id), decision (approve/reject), reason."
+    },
+    {
+     "name": "role_review",
+     "type": "list",
+     "task": "AMB-06-T2",
+     "row": "C2",
+     "help": "One object per account: account (AC- id), documented (RoleId), decision (keep / reduce / remove / make eligible / rotate secret), reason."
+    },
+    {
+     "name": "script_check",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "S1",
+     "help": "One object per script line the assistant called compliant that the trial scan fails: line (HS- id), scan (TR- id), correct_value."
+    },
+    {
+     "name": "agent",
+     "type": "object",
+     "task": "AMB-06-T2",
+     "row": "S2",
+     "help": "Object: account (AC- id), can_reach (what it can reach on a user's behalf), label (OWASP item), correction."
+    },
+    {
+     "name": "change_request",
+     "type": "object",
+     "task": "AMB-06-T2",
+     "row": "S3",
+     "help": "Object: ci_id or account, change, reason, rollback, verification (how you confirm it in the audit log or rescan)."
+    },
+    {
+     "name": "handoffs",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "S4",
+     "help": "Objects: to (Slate cloud or incident response), item (record id), why."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-06-T2",
+     "row": "S5",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "HostConfigs": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "ApprovedBaseline": {
+     "cols": [
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "Accounts": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Groups",
+       "string"
+      ]
+     ]
+    },
+    "RoleMatrix": {
+     "cols": [
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "AllowedGroups",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hardened_configs",
+     "type": "object",
+     "task": "AMB-06-T1",
+     "row": "C1",
+     "help": "Object per host (win_fs01, win_ws03, lin_app01) with the same settings as HostConfigs after hardening."
+    },
+    {
+     "name": "verification_scan",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "S2",
+     "help": "Objects: host, setting, expected, actual, pass (yes/no) for every setting you changed."
+    },
+    {
+     "name": "identity_changes",
+     "type": "list",
+     "task": "AMB-06-T2",
+     "row": "S3",
+     "help": "Objects: account, remove_from (group), reason."
+    },
+    {
+     "name": "access_review",
+     "type": "object",
+     "task": "AMB-06-T2",
+     "row": "C2",
+     "help": "Object: excess_privileges (list of accounts with more access than their role), result (no excess remaining yes/no)."
+    },
+    {
+     "name": "hardening_coverage",
+     "type": "text",
+     "task": "AMB-06-T1",
+     "row": "S1",
+     "help": "Which hosts and settings you covered, and what you left (30+ words)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "HostConfigs": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "ApprovedBaseline": {
+     "cols": [
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "Accounts": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Groups",
+       "string"
+      ]
+     ]
+    },
+    "RoleMatrix": {
+     "cols": [
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "AllowedGroups",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hardened_configs",
+     "type": "object",
+     "task": "AMB-06-T1",
+     "row": "C1",
+     "help": "Object per host (win_fs01, win_ws11, lin_app01) with the same settings as HostConfigs after hardening."
+    },
+    {
+     "name": "verification_scan",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "S2",
+     "help": "Objects: host, setting, expected, actual, pass (yes/no) for every setting you changed."
+    },
+    {
+     "name": "identity_changes",
+     "type": "list",
+     "task": "AMB-06-T2",
+     "row": "S3",
+     "help": "Objects: account, remove_from (group), reason."
+    },
+    {
+     "name": "access_review",
+     "type": "object",
+     "task": "AMB-06-T2",
+     "row": "C2",
+     "help": "Object: excess_privileges (list of accounts with more access than their role), result (no excess remaining yes/no)."
+    },
+    {
+     "name": "hardening_coverage",
+     "type": "text",
+     "task": "AMB-06-T1",
+     "row": "S1",
+     "help": "Which hosts and settings you covered, and what you left (30+ words)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "HostConfigs": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "ApprovedBaseline": {
+     "cols": [
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "Accounts": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Groups",
+       "string"
+      ]
+     ]
+    },
+    "RoleMatrix": {
+     "cols": [
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "AllowedGroups",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hardened_configs",
+     "type": "object",
+     "task": "AMB-06-T1",
+     "row": "C1",
+     "help": "Object per host (win_fs01, win_ws09, lin_app01) with the same settings as HostConfigs after hardening."
+    },
+    {
+     "name": "verification_scan",
+     "type": "list",
+     "task": "AMB-06-T1",
+     "row": "S2",
+     "help": "Objects: host, setting, expected, actual, pass (yes/no) for every setting you changed."
+    },
+    {
+     "name": "identity_changes",
+     "type": "list",
+     "task": "AMB-06-T2",
+     "row": "S3",
+     "help": "Objects: account, remove_from (group), reason."
+    },
+    {
+     "name": "access_review",
+     "type": "object",
+     "task": "AMB-06-T2",
+     "row": "C2",
+     "help": "Object: excess_privileges (list of accounts with more access than their role), result (no excess remaining yes/no)."
+    },
+    {
+     "name": "hardening_coverage",
+     "type": "text",
+     "task": "AMB-06-T1",
+     "row": "S1",
+     "help": "Which hosts and settings you covered, and what you left (30+ words)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

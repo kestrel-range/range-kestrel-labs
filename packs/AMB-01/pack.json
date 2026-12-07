@@ -1,0 +1,871 @@
+{
+ "code": "AMB-01",
+ "title": "Amber 01: Foundations",
+ "engine": "kusto",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "EventQueue": {
+   "cols": [
+    [
+     "EventId",
+     "string"
+    ],
+    [
+     "MinuteFromStart",
+     "int"
+    ],
+    [
+     "Description",
+     "string"
+    ],
+    [
+     "Category",
+     "string"
+    ]
+   ]
+  },
+  "SeverityAndTimelines": {
+   "cols": [
+    [
+     "Severity",
+     "string"
+    ],
+    [
+     "NotifyWithinMinutes",
+     "int"
+    ],
+    [
+     "Examples",
+     "string"
+    ]
+   ]
+  },
+  "HandoffCriteria": {
+   "cols": [
+    [
+     "Criterion",
+     "string"
+    ]
+   ]
+  },
+  "SigninLogs": {
+   "cols": [
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "ReportId",
+     "string"
+    ],
+    [
+     "UserPrincipalName",
+     "string"
+    ],
+    [
+     "IPAddress",
+     "string"
+    ],
+    [
+     "Location",
+     "string"
+    ],
+    [
+     "ResultType",
+     "int"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "triage_records",
+   "type": "list",
+   "task": "AMB-01-T3",
+   "row": "C1",
+   "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+  },
+  {
+   "name": "handoffs",
+   "type": "list",
+   "task": "AMB-01-T4",
+   "row": "C2",
+   "help": "Objects: event, to (Slate), reason (a HandoffCriteria), t."
+  },
+  {
+   "name": "query_answers",
+   "type": "object",
+   "task": "AMB-01-T2",
+   "row": "S1",
+   "help": "Object: failed_signins_for_indy_b (number), attacker_ip, success_after_failures (yes/no)."
+  },
+  {
+   "name": "queue_order",
+   "type": "list",
+   "task": "AMB-01-T3",
+   "row": "S3",
+   "help": "EventIds in the order you worked them."
+  },
+  {
+   "name": "handoff_notes",
+   "type": "text",
+   "task": "AMB-01-T4",
+   "row": "S5",
+   "help": "Hand-off note for Slate: what you know, what you did, what you need (40+ words)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-01-T1",
+   "name": "Complete Work Style Profile and Right Seat review"
+  },
+  {
+   "id": "AMB-01-T2",
+   "name": "Retrieve events with SIEM queries and explain the logging pipeline"
+  },
+  {
+   "id": "AMB-01-T3",
+   "name": "Apply categories, severities, escalation paths and reporting timelines"
+  },
+  {
+   "id": "AMB-01-T4",
+   "name": "Identify when and how to hand off to Slate"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "An identity compromise, end to end",
+   "tables": {
+    "SigninExport": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "createdDateTime",
+       "datetime"
+      ],
+      [
+       "userPrincipalName",
+       "string"
+      ],
+      [
+       "appDisplayName",
+       "string"
+      ],
+      [
+       "ipAddress",
+       "string"
+      ],
+      [
+       "location_city",
+       "string"
+      ],
+      [
+       "location_countryOrRegion",
+       "string"
+      ],
+      [
+       "deviceDetail_displayName",
+       "string"
+      ],
+      [
+       "deviceDetail_isManaged",
+       "string"
+      ],
+      [
+       "deviceDetail_browser",
+       "string"
+      ],
+      [
+       "authenticationRequirement",
+       "string"
+      ],
+      [
+       "mfaDetail_authMethod",
+       "string"
+      ],
+      [
+       "status_errorCode",
+       "int"
+      ],
+      [
+       "riskLevelDuringSignIn",
+       "string"
+      ],
+      [
+       "correlationId",
+       "string"
+      ]
+     ]
+    },
+    "AuditExport": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "activityDateTime",
+       "datetime"
+      ],
+      [
+       "category",
+       "string"
+      ],
+      [
+       "activityDisplayName",
+       "string"
+      ],
+      [
+       "initiatedBy_user",
+       "string"
+      ],
+      [
+       "targetResources_displayName",
+       "string"
+      ],
+      [
+       "targetResources_modifiedProperties",
+       "string"
+      ],
+      [
+       "result",
+       "string"
+      ],
+      [
+       "correlationId",
+       "string"
+      ]
+     ]
+    },
+    "ConsentExport": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "consentDateTime",
+       "datetime"
+      ],
+      [
+       "principal",
+       "string"
+      ],
+      [
+       "appDisplayName",
+       "string"
+      ],
+      [
+       "appId",
+       "string"
+      ],
+      [
+       "publisher_verified",
+       "string"
+      ],
+      [
+       "permissionType",
+       "string"
+      ],
+      [
+       "scope",
+       "string"
+      ],
+      [
+       "consentType",
+       "string"
+      ]
+     ]
+    },
+    "MessageTrace": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Timestamp",
+       "datetime"
+      ],
+      [
+       "SenderFromAddress",
+       "string"
+      ],
+      [
+       "SenderFromDomain",
+       "string"
+      ],
+      [
+       "RecipientEmailAddress",
+       "string"
+      ],
+      [
+       "AuthenticationResults",
+       "string"
+      ],
+      [
+       "Subject",
+       "string"
+      ],
+      [
+       "UrlDomain",
+       "string"
+      ],
+      [
+       "DeliveryAction",
+       "string"
+      ],
+      [
+       "UserClicked",
+       "string"
+      ],
+      [
+       "ClickTime",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Class",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Dependencies",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "WindowStart",
+       "datetime"
+      ],
+      [
+       "WindowEnd",
+       "datetime"
+      ],
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Requester",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    },
+    "TenantSettings": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "PrivilegedRoles": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Principal",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Assignment",
+       "string"
+      ],
+      [
+       "LastSignIn",
+       "datetime"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "signin_review",
+     "type": "list",
+     "task": "AMB-01-T2",
+     "row": "C1",
+     "help": "Objects: record (SI-id), is_user (yes/no), reason (location, device, browser, time). Cover every sign-in on day 3 from 08:45 and the day-2 travel sign-in."
+    },
+    {
+     "name": "persistence",
+     "type": "object",
+     "task": "AMB-01-T2",
+     "row": "C1",
+     "help": "Object: mfa_method_record (AU-id), device_name, device_record (AU-id), consent_app, consent_permission, consent_record (CN-id)."
+    },
+    {
+     "name": "containment_steps",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "C2",
+     "help": "Objects in the order you would do them: step, time (UTC), evidence (the record id behind it)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "S1",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (a record id from the data)."
+    },
+    {
+     "name": "ci_change",
+     "type": "object",
+     "task": "AMB-01-T3",
+     "row": "S2",
+     "help": "Object: ci_id, owner, criticality, change_check (a change id, or \"no matching change\")."
+    },
+    {
+     "name": "case_record",
+     "type": "object",
+     "task": "AMB-01-T3",
+     "row": "S3",
+     "help": "The ten required fields: event_source, time, affected_asset, user, category, severity, escalation_path, evidence_references, actions_taken, status."
+    },
+    {
+     "name": "first_seen",
+     "type": "object",
+     "task": "AMB-01-T3",
+     "row": "S3",
+     "help": "Object: time (UTC, from the earliest sign in the logs), clock_line."
+    },
+    {
+     "name": "attack_map",
+     "type": "list",
+     "task": "AMB-01-T2",
+     "row": "S4",
+     "help": "Objects: finding, technique (ATT&CK ID) for the sign-in, the new method, the new device and the consent."
+    },
+    {
+     "name": "baseline",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "S5",
+     "help": "Part B. Objects: item, status (met / not met), evidence (record id) for the three baseline items."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "EventQueue": {
+     "cols": [
+      [
+       "EventId",
+       "string"
+      ],
+      [
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ]
+     ]
+    },
+    "SeverityAndTimelines": {
+     "cols": [
+      [
+       "Severity",
+       "string"
+      ],
+      [
+       "NotifyWithinMinutes",
+       "int"
+      ],
+      [
+       "Examples",
+       "string"
+      ]
+     ]
+    },
+    "HandoffCriteria": {
+     "cols": [
+      [
+       "Criterion",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage_records",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "C1",
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+    },
+    {
+     "name": "handoffs",
+     "type": "list",
+     "task": "AMB-01-T4",
+     "row": "C2",
+     "help": "Objects: event, to (Slate), reason (a HandoffCriteria), t."
+    },
+    {
+     "name": "query_answers",
+     "type": "object",
+     "task": "AMB-01-T2",
+     "row": "S1",
+     "help": "Object: failed_signins_for_indy_b (number), attacker_ip, success_after_failures (yes/no)."
+    },
+    {
+     "name": "queue_order",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "S3",
+     "help": "EventIds in the order you worked them."
+    },
+    {
+     "name": "handoff_notes",
+     "type": "text",
+     "task": "AMB-01-T4",
+     "row": "S5",
+     "help": "Hand-off note for Slate: what you know, what you did, what you need (40+ words)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "EventQueue": {
+     "cols": [
+      [
+       "EventId",
+       "string"
+      ],
+      [
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ]
+     ]
+    },
+    "SeverityAndTimelines": {
+     "cols": [
+      [
+       "Severity",
+       "string"
+      ],
+      [
+       "NotifyWithinMinutes",
+       "int"
+      ],
+      [
+       "Examples",
+       "string"
+      ]
+     ]
+    },
+    "HandoffCriteria": {
+     "cols": [
+      [
+       "Criterion",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage_records",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "C1",
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+    },
+    {
+     "name": "handoffs",
+     "type": "list",
+     "task": "AMB-01-T4",
+     "row": "C2",
+     "help": "Objects: event, to (Slate), reason (a HandoffCriteria), t."
+    },
+    {
+     "name": "query_answers",
+     "type": "object",
+     "task": "AMB-01-T2",
+     "row": "S1",
+     "help": "Object: failed_signins_for_indy_b (number), attacker_ip, success_after_failures (yes/no)."
+    },
+    {
+     "name": "queue_order",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "S3",
+     "help": "EventIds in the order you worked them."
+    },
+    {
+     "name": "handoff_notes",
+     "type": "text",
+     "task": "AMB-01-T4",
+     "row": "S5",
+     "help": "Hand-off note for Slate: what you know, what you did, what you need (40+ words)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "EventQueue": {
+     "cols": [
+      [
+       "EventId",
+       "string"
+      ],
+      [
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ]
+     ]
+    },
+    "SeverityAndTimelines": {
+     "cols": [
+      [
+       "Severity",
+       "string"
+      ],
+      [
+       "NotifyWithinMinutes",
+       "int"
+      ],
+      [
+       "Examples",
+       "string"
+      ]
+     ]
+    },
+    "HandoffCriteria": {
+     "cols": [
+      [
+       "Criterion",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage_records",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "C1",
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+    },
+    {
+     "name": "handoffs",
+     "type": "list",
+     "task": "AMB-01-T4",
+     "row": "C2",
+     "help": "Objects: event, to (Slate), reason (a HandoffCriteria), t."
+    },
+    {
+     "name": "query_answers",
+     "type": "object",
+     "task": "AMB-01-T2",
+     "row": "S1",
+     "help": "Object: failed_signins_for_indy_b (number), attacker_ip, success_after_failures (yes/no)."
+    },
+    {
+     "name": "queue_order",
+     "type": "list",
+     "task": "AMB-01-T3",
+     "row": "S3",
+     "help": "EventIds in the order you worked them."
+    },
+    {
+     "name": "handoff_notes",
+     "type": "text",
+     "task": "AMB-01-T4",
+     "row": "S5",
+     "help": "Hand-off note for Slate: what you know, what you did, what you need (40+ words)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

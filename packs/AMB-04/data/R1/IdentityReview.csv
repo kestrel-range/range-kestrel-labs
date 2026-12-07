@@ -1,0 +1,4 @@
+Account,State,Weakness,Inventory
+svc-nightly-batch,enabled,password never expires,not in inventory
+contractor5,enabled,no MFA,no owner
+avery.k,enabled,MFA,owner HR

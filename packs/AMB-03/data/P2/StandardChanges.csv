@@ -1,0 +1,4 @@
+RecordId,Change,Type
+SC-01,Isolate a workstation through EDR,Standard change (pre-approved)
+SC-02,Block a sender domain,Standard change (pre-approved)
+SC-03,Isolate a server,"Not a standard change: emergency change, approver = on-call infrastructure manager (blake.m@northwind.example)"

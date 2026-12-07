@@ -1,0 +1,35 @@
+LogId,Time,Source,Dest,Function,Note
+M000,2026-11-02T00:00:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M001,2026-11-02T00:18:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M002,2026-11-02T00:36:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M003,2026-11-02T00:54:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M004,2026-11-02T01:12:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M005,2026-11-02T01:30:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M006,2026-11-02T01:48:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M007,2026-11-02T02:06:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M008,2026-11-02T02:24:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M009,2026-11-02T02:42:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M010,2026-11-02T03:00:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M011,2026-11-02T03:18:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M012,2026-11-02T03:36:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M013,2026-11-02T03:54:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M014,2026-11-02T04:12:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M015,2026-11-02T04:30:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M016,2026-11-02T04:48:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M017,2026-11-02T05:06:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M018,2026-11-02T05:24:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M019,2026-11-02T05:42:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M020,2026-11-02T06:00:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M021,2026-11-02T06:18:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M022,2026-11-02T06:36:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M023,2026-11-02T06:54:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M024,2026-11-02T07:12:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M025,2026-11-02T07:30:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M026,2026-11-02T07:48:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M027,2026-11-02T08:06:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M028,2026-11-02T08:24:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M029,2026-11-02T08:42:00Z,HMI-1,PLC-A,Read Holding Registers,ok
+M100,2026-11-03T00:00:00Z,10.20.5.77,PLC-B,Write Single Coil,unauthorized source
+M101,2026-11-03T00:01:00Z,10.20.5.77,PLC-B,Write Single Coil,unauthorized source
+M102,2026-11-03T00:02:00Z,10.20.5.77,PLC-B,Write Single Coil,unauthorized source
+M103,2026-11-03T00:03:00Z,10.20.5.77,PLC-B,Write Single Coil,unauthorized source

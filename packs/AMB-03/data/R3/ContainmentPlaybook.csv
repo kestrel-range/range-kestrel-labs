@@ -1,0 +1,7 @@
+Order,Step,Condition
+1,Confirm the alert is true using two sources; note the alert connection details,always
+2,Isolate the host from the network using EDR and record the action ID,once confirmed
+3,Preserve evidence: collect the investigation package and hash each file,"before any reset, deletion or re-image"
+4,Reset the user password and revoke sessions,if credentials may be exposed
+5,Block the external address at the firewall,if confirmed
+6,Open the hand-off to Slate incident response,always

@@ -1,0 +1,6 @@
+RecordId,Time,User,SourceIp,Event
+VL-01,2026-11-18T01:12:00Z,admin,192.0.2.10,Scheduled health check
+VL-02,2026-11-18T02:41:00Z,system,203.0.113.158,Local administrator account svc_backup2 created
+VL-03,2026-11-18T02:44:21Z,svc_backup2,203.0.113.158,"Configuration exported (full, including VPN user list)"
+VL-04,2026-11-18T02:50:19Z,system,203.0.113.158,Outbound connection from appliance to 203.0.113.158:8443
+VL-05,2026-11-18T06:02:00Z,admin,192.0.2.10,Scheduled health check

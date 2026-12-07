@@ -1,0 +1,773 @@
+{
+ "code": "AMB-02",
+ "title": "Amber 02: Queue Review",
+ "engine": "kusto",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "AlertQueue": {
+   "cols": [
+    [
+     "AlertId",
+     "string"
+    ],
+    [
+     "Rule",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "SourceIp",
+     "string"
+    ]
+   ]
+  },
+  "ThreatIntel": {
+   "cols": [
+    [
+     "Indicator",
+     "string"
+    ],
+    [
+     "Actor",
+     "string"
+    ],
+    [
+     "Confidence",
+     "string"
+    ],
+    [
+     "Type",
+     "string"
+    ]
+   ]
+  },
+  "AssetCriticality": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Criticality",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "triage",
+   "type": "list",
+   "task": "AMB-02-T1",
+   "row": "C1",
+   "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+  },
+  {
+   "name": "brief",
+   "type": "text",
+   "task": "AMB-02-T2",
+   "row": "C2",
+   "help": "Leadership brief, 50 to 180 words: business impact, scope, recommended action."
+  },
+  {
+   "name": "queue_stats",
+   "type": "object",
+   "task": "AMB-02-T1",
+   "row": "S2",
+   "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+  },
+  {
+   "name": "traceability",
+   "type": "list",
+   "task": "AMB-02-T1",
+   "row": "S4",
+   "help": "Objects: alert, evidence (indicator or table row you used)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-02-T1",
+   "name": "Separate true and false positives and document enrichment"
+  },
+  {
+   "id": "AMB-02-T2",
+   "name": "Build and deliver a time-limited leadership brief from triage"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "The payment message and the mailbox takeover",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "AlertTime",
+       "datetime"
+      ],
+      [
+       "Rule",
+       "string"
+      ],
+      [
+       "Entity",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Domain",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "CiId",
+       "string"
+      ]
+     ]
+    },
+    "MessageTrace": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Timestamp",
+       "datetime"
+      ],
+      [
+       "SenderFromAddress",
+       "string"
+      ],
+      [
+       "SenderFromDomain",
+       "string"
+      ],
+      [
+       "RecipientEmailAddress",
+       "string"
+      ],
+      [
+       "AuthenticationResults",
+       "string"
+      ],
+      [
+       "Subject",
+       "string"
+      ],
+      [
+       "DeliveryAction",
+       "string"
+      ],
+      [
+       "UserClicked",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "City",
+       "string"
+      ],
+      [
+       "Country",
+       "string"
+      ],
+      [
+       "DeviceIsManaged",
+       "string"
+      ],
+      [
+       "Browser",
+       "string"
+      ],
+      [
+       "MfaMethod",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ],
+      [
+       "RiskLevel",
+       "string"
+      ]
+     ]
+    },
+    "MailboxAudit": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "CreationTime",
+       "datetime"
+      ],
+      [
+       "UserId",
+       "string"
+      ],
+      [
+       "Operation",
+       "string"
+      ],
+      [
+       "ClientIP",
+       "string"
+      ],
+      [
+       "Parameters",
+       "string"
+      ]
+     ]
+    },
+    "AuditLogs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "Activity",
+       "string"
+      ],
+      [
+       "InitiatedBy",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "Result",
+       "string"
+      ]
+     ]
+    },
+    "ThreatIntel": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Indicator",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Tlp",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Class",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "WindowStart",
+       "datetime"
+      ],
+      [
+       "WindowEnd",
+       "datetime"
+      ],
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Requester",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "VendorRecord": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Vendor",
+       "string"
+      ],
+      [
+       "Domain",
+       "string"
+      ],
+      [
+       "Contact",
+       "string"
+      ],
+      [
+       "PhoneOnFile",
+       "string"
+      ],
+      [
+       "BankChangeRule",
+       "string"
+      ]
+     ]
+    },
+    "PaymentRuns": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Invoice",
+       "string"
+      ],
+      [
+       "Vendor",
+       "string"
+      ],
+      [
+       "Amount",
+       "string"
+      ],
+      [
+       "PaymentRun",
+       "datetime"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "C1",
+     "help": "One object per alert: alert (AL-id), verdict (true positive / false positive), criticality, user_context, intel (TI-id or \"none\"), related (AL-ids or \"none\"), change (a change id that covers it, or \"none\"), reason."
+    },
+    {
+     "name": "bec_case",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S1",
+     "help": "Object: lookalike_domain, auth_reading (what the Authentication-Results line does and does not prove), inbox_rule (MA-id), forwarding (MA-id), purge_from (the four message ids), verification_route (who and which number, from your own records), payment_action, escalation."
+    },
+    {
+     "name": "containment_steps",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "S2",
+     "help": "Objects in order for the compromised mailbox: step, evidence (record id)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "S3",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    },
+    {
+     "name": "records",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S4",
+     "help": "Object: ci_id (the compromised mailbox CI), owner, cmdb_correction (the stale CI, what is wrong, who should fix it), rejected_change (the change id whose window does not match, and why)."
+    },
+    {
+     "name": "first_seen",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S5",
+     "help": "Object: time (UTC, earliest sign of the mailbox attack), clock_line."
+    },
+    {
+     "name": "brief",
+     "type": "object",
+     "task": "AMB-02-T2",
+     "row": "C2",
+     "help": "Object: impact, scope (CIs and owners), recommended_action (with a deadline), records (AL- or other ids behind each claim), minutes (your delivery time; the limit is 4)."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ]
+     ]
+    },
+    "ThreatIntel": {
+     "cols": [
+      [
+       "Indicator",
+       "string"
+      ],
+      [
+       "Actor",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ]
+     ]
+    },
+    "AssetCriticality": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "C1",
+     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "AMB-02-T2",
+     "row": "C2",
+     "help": "Leadership brief, 50 to 180 words: business impact, scope, recommended action."
+    },
+    {
+     "name": "queue_stats",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S2",
+     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+    },
+    {
+     "name": "traceability",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "S4",
+     "help": "Objects: alert, evidence (indicator or table row you used)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ]
+     ]
+    },
+    "ThreatIntel": {
+     "cols": [
+      [
+       "Indicator",
+       "string"
+      ],
+      [
+       "Actor",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ]
+     ]
+    },
+    "AssetCriticality": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "C1",
+     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "AMB-02-T2",
+     "row": "C2",
+     "help": "Leadership brief, 50 to 180 words: business impact, scope, recommended action."
+    },
+    {
+     "name": "queue_stats",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S2",
+     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+    },
+    {
+     "name": "traceability",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "S4",
+     "help": "Objects: alert, evidence (indicator or table row you used)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ]
+     ]
+    },
+    "ThreatIntel": {
+     "cols": [
+      [
+       "Indicator",
+       "string"
+      ],
+      [
+       "Actor",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ]
+     ]
+    },
+    "AssetCriticality": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "C1",
+     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "AMB-02-T2",
+     "row": "C2",
+     "help": "Leadership brief, 50 to 180 words: business impact, scope, recommended action."
+    },
+    {
+     "name": "queue_stats",
+     "type": "object",
+     "task": "AMB-02-T1",
+     "row": "S2",
+     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+    },
+    {
+     "name": "traceability",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "S4",
+     "help": "Objects: alert, evidence (indicator or table row you used)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

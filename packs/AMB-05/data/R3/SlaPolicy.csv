@@ -1,0 +1,5 @@
+Validated,Criticality,SlaDays
+yes,Critical,7
+yes,High,14
+yes,Medium,30
+no,any,60

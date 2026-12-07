@@ -1,0 +1,2 @@
+RecordId,Received,From,Notice
+VN-01,2026-11-18T12:50:00Z,ChatAssist (vendor),Integration tokens for ChatAssist Connect were stolen between 2026-11-17T22:00:00Z and 2026-11-18T04:00:00Z. Revoke and re-issue tokens; review exports in that window.

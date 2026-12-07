@@ -1,0 +1,7 @@
+File,Line,Text
+src/app/settings.py,14,"DB_PASSWORD = ""Winter2026!"""
+deploy/config.env,3,STORAGE_KEY=x7Qex7Qex7Qex7Qex7Qex7Qex7Qex7Qe
+scripts/run.ps1,22,"$token = ""ghp_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2"""
+README.md,8,"Set DB_PASSWORD in the vault, never in code"
+src/app/util.py,40,"password_hint = prompt(""Hint?"")"
+tests/test_auth.py,12,"FAKE_TOKEN = ""test-token-not-real"""

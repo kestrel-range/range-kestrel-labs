@@ -1,0 +1,2 @@
+RecordId,Vendor,Domain,Contact,PhoneOnFile,BankChangeRule
+VR-01,Harbourview Supply,harbourview.example,Accounts receivable: R. Okafor,"+1-555-0142 (from the signed vendor form, 2025-03-11)",Bank changes need a call-back to the number on file and two approvals

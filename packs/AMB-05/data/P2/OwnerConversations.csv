@@ -1,0 +1,5 @@
+RecordId,ExposureId,Owner,Outcome
+OC-1,EX-1,morgan.v@northwind.example,"Agrees an emergency change to apply the vendor mitigation (no reboot) at 2026-11-18T07:00:00Z, after the evidence is captured"
+OC-2,EX-3,quinn.h@northwind.example,First refused (quarter-end freeze); after seeing VR-3 agrees to patch within 7 days
+OC-3,EX-5,lane.d@northwind.example,Agrees to patch within 14 days
+OC-4,EX-6,jules.n@northwind.example,Agrees to disable public network access and rotate the key within 2 days

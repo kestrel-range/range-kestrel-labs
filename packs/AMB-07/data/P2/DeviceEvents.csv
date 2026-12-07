@@ -1,0 +1,4 @@
+RecordId,Time,Host,Event
+DV-1,2026-11-18T02:12:41Z,FIN-WS-03,Service Sense (EDR sensor) stopped by harper.l@northwind.example with sc.exe stop
+DV-2,2026-11-18T02:13:41Z,FIN-WS-03,EDR tamper protection setting changed to off
+DV-3,2026-11-18T04:00:00Z,APP-LNX1,Syslog forwarder configuration changed: facility mapping set to CEF

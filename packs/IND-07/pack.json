@@ -1,0 +1,133 @@
+{
+ "code": "IND-07",
+ "title": "Indigo 07: Model Studio",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "Train": {
+   "cols": [
+    [
+     "EventId",
+     "string"
+    ],
+    [
+     "LoginHour",
+     "int"
+    ],
+    [
+     "FailedLogins24h",
+     "int"
+    ],
+    [
+     "NewCountry",
+     "int"
+    ],
+    [
+     "MBOut",
+     "real"
+    ],
+    [
+     "MfaUsed",
+     "int"
+    ],
+    [
+     "Compromised",
+     "int"
+    ]
+   ]
+  },
+  "Test": {
+   "cols": [
+    [
+     "EventId",
+     "string"
+    ],
+    [
+     "LoginHour",
+     "int"
+    ],
+    [
+     "FailedLogins24h",
+     "int"
+    ],
+    [
+     "NewCountry",
+     "int"
+    ],
+    [
+     "MBOut",
+     "real"
+    ],
+    [
+     "MfaUsed",
+     "int"
+    ]
+   ]
+  },
+  "BaselineRule": {
+   "cols": [
+    [
+     "Rule",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "predictions",
+   "type": "object",
+   "task": "IND-07-T1",
+   "row": "C1",
+   "help": "Object mapping every Test EventId to 1 (compromised) or 0."
+  },
+  {
+   "name": "reported_f1",
+   "type": "text",
+   "task": "IND-07-T1",
+   "row": "S2",
+   "help": "The F1 you computed for your predictions on a validation split you made from Train."
+  },
+  {
+   "name": "problem_framing",
+   "type": "object",
+   "task": "IND-07-T1",
+   "row": "S1",
+   "help": "Object: use_case, target, cost_of_miss, cost_of_false_alarm (sentences)."
+  },
+  {
+   "name": "model_card",
+   "type": "object",
+   "task": "IND-07-T1",
+   "row": "S4",
+   "help": "Object: data_used, features, split_method, leakage_check, method (sentences)."
+  },
+  {
+   "name": "operational_use",
+   "type": "object",
+   "task": "IND-07-T2",
+   "row": "C2",
+   "help": "Object: intended_use, limits, human_oversight, monitoring, failure_modes (sentences; at least 10 words each)."
+  },
+  {
+   "name": "leadership_summary",
+   "type": "text",
+   "task": "IND-07-T2",
+   "row": "S3",
+   "help": "Plain-language summary for leadership: what it does, how well, what it cannot do, the decision needed (60+ words)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "IND-07-T1",
+   "name": "Build and evaluate a model for a security use case"
+  },
+  {
+   "id": "IND-07-T2",
+   "name": "Assess AI outputs and limits for operational use"
+  }
+ ]
+}

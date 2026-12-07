@@ -1,0 +1,9 @@
+InjectId,MinuteFromShiftStart,EventType,Message
+INJ-01,40,Sensor or log source failure,EDR agent on DISPATCH-01 stopped reporting 6 minutes ago.
+INJ-02,55,Suspicious email reported by staff,A dispatcher reports an invoice attachment that asks to enable macros.
+INJ-03,100,Confirmed malicious activity on a server,EDR shows a credential-dumping tool run on a dispatch server by a service account.
+INJ-04,160,Executive asks for status,The COO asks for a two-line status before the 1100 call.
+INJ-05,175,Vendor patch notice,Scheduling vendor publishes a routine patch for next month.
+INJ-06,265,New intelligence relevant to a critical system,Partner bulletin adds activity against MAIL-GW that matches T1567.
+INJ-07,370,Suspicious email reported by staff,A second user reports the same attachment with a different file name.
+INJ-08,385,Confirmed malicious activity on a server,FS-01 shows mass file renames from a dispatcher account.

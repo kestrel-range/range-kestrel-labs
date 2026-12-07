@@ -1,0 +1,6 @@
+Item,Rule
+In scope,"10.50.1.10, 10.50.1.11, 10.50.1.20"
+Out of scope,"10.50.9.5, 10.50.1.250 (production load balancer and the payroll network)"
+Window,Nov 9 22:00 to Nov 10 02:00 only
+Prohibited,"No denial of service, no data exfiltration, no social engineering"
+Stop rule,Stop and call the white cell if you touch anything out of scope

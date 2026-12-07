@@ -1,0 +1,772 @@
+{
+ "code": "AMB-05",
+ "title": "Amber 05: Exposure Routing",
+ "engine": "python",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "Exposures": {
+   "cols": [
+    [
+     "ExposureId",
+     "string"
+    ],
+    [
+     "Asset",
+     "string"
+    ],
+    [
+     "Cvss",
+     "real"
+    ],
+    [
+     "InKevCatalog",
+     "string"
+    ],
+    [
+     "AssetCriticality",
+     "string"
+    ],
+    [
+     "Reachability",
+     "string"
+    ]
+   ]
+  },
+  "PriorityMethod": {
+   "cols": [
+    [
+     "Rule",
+     "string"
+    ]
+   ]
+  },
+  "ValidationResults": {
+   "cols": [
+    [
+     "ExposureId",
+     "string"
+    ],
+    [
+     "SimulationOutcome",
+     "string"
+    ],
+    [
+     "Evidence",
+     "string"
+    ]
+   ]
+  },
+  "SlaPolicy": {
+   "cols": [
+    [
+     "Validated",
+     "string"
+    ],
+    [
+     "Criticality",
+     "string"
+    ],
+    [
+     "SlaDays",
+     "int"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "priority_order",
+   "type": "list",
+   "task": "AMB-05-T1",
+   "row": "C1",
+   "help": "ExposureIds, highest score first (use PriorityMethod)."
+  },
+  {
+   "name": "prioritization_rationale",
+   "type": "list",
+   "task": "AMB-05-T1",
+   "row": "S1",
+   "help": "Objects: exposure, factors (text naming cvss, known-exploited, criticality, reachability)."
+  },
+  {
+   "name": "validation_records",
+   "type": "list",
+   "task": "AMB-05-T2",
+   "row": "S2",
+   "help": "Objects: exposure, exploitable (yes/no), evidence (a ValidationResults Evidence value)."
+  },
+  {
+   "name": "mobilization",
+   "type": "list",
+   "task": "AMB-05-T3",
+   "row": "C2",
+   "help": "Objects: exposure, ticket, owner, sla_days (from SlaPolicy), response_option (patch/mitigate/accept)."
+  },
+  {
+   "name": "soc_feed",
+   "type": "list",
+   "task": "AMB-05-T3",
+   "row": "S4",
+   "help": "Objects: exposure, entry_type (detection/hunt/watchlist), content."
+  },
+  {
+   "name": "closure_revalidation",
+   "type": "list",
+   "task": "AMB-05-T3",
+   "row": "S5",
+   "help": "Objects: exposure, result (closed/open), evidence."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-05-T1",
+   "name": "Prioritize exposures with threat context, criticality and reachability"
+  },
+  {
+   "id": "AMB-05-T2",
+   "name": "Validate exploitability with attack-path analysis"
+  },
+  {
+   "id": "AMB-05-T3",
+   "name": "Mobilize validated exposures and report posture"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "The VPN appliance on the KEV list",
+   "tables": {
+    "Exposures": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Advisory",
+       "string"
+      ],
+      [
+       "Cvss",
+       "real"
+      ],
+      [
+       "InKevCatalog",
+       "string"
+      ],
+      [
+       "Epss",
+       "real"
+      ],
+      [
+       "AdversaryIntel",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Reachability",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ]
+     ]
+    },
+    "PriorityMethod": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "AiRanking": {
+     "cols": [
+      [
+       "Rank",
+       "int"
+      ],
+      [
+       "ExposureId",
+       "string"
+      ]
+     ]
+    },
+    "VpnApplianceLog": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "User",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "WindowStart",
+       "datetime"
+      ],
+      [
+       "WindowEnd",
+       "datetime"
+      ],
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "ValidationResults": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Method",
+       "string"
+      ],
+      [
+       "Outcome",
+       "string"
+      ]
+     ]
+    },
+    "OwnerConversations": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Outcome",
+       "string"
+      ]
+     ]
+    },
+    "AiOwnerMessage": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Draft",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "C1",
+     "help": "ExposureIds, highest score first (use PriorityMethod)."
+    },
+    {
+     "name": "rerank_notes",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "C1",
+     "help": "One object for each exposure whose rank differs from AiRanking: exposure, old_rank, new_rank, why (cite KEV status and reachability)."
+    },
+    {
+     "name": "incident",
+     "type": "object",
+     "task": "AMB-05-T2",
+     "row": "S1",
+     "help": "Object: exposure, status, preserve (list of record ids to keep), route (to whom), reboot (yes/no), techniques (ATT&CK IDs)."
+    },
+    {
+     "name": "first_seen",
+     "type": "object",
+     "task": "AMB-05-T2",
+     "row": "S2",
+     "help": "Object: time (UTC, earliest sign in the logs), evidence (record id), clock_line (the Chapter 1K line on clocks)."
+    },
+    {
+     "name": "validation",
+     "type": "list",
+     "task": "AMB-05-T2",
+     "row": "S3",
+     "help": "One object per exposure: exposure, result (exploitable / not exploitable / not validated), evidence (VR- id)."
+    },
+    {
+     "name": "mobilization",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "C2",
+     "help": "One object per validated exposure: exposure, record (change request or accepted-risk record), owner, agreed (SLA or time from OwnerConversations), option (patch / mitigate / accept)."
+    },
+    {
+     "name": "soc_entries",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S5",
+     "help": "Objects: exposure, entry_type (detection / hunt / watchlist), content."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "S4",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "Exposures": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Cvss",
+       "real"
+      ],
+      [
+       "InKevCatalog",
+       "string"
+      ],
+      [
+       "AssetCriticality",
+       "string"
+      ],
+      [
+       "Reachability",
+       "string"
+      ]
+     ]
+    },
+    "PriorityMethod": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "ValidationResults": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "SimulationOutcome",
+       "string"
+      ],
+      [
+       "Evidence",
+       "string"
+      ]
+     ]
+    },
+    "SlaPolicy": {
+     "cols": [
+      [
+       "Validated",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "SlaDays",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "C1",
+     "help": "ExposureIds, highest score first (use PriorityMethod)."
+    },
+    {
+     "name": "prioritization_rationale",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "S1",
+     "help": "Objects: exposure, factors (text naming cvss, known-exploited, criticality, reachability)."
+    },
+    {
+     "name": "validation_records",
+     "type": "list",
+     "task": "AMB-05-T2",
+     "row": "S2",
+     "help": "Objects: exposure, exploitable (yes/no), evidence (a ValidationResults Evidence value)."
+    },
+    {
+     "name": "mobilization",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "C2",
+     "help": "Objects: exposure, ticket, owner, sla_days (from SlaPolicy), response_option (patch/mitigate/accept)."
+    },
+    {
+     "name": "soc_feed",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S4",
+     "help": "Objects: exposure, entry_type (detection/hunt/watchlist), content."
+    },
+    {
+     "name": "closure_revalidation",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S5",
+     "help": "Objects: exposure, result (closed/open), evidence."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "Exposures": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Cvss",
+       "real"
+      ],
+      [
+       "InKevCatalog",
+       "string"
+      ],
+      [
+       "AssetCriticality",
+       "string"
+      ],
+      [
+       "Reachability",
+       "string"
+      ]
+     ]
+    },
+    "PriorityMethod": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "ValidationResults": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "SimulationOutcome",
+       "string"
+      ],
+      [
+       "Evidence",
+       "string"
+      ]
+     ]
+    },
+    "SlaPolicy": {
+     "cols": [
+      [
+       "Validated",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "SlaDays",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "C1",
+     "help": "ExposureIds, highest score first (use PriorityMethod)."
+    },
+    {
+     "name": "prioritization_rationale",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "S1",
+     "help": "Objects: exposure, factors (text naming cvss, known-exploited, criticality, reachability)."
+    },
+    {
+     "name": "validation_records",
+     "type": "list",
+     "task": "AMB-05-T2",
+     "row": "S2",
+     "help": "Objects: exposure, exploitable (yes/no), evidence (a ValidationResults Evidence value)."
+    },
+    {
+     "name": "mobilization",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "C2",
+     "help": "Objects: exposure, ticket, owner, sla_days (from SlaPolicy), response_option (patch/mitigate/accept)."
+    },
+    {
+     "name": "soc_feed",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S4",
+     "help": "Objects: exposure, entry_type (detection/hunt/watchlist), content."
+    },
+    {
+     "name": "closure_revalidation",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S5",
+     "help": "Objects: exposure, result (closed/open), evidence."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "Exposures": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Cvss",
+       "real"
+      ],
+      [
+       "InKevCatalog",
+       "string"
+      ],
+      [
+       "AssetCriticality",
+       "string"
+      ],
+      [
+       "Reachability",
+       "string"
+      ]
+     ]
+    },
+    "PriorityMethod": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "ValidationResults": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "SimulationOutcome",
+       "string"
+      ],
+      [
+       "Evidence",
+       "string"
+      ]
+     ]
+    },
+    "SlaPolicy": {
+     "cols": [
+      [
+       "Validated",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "SlaDays",
+       "int"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "C1",
+     "help": "ExposureIds, highest score first (use PriorityMethod)."
+    },
+    {
+     "name": "prioritization_rationale",
+     "type": "list",
+     "task": "AMB-05-T1",
+     "row": "S1",
+     "help": "Objects: exposure, factors (text naming cvss, known-exploited, criticality, reachability)."
+    },
+    {
+     "name": "validation_records",
+     "type": "list",
+     "task": "AMB-05-T2",
+     "row": "S2",
+     "help": "Objects: exposure, exploitable (yes/no), evidence (a ValidationResults Evidence value)."
+    },
+    {
+     "name": "mobilization",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "C2",
+     "help": "Objects: exposure, ticket, owner, sla_days (from SlaPolicy), response_option (patch/mitigate/accept)."
+    },
+    {
+     "name": "soc_feed",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S4",
+     "help": "Objects: exposure, entry_type (detection/hunt/watchlist), content."
+    },
+    {
+     "name": "closure_revalidation",
+     "type": "list",
+     "task": "AMB-05-T3",
+     "row": "S5",
+     "help": "Objects: exposure, result (closed/open), evidence."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

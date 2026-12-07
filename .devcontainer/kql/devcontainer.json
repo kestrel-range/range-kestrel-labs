@@ -1,0 +1,14 @@
+{
+  "name": "KESTREL training range: KQL workspace",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "lab",
+  "workspaceFolder": "/workspaces/range",
+  "shutdownAction": "stopCompose",
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "remoteEnv": { "KUSTO_URL": "http://localhost:8080" },
+  "postStartCommand": "python3 engine/kr.py list",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "settings": { "files.associations": { "*.kql": "kusto" } } }
+  }
+}

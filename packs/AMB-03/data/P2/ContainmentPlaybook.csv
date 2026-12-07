@@ -1,0 +1,8 @@
+Order,Step,Condition
+1,Confirm with two sources (EDR alert and file events),always
+2,Isolate the affected devices through EDR,Workstation isolation is a standard change; server isolation is not (raise an emergency change)
+3,"Preserve volatile evidence (memory capture, investigation package) before any restart or eradication",always
+4,Disable the account involved and revoke its sessions,when an account is used by the attacker
+5,Escalate to Slate incident response within 15 minutes of confirmation,always
+6,Record backup-job status and protect the backups; do not restore,always
+7,Pass down on the incident response path,always

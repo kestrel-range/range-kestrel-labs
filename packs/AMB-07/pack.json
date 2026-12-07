@@ -1,0 +1,796 @@
+{
+ "code": "AMB-07",
+ "title": "Amber 07: Sensor Care",
+ "engine": "python",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "SensorInventory": {
+   "cols": [
+    [
+     "Sensor",
+     "string"
+    ],
+    [
+     "Kind",
+     "string"
+    ],
+    [
+     "Covers",
+     "string"
+    ],
+    [
+     "EventsLastDay",
+     "int"
+    ],
+    [
+     "Status",
+     "string"
+    ]
+   ]
+  },
+  "SensorConfigs": {
+   "cols": [
+    [
+     "Sensor",
+     "string"
+    ],
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Value",
+     "string"
+    ]
+   ]
+  },
+  "SensorBaseline": {
+   "cols": [
+    [
+     "Sensor",
+     "string"
+    ],
+    [
+     "Setting",
+     "string"
+    ],
+    [
+     "Required",
+     "string"
+    ]
+   ]
+  },
+  "DailyEvents": {
+   "cols": [
+    [
+     "Day",
+     "datetime"
+    ],
+    [
+     "Sensor",
+     "string"
+    ],
+    [
+     "Events",
+     "int"
+    ]
+   ]
+  },
+  "NetworkChange": {
+   "cols": [
+    [
+     "Item",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "faults",
+   "type": "list",
+   "task": "AMB-07-T1",
+   "row": "C1",
+   "help": "Objects: sensor, fault, root_cause, fix."
+  },
+  {
+   "name": "corrected_configs",
+   "type": "object",
+   "task": "AMB-07-T1",
+   "row": "S2",
+   "help": "Object per faulty sensor with corrected settings (same keys as SensorConfigs)."
+  },
+  {
+   "name": "telemetry_restored",
+   "type": "list",
+   "task": "AMB-07-T1",
+   "row": "C1",
+   "help": "Objects: sensor, events_after_fix (number), confirmed_in_siem (yes/no)."
+  },
+  {
+   "name": "fault_finding_notes",
+   "type": "text",
+   "task": "AMB-07-T1",
+   "row": "S1",
+   "help": "How you found each fault: which data showed it (30+ words)."
+  },
+  {
+   "name": "network_change",
+   "type": "object",
+   "task": "AMB-07-T2",
+   "row": "C2",
+   "help": "Object: steps (ordered list), span_mapping_after (text), rollback (text), monitoring_gap_minutes (number)."
+  },
+  {
+   "name": "documentation",
+   "type": "text",
+   "task": "AMB-07-T1",
+   "row": "S4",
+   "help": "Change record: what changed, who approved, verification (30+ words)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-07-T1",
+   "name": "Find and correct logging, IDS and EDR faults so telemetry is restored"
+  },
+  {
+   "id": "AMB-07-T2",
+   "name": "Apply network changes without loss of monitoring coverage"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "The silent sensor and the firmware change",
+   "tables": {
+    "LastEvent": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Hosts",
+       "string"
+      ],
+      [
+       "LastEvent",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Class",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "DeviceEvents": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "NetworkEvents": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Object",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ]
+     ]
+    },
+    "ChangeRequests": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "Change",
+       "string"
+      ],
+      [
+       "Planned",
+       "datetime"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Coverage checks",
+       "string"
+      ]
+     ]
+    },
+    "LoggingPlan": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Retention",
+       "string"
+      ],
+      [
+       "Store",
+       "string"
+      ]
+     ]
+    },
+    "Collected": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ],
+      [
+       "Retention",
+       "string"
+      ]
+     ]
+    },
+    "AiOvernightSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "faults",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "One object per fault, in business order: source (LE- id), layer, fault, fix, confirm_query (the query that proves events arrive)."
+    },
+    {
+     "name": "change_record",
+     "type": "list",
+     "task": "AMB-07-T2",
+     "row": "C2",
+     "help": "One object per change: change (CR- id), before_query, after_query, result, action (keep / adjust / roll back)."
+    },
+    {
+     "name": "logging_gaps",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "S1",
+     "help": "One object per gap: plan (LP- id), gap (not collected / retention too short / not searchable)."
+    },
+    {
+     "name": "logging_memo",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S1",
+     "help": "The current federal logging memo, by number."
+    },
+    {
+     "name": "silent_sensor",
+     "type": "object",
+     "task": "AMB-07-T1",
+     "row": "S2",
+     "help": "Object: host (as in the CMDB), silent_since (UTC), data_sources (the ATT&CK data sources that went dark), cmdb_correction."
+    },
+    {
+     "name": "security_signals",
+     "type": "list",
+     "task": "AMB-07-T2",
+     "row": "S3",
+     "help": "Objects: item (record id), what, technique (if any), account, time (UTC), route (who it goes to)."
+    },
+    {
+     "name": "automation_request",
+     "type": "object",
+     "task": "AMB-07-T1",
+     "row": "S4",
+     "help": "Object: to, steps (the repeatable health check), trigger."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "S5",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "SensorInventory": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ],
+      [
+       "EventsLastDay",
+       "int"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "SensorConfigs": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "SensorBaseline": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "DailyEvents": {
+     "cols": [
+      [
+       "Day",
+       "datetime"
+      ],
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Events",
+       "int"
+      ]
+     ]
+    },
+    "NetworkChange": {
+     "cols": [
+      [
+       "Item",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "faults",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, fault, root_cause, fix."
+    },
+    {
+     "name": "corrected_configs",
+     "type": "object",
+     "task": "AMB-07-T1",
+     "row": "S2",
+     "help": "Object per faulty sensor with corrected settings (same keys as SensorConfigs)."
+    },
+    {
+     "name": "telemetry_restored",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, events_after_fix (number), confirmed_in_siem (yes/no)."
+    },
+    {
+     "name": "fault_finding_notes",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S1",
+     "help": "How you found each fault: which data showed it (30+ words)."
+    },
+    {
+     "name": "network_change",
+     "type": "object",
+     "task": "AMB-07-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list), span_mapping_after (text), rollback (text), monitoring_gap_minutes (number)."
+    },
+    {
+     "name": "documentation",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S4",
+     "help": "Change record: what changed, who approved, verification (30+ words)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "SensorInventory": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ],
+      [
+       "EventsLastDay",
+       "int"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "SensorConfigs": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "SensorBaseline": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "DailyEvents": {
+     "cols": [
+      [
+       "Day",
+       "datetime"
+      ],
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Events",
+       "int"
+      ]
+     ]
+    },
+    "NetworkChange": {
+     "cols": [
+      [
+       "Item",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "faults",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, fault, root_cause, fix."
+    },
+    {
+     "name": "corrected_configs",
+     "type": "object",
+     "task": "AMB-07-T1",
+     "row": "S2",
+     "help": "Object per faulty sensor with corrected settings (same keys as SensorConfigs)."
+    },
+    {
+     "name": "telemetry_restored",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, events_after_fix (number), confirmed_in_siem (yes/no)."
+    },
+    {
+     "name": "fault_finding_notes",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S1",
+     "help": "How you found each fault: which data showed it (30+ words)."
+    },
+    {
+     "name": "network_change",
+     "type": "object",
+     "task": "AMB-07-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list), span_mapping_after (text), rollback (text), monitoring_gap_minutes (number)."
+    },
+    {
+     "name": "documentation",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S4",
+     "help": "Change record: what changed, who approved, verification (30+ words)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "SensorInventory": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ],
+      [
+       "EventsLastDay",
+       "int"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "SensorConfigs": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "SensorBaseline": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Setting",
+       "string"
+      ],
+      [
+       "Required",
+       "string"
+      ]
+     ]
+    },
+    "DailyEvents": {
+     "cols": [
+      [
+       "Day",
+       "datetime"
+      ],
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "Events",
+       "int"
+      ]
+     ]
+    },
+    "NetworkChange": {
+     "cols": [
+      [
+       "Item",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "faults",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, fault, root_cause, fix."
+    },
+    {
+     "name": "corrected_configs",
+     "type": "object",
+     "task": "AMB-07-T1",
+     "row": "S2",
+     "help": "Object per faulty sensor with corrected settings (same keys as SensorConfigs)."
+    },
+    {
+     "name": "telemetry_restored",
+     "type": "list",
+     "task": "AMB-07-T1",
+     "row": "C1",
+     "help": "Objects: sensor, events_after_fix (number), confirmed_in_siem (yes/no)."
+    },
+    {
+     "name": "fault_finding_notes",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S1",
+     "help": "How you found each fault: which data showed it (30+ words)."
+    },
+    {
+     "name": "network_change",
+     "type": "object",
+     "task": "AMB-07-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list), span_mapping_after (text), rollback (text), monitoring_gap_minutes (number)."
+    },
+    {
+     "name": "documentation",
+     "type": "text",
+     "task": "AMB-07-T1",
+     "row": "S4",
+     "help": "Change record: what changed, who approved, verification (30+ words)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

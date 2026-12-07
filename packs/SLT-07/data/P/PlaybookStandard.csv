@@ -1,0 +1,4 @@
+Rule
+Every playbook starts with validate and ends with notify and document
+"Destructive actions (isolate, disable) need an approval or a documented auto-approve condition"
+Each playbook is tested with a simulated incident; the test record shows each step result

@@ -1,0 +1,11 @@
+Host,Address,Source
+dispatch.northwind.example,198.51.100.14,inventory
+route.northwind.example,198.51.100.13,inventory
+wms.northwind.example,198.51.100.56,inventory
+scan-api.northwind.example,198.51.100.14,inventory
+pay.northwind.example,198.51.100.46,inventory
+track.northwind.example,198.51.100.42,inventory
+mail.northwind.example,198.51.100.22,inventory
+old-portal.northwind.example,198.51.100.82,discovered
+test-tracker.northwind.example,198.51.100.101,discovered
+dev-api.northwind.example,198.51.100.83,discovered

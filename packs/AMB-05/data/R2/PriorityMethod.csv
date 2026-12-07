@@ -1,0 +1,2 @@
+Rule
+"Score = (CVSS + 4 if in the known-exploited catalog) x criticality weight (Critical 3, High 2, Medium 1) x 1.5 if reachable from the internet, else x 1"

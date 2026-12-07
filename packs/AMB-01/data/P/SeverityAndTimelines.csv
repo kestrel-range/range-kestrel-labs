@@ -1,0 +1,4 @@
+Severity,NotifyWithinMinutes,Examples
+High,15,Confirmed malware execution; successful exploit
+Medium,60,Suspicious but unconfirmed
+Low,240,"Policy violation, blocked attempts"

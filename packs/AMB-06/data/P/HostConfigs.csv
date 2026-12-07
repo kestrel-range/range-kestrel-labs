@@ -1,0 +1,16 @@
+Host,Setting,Value
+win_fs01,smb1_enabled,True
+win_fs01,firewall_domain_profile,off
+win_fs01,password_min_length,8
+win_fs01,audit_logon,none
+win_fs01,local_admin_members,"['Administrator', 'helpdesk', 'contractor7']"
+win_ws07,smb1_enabled,False
+win_ws07,firewall_domain_profile,on
+win_ws07,password_min_length,8
+win_ws07,audit_logon,success_failure
+win_ws07,local_admin_members,['Administrator']
+lin_app01,ssh_permit_root_login,yes
+lin_app01,ssh_password_auth,yes
+lin_app01,ufw,inactive
+lin_app01,auditd,stopped
+lin_app01,world_writable_files,3

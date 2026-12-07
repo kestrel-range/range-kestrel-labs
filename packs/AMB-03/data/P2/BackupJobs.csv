@@ -1,0 +1,4 @@
+RecordId,Job,LastRun,Status
+BJ-001,BV-01 nightly FS-02,2026-11-18T01:00:00Z,Succeeded
+BJ-002,BV-01 hourly FS-02 snapshot,2026-11-18T13:28:42Z,Failed: agent not running
+BJ-003,BV-01 nightly CRM database,2026-11-18T01:30:00Z,Succeeded

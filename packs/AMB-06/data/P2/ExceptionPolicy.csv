@@ -1,0 +1,2 @@
+RecordId,Rule
+EP-1,"An exception needs six fields: setting, host, reason, compensating control, approver, expiry. Expiry at most 90 days; no permanent exceptions."

@@ -1,0 +1,5 @@
+RecordId,Principal,Role,Assignment,LastSignIn
+PR-01,it.admin@northwind.example,Global Administrator,Active (standing),2026-11-18T07:58:00Z
+PR-02,svc-legacy-admin@northwind.example,Global Administrator,Active (standing),2026-05-02T09:00:00Z
+PR-03,identity-lead@northwind.example,Privileged Role Administrator,Eligible (PIM),2026-11-17T09:12:00Z
+PR-04,mail-admin@northwind.example,Exchange Administrator,Eligible (PIM),2026-11-16T13:05:00Z

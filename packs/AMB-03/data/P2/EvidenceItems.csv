@@ -1,0 +1,7 @@
+EvidenceId,Description,Sha256First16
+EV-1,Memory capture of WS-68,d1a300c6e637dd0b
+EV-2,Defender investigation package for WS-68,4f1eac75fbcad530
+EV-3,README_RESTORE.txt sample from FS-02,d93a6bb9cf83197c
+EV-4,Video meeting recording MT-001,5cc7fb776dfcb37c
+EV-5,Call log for MT-001,b1b2714e58e1401f
+EV-6,Meeting chat export MT-001,1d3e9b6ec144e4a7

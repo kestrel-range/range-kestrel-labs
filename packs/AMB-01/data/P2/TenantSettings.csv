@@ -1,0 +1,4 @@
+RecordId,Setting,Value
+TS-01,Authentication strength required for administrator roles,"Phishing-resistant MFA (FIDO2 security key, Windows Hello for Business, certificate-based)"
+TS-02,Users can consent to apps accessing company data,Allow user consent for apps (all publishers)
+TS-03,Privileged role assignments,See PrivilegedRoles

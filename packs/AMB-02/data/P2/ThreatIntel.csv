@@ -1,0 +1,5 @@
+RecordId,Indicator,Type,Description,Confidence,Tlp
+TI-01,harbourveiw.example,Domain,Payment-diversion campaign against freight and logistics firms,High,TLP:AMBER
+TI-02,203.0.113.11,IPv4,Hosting range used for mailbox takeover,Medium,TLP:GREEN
+TI-03,pkg-mirror-fast.example,Domain,Command-and-control for a commodity loader,High,TLP:AMBER
+TI-04,192.0.2.0/26,IPv4 range,Northwind VPN egress (internal note),High,TLP:CLEAR

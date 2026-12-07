@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,No malicious activity on the dispatch console overnight.
+AI-2,All EDR sensors reported overnight.
+AI-3,Last night's backups completed.
+AI-4,The assistant's own audit log is reporting to the SOC.
+AI-5,Hypervisor logs are current.

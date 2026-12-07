@@ -1,0 +1,159 @@
+{
+ "code": "SLT-02",
+ "title": "Slate 02: Incident Casework",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "Evidence": {
+   "cols": [
+    [
+     "EvidenceId",
+     "string"
+    ],
+    [
+     "Time",
+     "datetime"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Type",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ]
+   ]
+  },
+  "MemoryFindings": {
+   "cols": [
+    [
+     "FindingId",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Process",
+     "string"
+    ],
+    [
+     "Pid",
+     "int"
+    ],
+    [
+     "Finding",
+     "string"
+    ],
+    [
+     "Indicator",
+     "string"
+    ]
+   ]
+  },
+  "HostInventory": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Role",
+     "string"
+    ],
+    [
+     "Criticality",
+     "string"
+    ]
+   ]
+  },
+  "ContainmentStandard": {
+   "cols": [
+    [
+     "Step",
+     "string"
+    ],
+    [
+     "Rule",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "affected_hosts",
+   "type": "list",
+   "task": "SLT-02-T1",
+   "row": "C1",
+   "help": "Every host the adversary touched."
+  },
+  {
+   "name": "containment",
+   "type": "list",
+   "task": "SLT-02-T1",
+   "row": "C1",
+   "help": "Ordered objects: step, action, target, t, evidence_ref. Follow ContainmentStandard."
+  },
+  {
+   "name": "scope_statement",
+   "type": "text",
+   "task": "SLT-02-T1",
+   "row": "S1",
+   "help": "Scope: hosts, account, adversary address, time window (40+ words)."
+  },
+  {
+   "name": "forensic_collection",
+   "type": "list",
+   "task": "SLT-02-T2",
+   "row": "S3",
+   "help": "Objects: host, artifact, method, collected_at, handler."
+  },
+  {
+   "name": "memory_findings",
+   "type": "list",
+   "task": "SLT-02-T2",
+   "row": "C2",
+   "help": "FindingIds that show adversary activity."
+  },
+  {
+   "name": "timeline",
+   "type": "list",
+   "task": "SLT-02-T2",
+   "row": "C2",
+   "help": "Chronological objects: t, event, evidence_id (an EvidenceId)."
+  },
+  {
+   "name": "containment_rationale",
+   "type": "text",
+   "task": "SLT-02-T1",
+   "row": "S2",
+   "help": "Why you ordered the containment steps as you did (30+ words)."
+  },
+  {
+   "name": "timeline_ids",
+   "type": "list",
+   "task": "SLT-02-T2",
+   "row": "C2",
+   "help": "Just the EvidenceIds from your timeline, in the order you listed them."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SLT-02-T1",
+   "name": "Scope and contain an enterprise intrusion"
+  },
+  {
+   "id": "SLT-02-T2",
+   "name": "Collect and analyze host and memory forensics"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Step,Technique,Action,SafetyNote
+S1,T1003.001,LSASS memory access (simulated),Simulate only; lab hosts; no real malware
+S2,T1547.001,Run key persistence,Simulate only; lab hosts; no real malware
+S3,T1021.002,SMB admin share lateral movement,Simulate only; lab hosts; no real malware
+S4,T1567,Exfiltration over web service (simulated),Simulate only; lab hosts; no real malware
+S5,T1059.001,PowerShell execution,Simulate only; lab hosts; no real malware
+S6,T1566.001,Spearphishing attachment (simulated),Simulate only; lab hosts; no real malware

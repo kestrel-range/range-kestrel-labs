@@ -1,0 +1,16 @@
+EventId,MinuteFromStart,Description,Category
+EVT-01,0,Phishing activity reported,Phishing
+EVT-02,15,Malware activity reported,Malware
+EVT-03,25,Public-facing exploit attempt activity reported,Public-facing exploit attempt
+EVT-04,34,Public-facing exploit attempt activity reported,Public-facing exploit attempt
+EVT-05,40,Policy violation activity reported,Policy violation
+EVT-06,51,Brute force activity reported,Brute force
+EVT-07,60,Public-facing exploit attempt activity reported,Public-facing exploit attempt
+EVT-08,75,Brute force activity reported,Brute force
+EVT-09,84,Brute force activity reported,Brute force
+EVT-10,91,Brute force activity reported,Brute force
+EVT-11,102,Phishing activity reported,Phishing
+EVT-12,112,Public-facing exploit attempt activity reported,Public-facing exploit attempt
+EVT-13,123,Public-facing exploit attempt activity reported,Public-facing exploit attempt
+EVT-14,132,Policy violation activity reported,Policy violation
+EVT-15,141,Brute force activity reported,Brute force

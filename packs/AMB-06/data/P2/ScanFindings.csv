@@ -1,0 +1,6 @@
+RecordId,Host,BaselineId,Actual,ChangedAt
+SC-1,SRV-W1,BL-2,enabled,2026-11-18T01:05:00Z
+SC-2,SRV-W2,BL-1,not required,2026-11-18T03:10:41Z
+SC-3,SRV-W3,BL-3,off,2026-11-17T22:00:00Z
+SC-4,SRV-LNX1,BL-5,yes (set in /etc/ssh/sshd_config.d/50-vendor.conf),2026-11-18T02:20:00Z
+SC-5,SRV-LNX2,all,meets baseline,2026-11-18T06:00:00Z

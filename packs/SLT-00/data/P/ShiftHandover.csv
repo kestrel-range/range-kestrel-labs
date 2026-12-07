@@ -1,0 +1,25 @@
+Item,Host,Category,Severity,State
+SH-01,WS-04,brute force,Medium,open
+SH-02,WS-12,phishing,High,open
+SH-03,WS-02,brute force,Medium,closed
+SH-04,WS-04,policy,Medium,closed
+SH-05,WS-02,sensor fault,Low,closed
+SH-06,WS-20,sensor fault,Low,open
+SH-07,WS-14,sensor fault,Medium,closed
+SH-08,WS-03,policy,High,closed
+SH-09,WS-14,brute force,High,open
+SH-10,WS-13,policy,Low,open
+SH-11,WS-12,policy,High,closed
+SH-12,WS-15,policy,High,closed
+SH-13,WS-05,phishing,Medium,open
+SH-14,WS-13,phishing,Medium,open
+SH-15,WS-12,brute force,Medium,closed
+SH-16,WS-05,sensor fault,Medium,closed
+SH-17,WS-20,brute force,High,open
+SH-18,WS-03,sensor fault,High,closed
+SH-19,WS-05,phishing,Low,closed
+SH-20,WS-03,phishing,Low,open
+SH-21,WS-18,sensor fault,High,closed
+SH-22,WS-14,sensor fault,Medium,closed
+SH-23,WS-04,sensor fault,Medium,closed
+SH-24,WS-07,sensor fault,Medium,closed

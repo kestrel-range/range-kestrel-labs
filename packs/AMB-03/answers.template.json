@@ -1,0 +1,41 @@
+{
+ "handling_record": [
+  {
+   "step": "TODO",
+   "action": "TODO",
+   "t": 0,
+   "result": "TODO"
+  }
+ ],
+ "containment_record": [
+  {
+   "step_no": 1,
+   "action": "TODO",
+   "t": 0,
+   "target": "TODO"
+  }
+ ],
+ "evidence_record": [
+  {
+   "evidence_id": "TODO",
+   "sha256_first16": "TODO",
+   "stored_at": "TODO",
+   "handler": "TODO"
+  }
+ ],
+ "confirmation": {
+  "true_positive": "TODO",
+  "sources_used": [
+   "TODO"
+  ]
+ },
+ "pass_down": {
+  "to": "TODO",
+  "what_happened": "TODO",
+  "what_was_done": "TODO",
+  "evidence_location": "TODO",
+  "open_questions": "TODO",
+  "next_steps": "TODO"
+ },
+ "isolation_t": "TODO"
+}

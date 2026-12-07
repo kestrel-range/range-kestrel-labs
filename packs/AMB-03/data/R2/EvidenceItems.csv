@@ -1,0 +1,5 @@
+EvidenceId,Description,Sha256First16
+EVID-1,Triage screenshot of the EDR alert,90cb2eacfc422c36
+EVID-2,Process list export from WS-08,a32ce93767275998
+EVID-3,Email header file,6c9ed7e45ec235f0
+EVID-4,Browser history export,99d309e218bcef90

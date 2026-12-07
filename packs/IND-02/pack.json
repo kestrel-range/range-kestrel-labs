@@ -1,0 +1,266 @@
+{
+ "code": "IND-02",
+ "title": "Indigo 02: Signal Design",
+ "engine": "kusto",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "DetectionInventory": {
+   "cols": [
+    [
+     "Technique",
+     "string"
+    ],
+    [
+     "Name",
+     "string"
+    ],
+    [
+     "DetectionToday",
+     "string"
+    ],
+    [
+     "Quality",
+     "string"
+    ],
+    [
+     "Telemetry",
+     "string"
+    ],
+    [
+     "IsGap",
+     "string"
+    ]
+   ]
+  },
+  "ThreatIntel": {
+   "cols": [
+    [
+     "Adversary",
+     "string"
+    ],
+    [
+     "Technique",
+     "string"
+    ],
+    [
+     "Notes",
+     "string"
+    ]
+   ]
+  },
+  "CriticalSystems": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Role",
+     "string"
+    ],
+    [
+     "BusinessImpact",
+     "string"
+    ]
+   ]
+  },
+  "PlantedTests": {
+   "cols": [
+    [
+     "TestId",
+     "string"
+    ],
+    [
+     "Technique",
+     "string"
+    ],
+    [
+     "ReportId",
+     "string"
+    ],
+    [
+     "Table",
+     "string"
+    ]
+   ]
+  },
+  "DeviceProcessEvents": {
+   "cols": [
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "ReportId",
+     "string"
+    ],
+    [
+     "DeviceName",
+     "string"
+    ],
+    [
+     "AccountName",
+     "string"
+    ],
+    [
+     "FileName",
+     "string"
+    ],
+    [
+     "FolderPath",
+     "string"
+    ],
+    [
+     "ProcessCommandLine",
+     "string"
+    ],
+    [
+     "ProcessVersionInfoOriginalFileName",
+     "string"
+    ],
+    [
+     "InitiatingProcessFileName",
+     "string"
+    ],
+    [
+     "InitiatingProcessCommandLine",
+     "string"
+    ],
+    [
+     "InitiatingProcessFolderPath",
+     "string"
+    ]
+   ]
+  },
+  "DeviceRegistryEvents": {
+   "cols": [
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "ReportId",
+     "string"
+    ],
+    [
+     "DeviceName",
+     "string"
+    ],
+    [
+     "ActionType",
+     "string"
+    ],
+    [
+     "RegistryKey",
+     "string"
+    ],
+    [
+     "RegistryValueName",
+     "string"
+    ],
+    [
+     "RegistryValueData",
+     "string"
+    ],
+    [
+     "InitiatingProcessFileName",
+     "string"
+    ],
+    [
+     "InitiatingProcessFolderPath",
+     "string"
+    ],
+    [
+     "InitiatingProcessAccountName",
+     "string"
+    ]
+   ]
+  },
+  "SigninLogs": {
+   "cols": [
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "ReportId",
+     "string"
+    ],
+    [
+     "UserPrincipalName",
+     "string"
+    ],
+    [
+     "AppDisplayName",
+     "string"
+    ],
+    [
+     "IPAddress",
+     "string"
+    ],
+    [
+     "Location",
+     "string"
+    ],
+    [
+     "ResultType",
+     "int"
+    ],
+    [
+     "AuthenticationRequirement",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "gaps",
+   "type": "list",
+   "task": "IND-02-T1",
+   "row": "C1",
+   "help": "Every inventory gap, objects: rank (1 = fix first), technique, critical_systems, rationale (one or two sentences of business impact). A technique that already meets the quality bar is not a gap."
+  },
+  {
+   "name": "top3",
+   "type": "list",
+   "task": "IND-02-T1",
+   "row": "C1",
+   "help": "The three technique IDs to close first, in order."
+  },
+  {
+   "name": "detections",
+   "type": "list",
+   "task": "IND-02-T2",
+   "row": "C2",
+   "help": "One detection for each of your top three gaps. Objects: id, technique, table, logic, test_cases, threshold, tuning, where (list of field/op/value). Fields the grader evaluates: FileName, CommandLine, DeviceName, AccountName, InitiatingProcessFileName, RegistryKey, RegistryValueName, RegistryValueData. Ops: equals, contains, startswith, in, regex."
+  },
+  {
+   "name": "test_results",
+   "type": "list",
+   "task": "IND-02-T2",
+   "row": "S3",
+   "help": "Objects: technique, planted_hit, planted_total, baseline_alerts, threshold (7), commands (how you tested: kr query or kr sql)."
+  },
+  {
+   "name": "review",
+   "type": "object",
+   "task": "IND-02-T2",
+   "row": "S4",
+   "help": "Object: commits (number, at least 2), reviewer, notes (what changed and why)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "IND-02-T1",
+   "name": "Identify detection gaps against adversary techniques"
+  },
+  {
+   "id": "IND-02-T2",
+   "name": "Build, test and tune detections"
+  }
+ ]
+}

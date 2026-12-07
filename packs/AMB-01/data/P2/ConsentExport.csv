@@ -1,0 +1,5 @@
+RecordId,consentDateTime,principal,appDisplayName,appId,publisher_verified,permissionType,scope,consentType
+CN-001,2026-04-30T09:00:00Z,it.admin@northwind.example,Northwind Dispatch Portal,00000000-0000-0000-0000-000000005004,true,Delegated,User.Read Sites.Read.All,AllPrincipals
+CN-002,2026-09-17T09:00:00Z,noel.c@northwind.example,RouteMapper,00000000-0000-0000-0000-000000005003,true,Delegated,User.Read,Principal
+CN-003,2026-11-17T16:40:00Z,it.admin@northwind.example,PlanBoard,00000000-0000-0000-0000-000000005002,true,Delegated,User.Read,AllPrincipals
+CN-004,2026-11-18T09:23:50Z,noel.c@northwind.example,DocSync Pro,00000000-0000-0000-0000-000000005001,false,Delegated,Mail.Read offline_access,Principal

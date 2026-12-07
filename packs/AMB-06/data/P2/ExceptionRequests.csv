@@ -1,0 +1,3 @@
+RecordId,Host,Setting,Reason,CompensatingControl,Approver,Expiry
+EXR-1,SRV-W1,BL-2 SMBv1,Legacy label scanner until replacement,SMB restricted to the scanner address by host firewall (verified in FW-12),quinn.h@northwind.example,2027-01-14T00:00:00Z
+EXR-2,SRV-LNX1,BL-5 PasswordAuthentication,Vendor prefers passwords,none,quinn.h@northwind.example,permanent

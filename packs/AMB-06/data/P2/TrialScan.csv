@@ -1,0 +1,6 @@
+RecordId,Host,BaselineId,Result
+TR-1,SRV-LNX2 (trial host),BL-4,pass
+TR-2,SRV-LNX2 (trial host),BL-5,fail
+TR-3,SRV-W1 (trial host),BL-1,fail
+TR-4,SRV-W1 (trial host),BL-2,pass
+TR-5,SRV-W1 (trial host),BL-3,pass

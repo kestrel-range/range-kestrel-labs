@@ -1,0 +1,965 @@
+{
+ "code": "AMB-04",
+ "title": "Amber 04: Surface Mapping",
+ "engine": "python",
+ "forms": [
+  "P",
+  "P2",
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "practice_only": true,
+ "tables": {
+  "AssetInventory": {
+   "cols": [
+    [
+     "AssetId",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "BusinessFunction",
+     "string"
+    ]
+   ]
+  },
+  "DnsDiscovery": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Address",
+     "string"
+    ],
+    [
+     "Source",
+     "string"
+    ]
+   ]
+  },
+  "CertificateScan": {
+   "cols": [
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Expires",
+     "string"
+    ],
+    [
+     "Status",
+     "string"
+    ]
+   ]
+  },
+  "CloudResources": {
+   "cols": [
+    [
+     "Type",
+     "string"
+    ],
+    [
+     "Name",
+     "string"
+    ],
+    [
+     "Note",
+     "string"
+    ]
+   ]
+  },
+  "IdentityReview": {
+   "cols": [
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "State",
+     "string"
+    ],
+    [
+     "Weakness",
+     "string"
+    ],
+    [
+     "Inventory",
+     "string"
+    ]
+   ]
+  },
+  "SaaSDiscovery": {
+   "cols": [
+    [
+     "App",
+     "string"
+    ],
+    [
+     "Used By",
+     "string"
+    ],
+    [
+     "Status",
+     "string"
+    ]
+   ]
+  },
+  "BusinessFunctions": {
+   "cols": [
+    [
+     "Function",
+     "string"
+    ],
+    [
+     "Impact",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "scope_statement",
+   "type": "list",
+   "task": "AMB-04-T1",
+   "row": "C1",
+   "help": "Objects: asset_group (business function), assets (list of hosts), impact (from BusinessFunctions)."
+  },
+  {
+   "name": "external_inventory",
+   "type": "list",
+   "task": "AMB-04-T2",
+   "row": "C2",
+   "help": "Every internet-facing host found, as objects: host, address, in_inventory (yes/no)."
+  },
+  {
+   "name": "expired_certificates",
+   "type": "list",
+   "task": "AMB-04-T2",
+   "row": "S2",
+   "help": "Hosts with expired certificates."
+  },
+  {
+   "name": "internal_identity_cloud",
+   "type": "list",
+   "task": "AMB-04-T3",
+   "row": "S3",
+   "help": "Objects: kind (identity/cloud/saas), name, issue."
+  },
+  {
+   "name": "discrepancies",
+   "type": "list",
+   "task": "AMB-04-T3",
+   "row": "C2",
+   "help": "Items found in discovery that are not in the inventory."
+  },
+  {
+   "name": "time_spent_minutes",
+   "type": "text",
+   "task": "AMB-04-T3",
+   "row": "S4",
+   "help": "Minutes spent (number)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "AMB-04-T1",
+   "name": "Scope continuous threat exposure management by business function"
+  },
+  {
+   "id": "AMB-04-T2",
+   "name": "Map external attack surface: internet-facing assets, DNS, certificates"
+  },
+  {
+   "id": "AMB-04-T3",
+   "name": "Map internal, identity, shadow IT and cloud exposure"
+  }
+ ],
+ "form_meta": {
+  "P2": {
+   "title": "The whole surface in one pass",
+   "tables": {
+    "BusinessFunctions": {
+     "cols": [
+      [
+       "FunctionId",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ]
+     ]
+    },
+    "CmdbExtract": {
+     "cols": [
+      [
+       "CiId",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Class",
+       "string"
+      ],
+      [
+       "FunctionId",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Criticality",
+       "string"
+      ],
+      [
+       "Dependencies",
+       "string"
+      ]
+     ]
+    },
+    "AssetInventory": {
+     "cols": [
+      [
+       "AssetId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "FunctionId",
+       "string"
+      ]
+     ]
+    },
+    "DiscoveryRecords": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Address",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "FirstSeen",
+       "datetime"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "RegisteredDomains": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Domain",
+       "string"
+      ],
+      [
+       "Registrant",
+       "string"
+      ]
+     ]
+    },
+    "CloudDiscovery": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "App",
+       "string"
+      ],
+      [
+       "What it does",
+       "string"
+      ],
+      [
+       "Use",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "IdentityExport": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "App",
+       "string"
+      ],
+      [
+       "Permissions",
+       "string"
+      ],
+      [
+       "Age",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ]
+     ]
+    },
+    "Integrations": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Integration",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "Permissions",
+       "string"
+      ],
+      [
+       "TokenAge",
+       "string"
+      ],
+      [
+       "AlgorithmSeen",
+       "string"
+      ]
+     ]
+    },
+    "ReviewPolicy": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    },
+    "AiScopeDraft": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Group",
+       "string"
+      ],
+      [
+       "FunctionId",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "scope_statement",
+     "type": "list",
+     "task": "AMB-04-T1",
+     "row": "C1",
+     "help": "One object per asset group: group, function_id, cis (CI ids), owner, criticality, dependencies, in_scope (yes/no), reason."
+    },
+    {
+     "name": "reconciliation",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "C2",
+     "help": "One object per discrepancy: item (record id), kind, wrong_side (inventory, CMDB or discovery), correction_request, owner, due, not_watched (what is not watched while the record is wrong)."
+    },
+    {
+     "name": "external_exposures",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "S1",
+     "help": "Objects: record (DS- id), exposure (what an attacker gets), owner."
+    },
+    {
+     "name": "recon_table",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "S2",
+     "help": "Objects: step (the discovery step you or an attacker would take), technique (T1595, T1596, T1590 or T1583.001)."
+    },
+    {
+     "name": "internal_exposures",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "S3",
+     "help": "Objects: record (CD- or ID- id), owner (or \"no owner\"), exposure, label (OWASP LLM item for AI findings, else \"n/a\")."
+    },
+    {
+     "name": "integrations",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "S4",
+     "help": "One object per IN- row: integration_id, owner (or \"no owner\"), crypto (algorithm or \"unknown\"), ir8547_review (yes/no), request (for example revoke, rotate, notify, scope)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "AMB-04-T1",
+     "row": "S5",
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
+    }
+   ],
+   "template": "answers.template.P2.json"
+  },
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "AssetInventory": {
+     "cols": [
+      [
+       "AssetId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ]
+     ]
+    },
+    "DnsDiscovery": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Address",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CertificateScan": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Expires",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "CloudResources": {
+     "cols": [
+      [
+       "Type",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "IdentityReview": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ],
+      [
+       "Weakness",
+       "string"
+      ],
+      [
+       "Inventory",
+       "string"
+      ]
+     ]
+    },
+    "SaaSDiscovery": {
+     "cols": [
+      [
+       "App",
+       "string"
+      ],
+      [
+       "Used By",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "BusinessFunctions": {
+     "cols": [
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Impact",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "scope_statement",
+     "type": "list",
+     "task": "AMB-04-T1",
+     "row": "C1",
+     "help": "Objects: asset_group (business function), assets (list of hosts), impact (from BusinessFunctions)."
+    },
+    {
+     "name": "external_inventory",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "C2",
+     "help": "Every internet-facing host found, as objects: host, address, in_inventory (yes/no)."
+    },
+    {
+     "name": "expired_certificates",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "S2",
+     "help": "Hosts with expired certificates."
+    },
+    {
+     "name": "internal_identity_cloud",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "S3",
+     "help": "Objects: kind (identity/cloud/saas), name, issue."
+    },
+    {
+     "name": "discrepancies",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "C2",
+     "help": "Items found in discovery that are not in the inventory."
+    },
+    {
+     "name": "time_spent_minutes",
+     "type": "text",
+     "task": "AMB-04-T3",
+     "row": "S4",
+     "help": "Minutes spent (number)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "AssetInventory": {
+     "cols": [
+      [
+       "AssetId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ]
+     ]
+    },
+    "DnsDiscovery": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Address",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CertificateScan": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Expires",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "CloudResources": {
+     "cols": [
+      [
+       "Type",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "IdentityReview": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ],
+      [
+       "Weakness",
+       "string"
+      ],
+      [
+       "Inventory",
+       "string"
+      ]
+     ]
+    },
+    "SaaSDiscovery": {
+     "cols": [
+      [
+       "App",
+       "string"
+      ],
+      [
+       "Used By",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "BusinessFunctions": {
+     "cols": [
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Impact",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "scope_statement",
+     "type": "list",
+     "task": "AMB-04-T1",
+     "row": "C1",
+     "help": "Objects: asset_group (business function), assets (list of hosts), impact (from BusinessFunctions)."
+    },
+    {
+     "name": "external_inventory",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "C2",
+     "help": "Every internet-facing host found, as objects: host, address, in_inventory (yes/no)."
+    },
+    {
+     "name": "expired_certificates",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "S2",
+     "help": "Hosts with expired certificates."
+    },
+    {
+     "name": "internal_identity_cloud",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "S3",
+     "help": "Objects: kind (identity/cloud/saas), name, issue."
+    },
+    {
+     "name": "discrepancies",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "C2",
+     "help": "Items found in discovery that are not in the inventory."
+    },
+    {
+     "name": "time_spent_minutes",
+     "type": "text",
+     "task": "AMB-04-T3",
+     "row": "S4",
+     "help": "Minutes spent (number)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "AssetInventory": {
+     "cols": [
+      [
+       "AssetId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "BusinessFunction",
+       "string"
+      ]
+     ]
+    },
+    "DnsDiscovery": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Address",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CertificateScan": {
+     "cols": [
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Expires",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "CloudResources": {
+     "cols": [
+      [
+       "Type",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "IdentityReview": {
+     "cols": [
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "State",
+       "string"
+      ],
+      [
+       "Weakness",
+       "string"
+      ],
+      [
+       "Inventory",
+       "string"
+      ]
+     ]
+    },
+    "SaaSDiscovery": {
+     "cols": [
+      [
+       "App",
+       "string"
+      ],
+      [
+       "Used By",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "BusinessFunctions": {
+     "cols": [
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Impact",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "scope_statement",
+     "type": "list",
+     "task": "AMB-04-T1",
+     "row": "C1",
+     "help": "Objects: asset_group (business function), assets (list of hosts), impact (from BusinessFunctions)."
+    },
+    {
+     "name": "external_inventory",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "C2",
+     "help": "Every internet-facing host found, as objects: host, address, in_inventory (yes/no)."
+    },
+    {
+     "name": "expired_certificates",
+     "type": "list",
+     "task": "AMB-04-T2",
+     "row": "S2",
+     "help": "Hosts with expired certificates."
+    },
+    {
+     "name": "internal_identity_cloud",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "S3",
+     "help": "Objects: kind (identity/cloud/saas), name, issue."
+    },
+    {
+     "name": "discrepancies",
+     "type": "list",
+     "task": "AMB-04-T3",
+     "row": "C2",
+     "help": "Items found in discovery that are not in the inventory."
+    },
+    {
+     "name": "time_spent_minutes",
+     "type": "text",
+     "task": "AMB-04-T3",
+     "row": "S4",
+     "help": "Minutes spent (number)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
+}

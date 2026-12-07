@@ -1,0 +1,3 @@
+ExposureId,Finding,Scope
+EXP-1,Dispatcher workstations allow outbound HTTP directly to the internet,WS-01..WS-20
+EXP-2,Service accounts have interactive sign-in allowed,Entra ID

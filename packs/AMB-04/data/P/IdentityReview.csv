@@ -1,0 +1,4 @@
+Account,State,Weakness,Inventory
+svc-old-batch,enabled,password never expires,not in inventory
+contractor7,enabled,no MFA,no owner
+avery.k,enabled,MFA,owner HR

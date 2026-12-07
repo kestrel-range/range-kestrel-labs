@@ -1,0 +1,9 @@
+ExposureId,SimulationOutcome,Evidence
+EXP-1,not exploitable here,sim-run-1
+EXP-2,exploited,sim-run-2
+EXP-3,not exploitable here,sim-run-3
+EXP-4,not exploitable here,sim-run-4
+EXP-5,not exploitable here,sim-run-5
+EXP-6,not exploitable here,sim-run-6
+EXP-7,not exploitable here,sim-run-7
+EXP-8,exploited,sim-run-8

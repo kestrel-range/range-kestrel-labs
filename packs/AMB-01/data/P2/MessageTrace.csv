@@ -1,0 +1,9 @@
+RecordId,Timestamp,SenderFromAddress,SenderFromDomain,RecipientEmailAddress,AuthenticationResults,Subject,UrlDomain,DeliveryAction,UserClicked,ClickTime
+EM-001,2026-11-17T07:16:00Z,dispatch-noreply@northwind.example,northwind.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Lane closures update,,Delivered,no,
+EM-002,2026-11-17T08:08:00Z,payroll@northwind.example,northwind.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Shift roster for next week,,Delivered,no,
+EM-003,2026-11-17T08:09:00Z,payroll@northwind.example,northwind.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Lane closures update,,Delivered,no,
+EM-004,2026-11-17T08:33:00Z,news@carrierweekly.example,carrierweekly.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Your pay statement is ready,,Delivered,no,
+EM-005,2026-11-18T08:20:00Z,news@carrierweekly.example,carrierweekly.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Lane closures update,,Delivered,no,
+EM-006,2026-11-18T08:30:00Z,payroll@northwind.example,northwind.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Weekly carrier news,,Delivered,no,
+EM-007,2026-11-18T08:36:00Z,devon.r@northwind.example,northwind.example,noel.c@northwind.example,spf=pass; dkim=pass; dmarc=pass,Lane closures update,,Delivered,no,
+EM-008,2026-11-18T09:02:15Z,it-support@northwind-login.example,northwind-login.example,noel.c@northwind.example,spf=pass; dkim=pass header.d=northwind-login.example; dmarc=pass header.from=northwind-login.example,Action required: mailbox storage verification,login.northwind-login.example,Delivered,yes,2026-11-18T09:05:55Z

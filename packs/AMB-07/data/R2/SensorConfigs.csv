@@ -1,0 +1,12 @@
+Sensor,Setting,Value
+SNS-LOG-1,forwarding,disabled
+SNS-LOG-1,destination,sentinel-workspace
+SNS-LOG-1,tls,on
+SNS-LOG-1,port,514
+SNS-IDS-2,monitored_interface,eth1
+SNS-IDS-2,span_mapping,VLAN 20 only
+SNS-IDS-2,rules_loaded,False
+SNS-IDS-2,promiscuous,False
+SNS-EDR-1,agent_version,7.2.1
+SNS-EDR-1,policy,audit-only
+SNS-EDR-1,last_checkin_hours,70

@@ -1,0 +1,7 @@
+RecordId,Account,RoleId,Actual access,Notes,Owner
+AC-1,dispatch-notes-agent (service principal),RC-1,"Sites.ReadWrite.All (application), all sites",n/a,harper.l@northwind.example
+AC-2,wi-billing-export (workload identity),RC-2,Files.Read on billing export,secret 500 days old,avery.k@northwind.example
+AC-3,wi-telemetry-ingest (workload identity),RC-3,Write to telemetry table,secret 730 days old,parker.j@northwind.example
+AC-4,blake.m@northwind.example,RC-4,"Global Administrator, standing (permanent)",last sign-in 2 days ago,quinn.h@northwind.example
+AC-5,gray.s@northwind.example,RC-5,Local Administrators on SRV-W1 and SRV-W2,,quinn.h@northwind.example
+AC-6,ext.consultant (guest),RC-6,Member of Server operators (Local Administrators on SRV-W2),no sponsor recorded; invited 2026-09-02,no owner

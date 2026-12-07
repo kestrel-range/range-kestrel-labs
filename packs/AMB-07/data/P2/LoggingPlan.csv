@@ -1,0 +1,10 @@
+RecordId,Source,Retention,Store
+LP-1,Sign-in logs,30 days,SOC workspace
+LP-2,Audit logs,90 days,SOC workspace
+LP-3,EDR events,90 days,SOC workspace
+LP-4,Firewall logs,90 days,SOC workspace (searchable)
+LP-5,DNS query logs,90 days,SOC workspace
+LP-6,VPN appliance logs,90 days,SOC workspace
+LP-7,Syslog,90 days,SOC workspace
+LP-8,Backup job status,90 days,SOC workspace
+LP-9,Hypervisor logs,90 days,SOC workspace

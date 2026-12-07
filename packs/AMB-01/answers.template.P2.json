@@ -1,0 +1,66 @@
+{
+ "signin_review": [
+  {
+   "record": "TODO",
+   "is_user": "TODO",
+   "reason": "TODO"
+  }
+ ],
+ "persistence": {
+  "mfa_method_record": "TODO",
+  "device_name": "TODO",
+  "device_record": "TODO",
+  "consent_app": "TODO",
+  "consent_permission": "TODO",
+  "consent_record": "TODO"
+ },
+ "containment_steps": [
+  {
+   "step": "TODO",
+   "time": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "claim_table": [
+  {
+   "claim": "TODO",
+   "mark": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "ci_change": {
+  "ci_id": "TODO",
+  "owner": "TODO",
+  "criticality": "TODO",
+  "change_check": "TODO"
+ },
+ "case_record": {
+  "event_source": "TODO",
+  "time": "TODO",
+  "affected_asset": "TODO",
+  "user": "TODO",
+  "category": "TODO",
+  "severity": "TODO",
+  "escalation_path": "TODO",
+  "evidence_references": "TODO",
+  "actions_taken": "TODO",
+  "status": "TODO"
+ },
+ "first_seen": {
+  "time": "TODO",
+  "clock_line": "TODO"
+ },
+ "attack_map": [
+  {
+   "finding": "TODO",
+   "technique": "TODO"
+  }
+ ],
+ "baseline": [
+  {
+   "item": "TODO",
+   "status": "TODO",
+   "evidence": "TODO"
+  }
+ ]
+}

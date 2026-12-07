@@ -1,0 +1,13 @@
+RecordId,AlertTime,Rule,Entity,SourceIp,Domain,Detail,CiId
+AL-001,2026-11-17T17:33:57Z,Risky sign-in: unfamiliar location,finley.w@northwind.example,203.0.113.11,,Risk high; unmanaged device,CI-11370
+AL-002,2026-11-17T17:47:21Z,Suspicious mailbox forwarding to external domain,finley.w@northwind.example,203.0.113.11,harbourveiw.example,Set-Mailbox ForwardingSmtpAddress,CI-11370
+AL-003,2026-11-18T07:19:00Z,Malware detected: EICAR test file,WS-46,,,Test file quarantined,CI-11830
+AL-004,2026-11-18T07:25:00Z,Impossible travel,lane.d@northwind.example,192.0.2.51,,Sign-in from new egress address 192.0.2.0/26 minutes after a Lincoln sign-in,CI-11001
+AL-005,2026-11-18T07:46:00Z,Impossible travel,parker.j@northwind.example,192.0.2.11,,Sign-in from new egress address 192.0.2.0/26 minutes after a Lincoln sign-in,CI-11001
+AL-006,2026-11-18T07:47:00Z,New MFA method registered,quinn.h@northwind.example,,,Authenticator registered from managed device,CI-11050
+AL-007,2026-11-18T07:48:00Z,Impossible travel,quinn.h@northwind.example,192.0.2.29,,Sign-in from new egress address 192.0.2.0/26 minutes after a Lincoln sign-in,CI-11001
+AL-008,2026-11-18T08:00:00Z,Connection to newly registered domain,APP-07,203.0.113.50,pkg-mirror-fast.example,Beacon every 300 s,CI-11810
+AL-009,2026-11-18T08:06:00Z,Mass file deletion,FS-02,,,"2,140 files deleted from \\FS-02\archive\2019 by svc-archive",CI-11800
+AL-010,2026-11-18T08:09:00Z,Canary token opened,WS-37,,,Decoy file payroll_2026_bonus.xlsx opened by process EXCEL.EXE,CI-11820
+AL-011,2026-11-18T08:20:41Z,User-reported message: payment details change,finley.w@northwind.example,,harbourveiw.example,"Reported by the recipient: ""I clicked the link and typed my password""",CI-11370
+AL-012,2026-11-18T08:48:00Z,DLP: confidential file to personal email,harper.l@northwind.example,,mailbox-personal.example,"customer_rates_2027.xlsx (label Confidential - Customers); user override ""business need""; no approval record",CI-11830

@@ -1,0 +1,100 @@
+{
+ "code": "IND-00",
+ "title": "Indigo 00: Start",
+ "engine": "python",
+ "forms": [
+  "P"
+ ],
+ "practice_only": true,
+ "tables": {
+  "ShiftHandover": {
+   "cols": [
+    [
+     "Item",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Category",
+     "string"
+    ],
+    [
+     "Severity",
+     "string"
+    ],
+    [
+     "State",
+     "string"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "tool_check",
+   "type": "object",
+   "task": "IND-00-T1",
+   "row": "C1",
+   "help": "Object: python_version, started_form (P or A), tables_loaded (number of tables kr tables showed)."
+  },
+  {
+   "name": "high_severity_count",
+   "type": "text",
+   "task": "IND-00-T1",
+   "row": "C2",
+   "help": "How many items have Severity High."
+  },
+  {
+   "name": "open_items",
+   "type": "list",
+   "task": "IND-00-T1",
+   "row": "C2",
+   "help": "Item ids still open."
+  },
+  {
+   "name": "top_category",
+   "type": "text",
+   "task": "IND-00-T1",
+   "row": "S1",
+   "help": "The category with the most items."
+  },
+  {
+   "name": "query_used",
+   "type": "text",
+   "task": "IND-00-T1",
+   "row": "S2",
+   "help": "The kr sql command you used for the open items (paste it)."
+  },
+  {
+   "name": "placement_reflection",
+   "type": "text",
+   "task": "IND-00-T2",
+   "row": "S3",
+   "help": "Two or three sentences: what you expect to find easy and hard in this track (25+ words)."
+  },
+  {
+   "name": "minutes_spent",
+   "type": "text",
+   "task": "IND-00-T1",
+   "row": "S4",
+   "help": "Minutes spent (number)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "IND-00-T1",
+   "name": "Orientation and readiness"
+  },
+  {
+   "id": "IND-00-T2",
+   "name": "Right Seat Profile: aptitude and role fit"
+  },
+  {
+   "id": "IND-00-T3",
+   "name": "Work Style Profile"
+  }
+ ]
+}

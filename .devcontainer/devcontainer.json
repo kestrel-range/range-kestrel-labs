@@ -1,0 +1,17 @@
+{
+  "name": "KESTREL training range: light workspace (default, 2 cores)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+  "postCreateCommand": "pip install --quiet scikit-learn pandas pyyaml",
+  "postStartCommand": "python3 engine/kr.py list",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}

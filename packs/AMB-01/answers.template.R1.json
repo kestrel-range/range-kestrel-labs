@@ -1,0 +1,29 @@
+{
+ "triage_records": [
+  {
+   "event": "EVT-01",
+   "category": "TODO",
+   "severity": "TODO",
+   "escalation": "TODO",
+   "t_notified": 0,
+   "summary": "TODO"
+  }
+ ],
+ "handoffs": [
+  {
+   "event": "TODO",
+   "to": "Slate",
+   "reason": "TODO",
+   "t": 0
+  }
+ ],
+ "query_answers": {
+  "failed_signins_for_indy_b": 0,
+  "attacker_ip": "TODO",
+  "success_after_failures": "TODO"
+ },
+ "queue_order": [
+  "TODO"
+ ],
+ "handoff_notes": "TODO"
+}

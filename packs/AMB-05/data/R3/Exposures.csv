@@ -1,0 +1,9 @@
+ExposureId,Asset,Cvss,InKevCatalog,AssetCriticality,Reachability
+EXP-1,dispatch.northwind.example,8.9,no,High,internal
+EXP-2,wms.northwind.example,9.7,no,Medium,internet
+EXP-3,track.northwind.example,8.3,yes,Critical,internal
+EXP-4,dispatch.northwind.example,8.8,yes,Medium,internal
+EXP-5,dev-portal.northwind.example,9.7,no,Medium,internet
+EXP-6,dispatch.northwind.example,7.0,no,Critical,internal
+EXP-7,dev-portal.northwind.example,6.0,no,High,internet
+EXP-8,dev-portal.northwind.example,4.8,no,High,internal

@@ -1,0 +1,10 @@
+RecordId,Source,Hosts,LastEvent,State
+LE-1,Heartbeat,all 42 hosts,2026-11-18T07:30:00Z,current
+LE-2,EDR,DSP-WS-14,2026-11-18T01:20:40Z,silent
+LE-3,EDR,FIN-WS-03,2026-11-18T02:12:41Z,silent
+LE-4,Syslog,"APP-LNX1, APP-LNX2",2026-11-18T07:30:00Z,"arriving in CommonSecurityLog, not Syslog; Syslog table empty since 2026-11-17T18:00:00Z"
+LE-5,IDPS,NW-IDPS-01,2026-11-18T05:02:00Z,late (firmware change CR-1 at 05:00)
+LE-6,Backup job status,BKP nightly,2026-11-17T05:30:00Z,silent 26 hours
+LE-7,Hypervisor,"HV-01, HV-02",2026-11-18T07:30:00Z,current
+LE-8,Assistant audit log,Northwind assistant,none in the SOC workspace,diagnostic setting sends to workspace law-test-01
+LE-9,Firewall,FW-HUB,2026-11-18T07:30:00Z,collected to storage account only; not in the searchable store

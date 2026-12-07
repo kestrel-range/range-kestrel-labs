@@ -1,0 +1,11 @@
+Host,Expires,Status
+dispatch.northwind.example,2026-10-01,EXPIRED
+route.northwind.example,2026-11-27,valid
+scan-api.northwind.example,2026-11-09,valid
+wms.northwind.example,2026-10-01,EXPIRED
+pay.northwind.example,2026-12-11,valid
+track.northwind.example,2026-11-09,valid
+mail.northwind.example,2026-10-01,EXPIRED
+demo-portal.northwind.example,2026-11-17,valid
+test-tracker.northwind.example,2026-11-20,valid
+dev-api.northwind.example,2026-10-01,EXPIRED

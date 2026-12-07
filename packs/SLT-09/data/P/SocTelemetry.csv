@@ -1,0 +1,7 @@
+Step,Technique,Action,SocResult,Source
+S1,T1003.001,LSASS memory access (simulated),alert fired,SIEM rule
+S2,T1547.001,Run key persistence,no alert,
+S3,T1021.002,SMB admin share lateral movement,alert fired,EDR
+S4,T1567,Exfiltration over web service (simulated),no alert,
+S5,T1059.001,PowerShell execution,no alert,
+S6,T1566.001,Spearphishing attachment (simulated),no alert,

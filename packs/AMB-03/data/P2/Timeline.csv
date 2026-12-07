@@ -1,0 +1,11 @@
+RecordId,Time,Source,Event
+DE-001,2026-11-18T09:15:00Z,DeviceProcessEvents,WS-68: Teams.exe started by avery.k
+DE-002,2026-11-18T11:40:00Z,DeviceFileEvents,FS-02: 12 files modified in \\FS-02\crm-exports by quinn.h
+DE-003,2026-11-18T13:02:17Z,EmailEvents,"Message from accounts@harbourveiw.example to avery.k@northwind.example: ""Remittance update"" with attachment Remittance_update.html"
+DE-004,2026-11-18T13:11:42Z,DeviceProcessEvents,WS-68: remit_viewer.exe started from C:\Users\avery.k\Downloads by avery.k
+DE-005,2026-11-18T13:14:42Z,DeviceNetworkEvents,WS-68: remit_viewer.exe connected to 203.0.113.178:443
+DE-006,2026-11-18T13:26:42Z,DeviceProcessEvents,WS-68: vssadmin.exe delete shadows /all /quiet run by avery.k
+DE-007,2026-11-18T13:28:42Z,DeviceEvents,BKP-01: backup agent service NWBackupAgent stopped
+DE-008,2026-11-18T13:31:42Z,DeviceFileEvents,"FS-02: 3,812 files renamed to *.lck in \\FS-02\crm-exports over SMB from WS-68 as avery.k"
+DE-009,2026-11-18T13:33:42Z,DeviceFileEvents,FS-02: README_RESTORE.txt created in 41 folders
+DE-010,2026-11-18T13:34:42Z,SecurityAlert,Defender: ransomware-like mass file rename on FS-02 (High)

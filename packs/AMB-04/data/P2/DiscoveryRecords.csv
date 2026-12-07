@@ -1,0 +1,13 @@
+RecordId,Host,Address,Source,FirstSeen,Detail
+DS-001,hr.northwind.example,198.51.100.135,DNS,2026-11-16T03:00:00Z,Matches CI-13004
+DS-002,tracking.northwind.example,198.51.100.166,Certificate (CT log),2026-11-16T03:00:00Z,"Certificate serial 1a7566f; same address and serial as the old track host, which no longer resolves"
+DS-003,tgw.northwind.example,198.51.100.164,EASM,2026-11-16T03:00:00Z,Matches CI-13006
+DS-004,staging-pay.northwind.example,198.51.100.190,Certificate (CT log),2026-11-16T04:00:00Z,Login page reachable from the internet; DNS record created by jules.n@northwind.example
+DS-005,dispatch.northwind.example,198.51.100.202,DNS,2026-11-16T03:00:00Z,Matches CI-13001
+DS-006,crm.northwind.example,198.51.100.94,DNS,2026-11-16T03:00:00Z,Matches CI-13002
+DS-007,northwind-logistics.example,198.51.100.56,DNS,2026-11-16T03:00:00Z,"Registered to Northwind Freight (subsidiary, see RegisteredDomains)"
+DS-008,mail.northwind.example,198.51.100.56,DNS,2026-11-16T03:00:00Z,Matches CI-13005
+DS-009,northwind-freight-portal.example,203.0.113.164,Certificate (CT log),2026-11-18T16:17:00Z,Certificate issued in the last 48 hours; registrant unknown; login page copies the Northwind portal
+DS-010,northwind-frieght.example,203.0.113.141,Certificate (CT log),2026-11-18T12:35:00Z,Certificate issued in the last 48 hours; registrant unknown; login page copies the Northwind portal
+DS-011,northwlnd-freight.example,203.0.113.85,Certificate (CT log),2026-11-18T08:29:00Z,Certificate issued in the last 48 hours; registrant unknown; login page copies the Northwind portal
+DS-012,pay.northwind.example,198.51.100.190,DNS,2026-11-16T03:00:00Z,Matches CI-13003

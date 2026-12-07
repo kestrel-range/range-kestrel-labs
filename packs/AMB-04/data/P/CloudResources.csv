@@ -1,0 +1,5 @@
+Type,Name,Note
+storage,st-exports,public blob access
+storage,st-logs,private
+vm,vm-demo-01,"unmanaged, not in inventory"
+webapp,app-tracker-old,not in inventory

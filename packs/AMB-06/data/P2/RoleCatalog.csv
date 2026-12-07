@@ -1,0 +1,7 @@
+RoleId,Role,Documented access
+RC-1,Dispatch notes agent,Sites.Read.All on the Dispatch SOPs site only
+RC-2,Billing export workload,Files.Read on the billing export folder
+RC-3,Telemetry ingest workload,Write to the telemetry table
+RC-4,Cloud administrator,"Global Administrator, eligible (time-limited) only"
+RC-5,Server operator,Local Administrators on SRV-W1 and SRV-W2
+RC-6,External consultant,No standing access; sponsored guest only

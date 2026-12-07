@@ -1,0 +1,41 @@
+{
+ "triage": [
+  {
+   "alert": "TODO",
+   "verdict": "TODO",
+   "criticality": "TODO",
+   "user_context": "TODO",
+   "intel": "TODO",
+   "related": "TODO",
+   "change": "TODO",
+   "reason": "TODO"
+  }
+ ],
+ "bec_case": {
+  "TODO": "TODO"
+ },
+ "containment_steps": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "claim_table": [
+  {
+   "TODO": "TODO"
+  }
+ ],
+ "records": {
+  "TODO": "TODO"
+ },
+ "first_seen": {
+  "time": "TODO",
+  "clock_line": "TODO"
+ },
+ "brief": {
+  "impact": "TODO",
+  "scope": "TODO",
+  "recommended_action": "TODO",
+  "records": "TODO",
+  "minutes": 0
+ }
+}

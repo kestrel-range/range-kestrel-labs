@@ -1,0 +1,5 @@
+Package,Version,Advisory,Severity,FixedIn
+requests,2.19.0,ADV-101,Critical,2.31.0
+flask,2.2.0,ADV-102,High,2.3.3
+pyyaml,5.3,ADV-103,Critical,6.0.1
+click,8.1.7,,None,
