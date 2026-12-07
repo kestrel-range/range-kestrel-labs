@@ -1,0 +1,5 @@
+Control,Requirement
+secret_scan,"runs on every build, blocking"
+dependency_scan,"runs on every build, blocking on High and Critical"
+image_scan,"runs before deploy, blocking"
+on_gate_failure,block release (fail closed)

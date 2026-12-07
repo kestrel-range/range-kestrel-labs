@@ -1,0 +1,51 @@
+{
+ "malicious_operations": [
+  "TODO"
+ ],
+ "actor": {
+  "identity": "TODO",
+  "source_ip": "TODO"
+ },
+ "control_plane_summary": "TODO",
+ "workload_findings": [
+  {
+   "resource": "TODO",
+   "finding": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "corrected_config": {
+  "st_exports": {
+   "allow_blob_public_access": true,
+   "min_tls": "TLS1_0",
+   "https_only": false
+  },
+  "nsg_app": {
+   "rdp_source": "*",
+   "ssh_source": "10.0.0.0/24"
+  },
+  "kv_dispatch": {
+   "purge_protection": false,
+   "public_network": "Enabled"
+  },
+  "iam": {
+   "owner_assignments": [
+    "contractor8@outside.example",
+    "avery.k@northwind.example"
+   ],
+   "mfa_required_for_admins": false
+  },
+  "vm_dispatch": {
+   "disk_encryption": false,
+   "managed_identity": true
+  }
+ },
+ "iam_changes": [
+  {
+   "principal": "TODO",
+   "change": "TODO",
+   "reason": "TODO"
+  }
+ ],
+ "recheck_findings_count": "TODO"
+}

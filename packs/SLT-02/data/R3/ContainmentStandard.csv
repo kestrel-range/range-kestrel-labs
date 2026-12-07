@@ -1,0 +1,6 @@
+Step,Rule
+1,Capture memory on a host before any reboot or power-off
+2,"Isolate the network, do not power off"
+3,Disable the compromised account after hosts are isolated
+4,Block the command-and-control address
+5,Record every action with a time and an evidence reference

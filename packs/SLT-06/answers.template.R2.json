@@ -1,0 +1,36 @@
+{
+ "enriched": [
+  [
+   "TODO"
+  ]
+ ],
+ "api_stats": {
+  "total_calls": 0,
+  "retries": 0,
+  "failed_after_retry": 0
+ },
+ "script_practices": {
+  "error_handling": "TODO",
+  "secrets_handling": "TODO",
+  "idempotent": "TODO"
+ },
+ "workflow": {
+  "steps": [
+   "TODO"
+  ],
+  "approval_before": "TODO",
+  "logging": [
+   "TODO"
+  ]
+ },
+ "run_record": [
+  {
+   "t": "TODO",
+   "case": "TODO",
+   "step": "TODO",
+   "result": "TODO",
+   "approver": ""
+  }
+ ],
+ "workflow_notes": "TODO"
+}

@@ -1,0 +1,31 @@
+{
+ "plan": {
+  "targets": [
+   "TODO"
+  ],
+  "methods": [
+   "TODO"
+  ],
+  "window": "TODO",
+  "prohibited_actions": [
+   "TODO"
+  ],
+  "stop_rule": "TODO",
+  "contacts": "TODO"
+ },
+ "findings": [
+  {
+   "host": "TODO",
+   "vulnerability": "TODO",
+   "evidence_id": "TODO",
+   "severity": "TODO",
+   "reproduction_steps": "TODO"
+  }
+ ],
+ "touched_hosts": [
+  "TODO"
+ ],
+ "plan_quality": "TODO",
+ "discovery_notes": "TODO",
+ "report_summary": "TODO"
+}

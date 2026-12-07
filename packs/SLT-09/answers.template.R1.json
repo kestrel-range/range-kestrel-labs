@@ -1,0 +1,43 @@
+{
+ "emulation_plan": [
+  {
+   "step": "S1",
+   "technique": "TODO",
+   "command_or_action": "TODO",
+   "safety_control": "TODO"
+  }
+ ],
+ "execution_record": [
+  {
+   "step": "S1",
+   "technique": "TODO",
+   "t": 0,
+   "outcome": "TODO",
+   "artifact": "TODO"
+  }
+ ],
+ "navigator_layer": {
+  "name": "TODO",
+  "techniques": [
+   "TODO"
+  ]
+ },
+ "exercise_log": [
+  {
+   "t": 0,
+   "role": "TODO",
+   "message": "TODO"
+  }
+ ],
+ "gaps": [
+  "TODO"
+ ],
+ "corrective_actions": [
+  {
+   "gap": "TODO",
+   "action": "TODO",
+   "owner": "TODO",
+   "due": "TODO"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Category,IfConfirmed,Severity
+Phishing,credentials entered,High
+Phishing,no interaction,Low
+Brute force,success after failures,High
+Brute force,no success,Low
+Malware,executed,High
+Policy,any,Low

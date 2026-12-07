@@ -1,0 +1,6 @@
+Line
+FROM python:3.7-slim
+USER root
+COPY . /app
+ENV DEBUG=true
+"CMD [""python"",""app.py""]"

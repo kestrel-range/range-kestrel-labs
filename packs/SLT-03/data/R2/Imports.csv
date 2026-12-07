@@ -1,0 +1,7 @@
+Dll,Function
+kernel32.dll,CreateRemoteThread
+kernel32.dll,VirtualAllocEx
+dbghelp.dll,MiniDumpWriteDump
+wininet.dll,InternetOpenUrlA
+advapi32.dll,RegSetValueExA
+user32.dll,MessageBoxA

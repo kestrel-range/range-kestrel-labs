@@ -1,0 +1,510 @@
+EventId,FileName,CommandLine,Host,Account
+c034001de5,net.exe,user,WS-01,blake.m
+b53651fdb9,vssadmin.exe,/query,APP-04,kai.o
+93d5aad38b,powershell.exe,process list,WS-18,jules.n
+836bfe87c7,schtasks.exe,--type=renderer,FS-01,lane.d
+9403869a1f,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,APP-04,harper.l
+f7d6353e39,chrome.exe,user,WS-08,finley.w
+06c0a4597a,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-34,ellis.p
+4b76107ab6,schtasks.exe,process list,WS-10,harper.l
+efff721688,wmic.exe,/c dir,WS-10,indy.b
+1ff5935aa3,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-20,casey.t
+1d4f8a2b07,chrome.exe,--type=renderer,FS-01,kai.o
+1cae758ce9,powershell.exe,user,WS-18,harper.l
+00d627e1ed,wmic.exe,process list,WS-11,jules.n
+f790406fc1,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-31,casey.t
+321b6f5662,schtasks.exe,user,FS-01,gray.s
+3b06460014,vssadmin.exe,process list,WS-19,casey.t
+8eecb7a767,schtasks.exe,list shadows,WS-15,blake.m
+ecdf83eaf0,powershell.exe,process list,WS-31,lane.d
+2030d9c50b,vssadmin.exe,user,WS-19,ellis.p
+85c349cf9b,chrome.exe,list shadows,FS-01,finley.w
+cd2b6e30be,schtasks.exe,process list,WS-04,blake.m
+cd2454afc4,chrome.exe,--type=renderer,FS-01,devon.r
+89ede74d0e,powershell.exe,process list,WS-10,finley.w
+1ffb33f1f8,powershell.exe,--type=renderer,WS-11,finley.w
+80f1feeda1,net.exe,/query,WS-34,gray.s
+e7c2ea8144,vssadmin.exe,process list,DISPATCH-02,gray.s
+fb892b2c84,schtasks.exe,user,WS-03,kai.o
+7d440f4347,chrome.exe,--type=renderer,APP-04,lane.d
+d65f5cdad1,net.exe,process list,WS-16,ellis.p
+c1583d1ca6,vssadmin.exe,user,SQL-01,gray.s
+831b03dcfb,chrome.exe,user,DISPATCH-03,casey.t
+46cb80caf9,net.exe,--type=renderer,WS-15,kai.o
+2558b7f2ec,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,FS-01,finley.w
+be3c5876d8,wmic.exe,/c dir,APP-01,indy.b
+163a5713f1,net.exe,/c dir,WS-08,indy.b
+a5d8c5d7fe,wmic.exe,--type=renderer,WS-10,gray.s
+6648f16a2d,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-16,indy.b
+56ce859e21,chrome.exe,list shadows,WS-15,finley.w
+32e34cc6a1,wmic.exe,user,DISPATCH-03,lane.d
+c190c5c100,net.exe,--type=renderer,WS-06,jules.n
+7487bbeebd,powershell.exe,process list,WS-22,blake.m
+3447319a3a,cmd.exe,process list,WS-12,lane.d
+2a4d89ff99,net.exe,process list,WS-12,casey.t
+174c0da80e,net.exe,process list,WS-14,ellis.p
+74fdfb7083,wmic.exe,user,WS-06,gray.s
+e3480cdb0f,schtasks.exe,user,WS-10,ellis.p
+c12f30f648,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-08,kai.o
+4560fb771d,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-17,jules.n
+e65a0deb8a,net.exe,list shadows,WS-02,gray.s
+dbae5811c4,wmic.exe,/query,WS-18,jules.n
+bd0dde94c9,wmic.exe,list shadows,WS-08,casey.t
+1f97486f53,cmd.exe,list shadows,FS-01,lane.d
+5f176ccdde,powershell.exe,--type=renderer,WS-34,devon.r
+9ca94acdbd,wmic.exe,process list,WS-01,lane.d
+3d8b7b3b80,schtasks.exe,list shadows,WS-01,finley.w
+f33c9867b3,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-10,finley.w
+f44efc27bb,net.exe,/query,WS-06,devon.r
+66c0b063c8,cmd.exe,/query,APP-01,ellis.p
+fd67727c64,schtasks.exe,/c dir,WS-22,finley.w
+920506b512,chrome.exe,--type=renderer,WS-31,finley.w
+a21339d966,vssadmin.exe,--type=renderer,WS-15,devon.r
+deded15714,net.exe,/query,WS-01,indy.b
+677f44d76b,powershell.exe,--type=renderer,WS-34,harper.l
+b68871f718,net.exe,--type=renderer,WS-19,lane.d
+2be706dd7c,cmd.exe,--type=renderer,WS-04,finley.w
+5da3bbf563,schtasks.exe,list shadows,WS-06,kai.o
+0dfe585bfb,chrome.exe,list shadows,WS-15,lane.d
+67a703a55c,net.exe,list shadows,WS-19,indy.b
+3b5fe0106e,schtasks.exe,--type=renderer,WS-08,finley.w
+a8fac45edc,wmic.exe,--type=renderer,WS-04,casey.t
+0cef8df0c5,powershell.exe,/query,WS-12,harper.l
+f54e42554f,vssadmin.exe,/query,WS-08,devon.r
+cb83b58006,powershell.exe,list shadows,WS-08,finley.w
+9acf0eba65,schtasks.exe,user,DISPATCH-02,blake.m
+32af17949b,schtasks.exe,/query,FS-01,casey.t
+0bffd75f43,wmic.exe,/query,WS-07,lane.d
+5e2e2e4558,cmd.exe,user,WS-12,finley.w
+e1d556a7d5,powershell.exe,/query,WS-19,finley.w
+a56bff0ab6,net.exe,list shadows,WS-18,gray.s
+1cdc16f55b,schtasks.exe,/c dir,WS-34,devon.r
+681e97e1cb,powershell.exe,/c dir,SQL-01,jules.n
+8e9acf3664,cmd.exe,user,APP-04,finley.w
+dd0d3f8e94,chrome.exe,--type=renderer,WS-16,gray.s
+597a5d7bfe,schtasks.exe,process list,WS-15,blake.m
+0a8d2356f0,cmd.exe,list shadows,WS-06,casey.t
+2558cb58d5,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-31,devon.r
+4942d63f21,chrome.exe,/c dir,WS-17,jules.n
+80cef4ff1e,schtasks.exe,/query,WS-18,kai.o
+6e43b57a20,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-04,jules.n
+01660b73ec,cmd.exe,user,WS-08,blake.m
+cd26a513fe,schtasks.exe,--type=renderer,WS-08,lane.d
+e4581f324a,vssadmin.exe,process list,WS-16,finley.w
+0f768fa43a,wmic.exe,user,WS-01,ellis.p
+668b93f772,chrome.exe,user,FS-01,jules.n
+1179f240cf,chrome.exe,user,WS-01,finley.w
+d885c20bb0,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-14,devon.r
+30da9f248a,powershell.exe,--type=renderer,WS-03,finley.w
+808df09cb7,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-04,harper.l
+7b3109b359,wmic.exe,/c dir,SQL-01,harper.l
+08e03cdeb6,powershell.exe,process list,WS-14,finley.w
+c7e0df27b2,schtasks.exe,/c dir,DISPATCH-03,blake.m
+9c4d143cb1,vssadmin.exe,list shadows,WS-16,jules.n
+703b9deed2,cmd.exe,user,WS-18,blake.m
+03bdafe7c2,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-34,jules.n
+1ae55b2b44,net.exe,process list,WS-16,devon.r
+9a7a95b97d,cmd.exe,list shadows,WS-19,harper.l
+718c247215,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-17,lane.d
+c5761db1e3,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,jules.n
+518add4828,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-12,gray.s
+77970d42e8,vssadmin.exe,list shadows,WS-31,casey.t
+36b1510224,wmic.exe,list shadows,WS-02,lane.d
+7f01c7ca5f,schtasks.exe,/query,DISPATCH-02,kai.o
+bc4a6b3b9c,wmic.exe,list shadows,WS-07,jules.n
+7710835259,cmd.exe,process list,WS-02,gray.s
+f5b1d97906,cmd.exe,/c dir,WS-06,jules.n
+681de79487,net.exe,--type=renderer,WS-15,kai.o
+248a4ddc17,cmd.exe,/c dir,WS-31,jules.n
+fe8d862809,schtasks.exe,--type=renderer,WS-16,gray.s
+42fe341c6f,net.exe,--type=renderer,WS-34,finley.w
+14dd07eedc,chrome.exe,process list,WS-06,ellis.p
+b0c82b8707,wmic.exe,user,WS-11,blake.m
+f2212fbffb,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-01,indy.b
+1382926dd1,vssadmin.exe,/query,WS-34,finley.w
+fae72dfe86,schtasks.exe,list shadows,DISPATCH-02,finley.w
+5d60c43c66,chrome.exe,user,WS-06,kai.o
+35a62b5bbe,wmic.exe,/query,WS-01,finley.w
+4929449839,schtasks.exe,process list,WS-34,casey.t
+4d6fc70c62,chrome.exe,user,WS-10,lane.d
+913f5a2209,vssadmin.exe,/query,WS-15,casey.t
+8d6ad1cfae,wmic.exe,process list,DISPATCH-02,finley.w
+921ca3efe4,net.exe,process list,DISPATCH-03,kai.o
+4d22b7acfa,cmd.exe,process list,WS-14,blake.m
+36f6ca34fb,schtasks.exe,user,WS-06,kai.o
+3ea13c7d6c,cmd.exe,process list,FS-01,blake.m
+ad659374d0,chrome.exe,--type=renderer,WS-08,ellis.p
+cf217ce7c1,net.exe,--type=renderer,WS-34,kai.o
+23dbeba0e1,powershell.exe,/query,WS-20,lane.d
+507372bfd5,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-15,casey.t
+bbf9cf091a,wmic.exe,--type=renderer,WS-03,gray.s
+f58c2e8ffd,chrome.exe,list shadows,WS-15,casey.t
+6090833105,powershell.exe,user,WS-02,blake.m
+43a0b91907,powershell.exe,--type=renderer,WS-18,gray.s
+4cc7761145,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-06,finley.w
+9b952be5ec,net.exe,user,WS-01,harper.l
+056f5cdf12,powershell.exe,/query,WS-18,harper.l
+3a1bb26cf3,net.exe,--type=renderer,WS-12,lane.d
+d0d3c669db,wmic.exe,--type=renderer,WS-31,jules.n
+2e82d42fed,net.exe,/query,WS-12,harper.l
+13595fe6e0,chrome.exe,list shadows,WS-15,blake.m
+b1ff37e471,vssadmin.exe,user,WS-08,jules.n
+60c29e57e3,schtasks.exe,process list,WS-18,ellis.p
+82c6bc3937,cmd.exe,list shadows,WS-07,blake.m
+5dd99bd1d0,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,APP-04,devon.r
+994e0c43a5,powershell.exe,/c dir,WS-17,indy.b
+10d725ef55,chrome.exe,/query,WS-03,casey.t
+502da06be9,chrome.exe,/c dir,WS-04,indy.b
+63f0535acb,powershell.exe,/query,DISPATCH-03,casey.t
+96e37932de,net.exe,list shadows,WS-06,jules.n
+643289baa3,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-08,ellis.p
+0d9b9d4ae7,vssadmin.exe,list shadows,APP-04,jules.n
+d16922a31d,chrome.exe,user,WS-03,kai.o
+47eea3d716,chrome.exe,/c dir,WS-03,kai.o
+5d50f1119c,chrome.exe,/query,WS-08,harper.l
+67a501bcc1,net.exe,-NoProfile -File C:\Scripts\backup.ps1,APP-01,jules.n
+1590085101,chrome.exe,list shadows,SQL-01,blake.m
+118758d2e9,vssadmin.exe,process list,WS-01,ellis.p
+c3211c18a3,vssadmin.exe,/c dir,WS-18,blake.m
+c59f3ce372,wmic.exe,user,DISPATCH-03,lane.d
+64f5461cb1,net.exe,process list,WS-20,harper.l
+e2acfbd172,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,blake.m
+c003fa630b,cmd.exe,/c dir,WS-18,gray.s
+565c96894a,vssadmin.exe,/c dir,WS-22,lane.d
+9a02d47510,wmic.exe,process list,WS-16,harper.l
+cd2ec8046f,wmic.exe,user,WS-18,casey.t
+b7efe2cf25,powershell.exe,/c dir,WS-08,blake.m
+09923822a7,chrome.exe,/query,WS-02,harper.l
+cf6ed319e4,schtasks.exe,/query,WS-19,finley.w
+e6c5f6c837,wmic.exe,list shadows,WS-20,ellis.p
+32e17f1ada,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,casey.t
+e26f4ff19d,cmd.exe,process list,WS-03,finley.w
+1f94568fa0,chrome.exe,/query,WS-11,kai.o
+3540632968,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-17,harper.l
+bdd3705dee,wmic.exe,user,WS-16,blake.m
+fcd4a6e078,vssadmin.exe,/query,WS-16,kai.o
+83de646d6e,chrome.exe,/c dir,WS-12,lane.d
+33dcba4af8,powershell.exe,/query,FS-01,devon.r
+96697e853b,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-31,ellis.p
+a966c55839,wmic.exe,user,APP-04,casey.t
+6d928365b4,cmd.exe,/c dir,WS-11,ellis.p
+74b54bae52,wmic.exe,/c dir,FS-01,casey.t
+dcd946ad30,vssadmin.exe,user,APP-01,lane.d
+af2049802c,wmic.exe,process list,WS-11,jules.n
+8294b48ce9,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-10,finley.w
+9a5e3ac05f,vssadmin.exe,/c dir,APP-01,devon.r
+0d520d09dc,vssadmin.exe,/query,WS-34,finley.w
+4bf539f50d,chrome.exe,process list,SQL-01,harper.l
+28b8dac60f,schtasks.exe,--type=renderer,DISPATCH-02,finley.w
+e9cfaa59be,powershell.exe,/query,WS-03,gray.s
+88c3bd0e1f,net.exe,process list,WS-07,casey.t
+e09fa95604,schtasks.exe,process list,WS-02,blake.m
+c49e758b5b,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-12,kai.o
+d6a0121b4e,chrome.exe,/query,WS-34,finley.w
+1ff6dec736,wmic.exe,--type=renderer,WS-15,indy.b
+146f4e0f40,wmic.exe,/query,WS-18,jules.n
+08b8d42f52,powershell.exe,/query,WS-15,finley.w
+ad03ac3c8f,wmic.exe,list shadows,WS-18,kai.o
+a4cfcc02ba,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,finley.w
+a8037d405d,net.exe,process list,APP-04,indy.b
+bc3bac9f27,schtasks.exe,/query,SQL-01,blake.m
+6a96d68353,schtasks.exe,--type=renderer,WS-17,indy.b
+2d295ae61f,wmic.exe,user,WS-22,harper.l
+c39ec700d2,vssadmin.exe,list shadows,WS-03,indy.b
+061cf1c43d,powershell.exe,/query,DISPATCH-03,lane.d
+e68b236fa3,chrome.exe,/c dir,WS-01,ellis.p
+ec7091a886,net.exe,user,WS-11,gray.s
+b9e6e3e08c,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,SQL-01,blake.m
+4f2ef21a96,schtasks.exe,list shadows,WS-06,kai.o
+06cddbf79f,schtasks.exe,process list,WS-11,finley.w
+c96c6a1f8a,powershell.exe,/query,DISPATCH-03,lane.d
+eff63128ef,chrome.exe,/c dir,WS-12,casey.t
+511b166cfc,wmic.exe,/c dir,FS-01,finley.w
+6df09abc49,vssadmin.exe,/query,FS-01,indy.b
+3d0d8fa4bb,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-07,blake.m
+90862a89cf,wmic.exe,user,WS-15,casey.t
+2d5b560c8d,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-04,finley.w
+1e9e8bbdaa,chrome.exe,/c dir,WS-08,harper.l
+074f2b3356,cmd.exe,/c dir,WS-16,finley.w
+2ce3e707d1,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,APP-04,devon.r
+354c827641,cmd.exe,--type=renderer,WS-19,blake.m
+f476ea97a7,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-34,harper.l
+6097bf477c,vssadmin.exe,/c dir,WS-03,harper.l
+43fbf806e3,powershell.exe,process list,WS-02,blake.m
+c57feb9b6b,net.exe,list shadows,WS-12,kai.o
+e80397e95e,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,DISPATCH-02,finley.w
+190c1ebcc6,wmic.exe,list shadows,FS-01,blake.m
+b212f86bf0,wmic.exe,process list,DISPATCH-02,blake.m
+4e8e018fd3,cmd.exe,/c dir,WS-22,harper.l
+e2beeb50e7,chrome.exe,process list,WS-10,jules.n
+98da977178,net.exe,list shadows,APP-01,casey.t
+d797f787e9,net.exe,--type=renderer,WS-12,blake.m
+a706f335b9,cmd.exe,process list,WS-18,gray.s
+60700e63c6,net.exe,/c dir,APP-01,blake.m
+36ee30a9b9,vssadmin.exe,list shadows,WS-02,ellis.p
+b04059f13a,cmd.exe,--type=renderer,WS-02,blake.m
+3966551c6d,cmd.exe,list shadows,WS-02,jules.n
+f57da80f6a,schtasks.exe,/query,WS-20,indy.b
+6fb53aa419,schtasks.exe,/query,WS-34,harper.l
+360278b46b,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,devon.r
+91123ce63c,powershell.exe,list shadows,WS-16,devon.r
+be31559acc,schtasks.exe,/c dir,SQL-01,finley.w
+391f776696,wmic.exe,/query,WS-10,lane.d
+6682919942,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,kai.o
+debfa8807c,cmd.exe,process list,WS-01,blake.m
+5d68259d57,chrome.exe,/c dir,DISPATCH-02,casey.t
+dbc48d2be7,wmic.exe,--type=renderer,WS-17,finley.w
+085f7e4833,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-02,harper.l
+a660cabba1,vssadmin.exe,/query,WS-07,finley.w
+f9790ce5e8,vssadmin.exe,user,WS-06,ellis.p
+6be813d985,schtasks.exe,process list,FS-01,indy.b
+18a332f748,wmic.exe,list shadows,WS-02,casey.t
+39ee3e333c,schtasks.exe,--type=renderer,WS-34,casey.t
+b0d646b270,wmic.exe,--type=renderer,WS-20,kai.o
+5d4d538955,powershell.exe,/c dir,WS-15,kai.o
+a6e462d75a,wmic.exe,/query,WS-16,ellis.p
+18330c9648,vssadmin.exe,/query,WS-19,jules.n
+a0050bf892,vssadmin.exe,user,WS-14,lane.d
+c755d39aec,schtasks.exe,list shadows,WS-16,blake.m
+1195ec58e2,schtasks.exe,user,DISPATCH-02,harper.l
+61448040bb,cmd.exe,/c dir,WS-11,gray.s
+7c4821a4c0,vssadmin.exe,/query,WS-34,lane.d
+d6207025ed,cmd.exe,list shadows,APP-01,casey.t
+cf3a2486e6,vssadmin.exe,user,APP-01,indy.b
+b953021a11,chrome.exe,user,WS-17,devon.r
+e50ff684b9,powershell.exe,user,WS-18,finley.w
+c0c03f5852,vssadmin.exe,/query,WS-31,blake.m
+12aafa53c5,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,ellis.p
+812d7bc57e,vssadmin.exe,user,WS-15,devon.r
+d9363a2d61,wmic.exe,user,WS-18,indy.b
+e6b62793f2,net.exe,list shadows,WS-16,devon.r
+54a1485d14,wmic.exe,--type=renderer,WS-07,indy.b
+f1327985c3,wmic.exe,--type=renderer,SQL-01,ellis.p
+e4ac026090,wmic.exe,list shadows,APP-04,lane.d
+85b229d8bd,net.exe,--type=renderer,WS-14,lane.d
+926b04cf32,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,FS-01,gray.s
+d8177ade36,powershell.exe,/query,WS-20,blake.m
+993b69c3cf,cmd.exe,user,WS-15,gray.s
+abde089302,net.exe,--type=renderer,WS-10,kai.o
+7bfc3496b2,schtasks.exe,user,WS-02,jules.n
+b38d3ded72,powershell.exe,list shadows,WS-02,kai.o
+a10e63288c,cmd.exe,--type=renderer,WS-12,ellis.p
+35de80ed35,schtasks.exe,/c dir,WS-22,finley.w
+cf7699685a,schtasks.exe,list shadows,WS-15,kai.o
+f711ed4137,schtasks.exe,/c dir,WS-11,indy.b
+078b22d8fa,cmd.exe,/c dir,WS-14,blake.m
+31331fb4c0,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-03,finley.w
+5490161bf3,schtasks.exe,--type=renderer,WS-07,indy.b
+9af1aa79c0,powershell.exe,--type=renderer,WS-14,ellis.p
+3203591554,net.exe,list shadows,WS-04,lane.d
+8b633955f1,chrome.exe,/query,WS-17,gray.s
+bfca60eb0a,cmd.exe,process list,DISPATCH-02,kai.o
+d64cdfd29a,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,DISPATCH-02,kai.o
+91884d88aa,wmic.exe,list shadows,WS-12,finley.w
+25074ffd78,cmd.exe,--type=renderer,WS-07,kai.o
+f086dfded0,chrome.exe,user,WS-19,casey.t
+c4feb898e4,cmd.exe,list shadows,WS-07,finley.w
+38e66a0cc6,chrome.exe,/query,WS-16,finley.w
+6bf81c4b4b,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,indy.b
+2baeac9f8f,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-01,jules.n
+1c98b5bb72,schtasks.exe,user,WS-31,finley.w
+0515cefdb5,vssadmin.exe,process list,WS-12,ellis.p
+0d2af12667,chrome.exe,/query,FS-01,casey.t
+ed6d6144f5,chrome.exe,/query,DISPATCH-02,harper.l
+cebfc92087,schtasks.exe,/c dir,WS-17,lane.d
+5cfe59f878,cmd.exe,user,WS-19,finley.w
+49cee1720c,schtasks.exe,process list,WS-18,jules.n
+dd9f8493ca,cmd.exe,--type=renderer,WS-22,ellis.p
+b1c2dd6782,schtasks.exe,/query,APP-04,jules.n
+11495d3a05,chrome.exe,/query,WS-10,blake.m
+22d003c66d,chrome.exe,/query,WS-18,jules.n
+dabc871ee1,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,ellis.p
+86bd8a3d31,chrome.exe,/c dir,WS-17,finley.w
+7b9c463509,net.exe,/c dir,WS-11,finley.w
+a86e00de05,chrome.exe,user,WS-04,devon.r
+116b9879ce,net.exe,--type=renderer,DISPATCH-03,lane.d
+4de2629c0c,schtasks.exe,process list,WS-16,ellis.p
+353e7c9b68,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-15,harper.l
+d65cc86d60,powershell.exe,process list,WS-01,ellis.p
+13134ab94e,chrome.exe,user,WS-18,ellis.p
+36d7f92239,net.exe,list shadows,WS-12,gray.s
+9d36fe3196,wmic.exe,list shadows,WS-06,devon.r
+0d60b73b40,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,finley.w
+88a875cbf8,wmic.exe,/query,FS-01,harper.l
+43cdafd16d,schtasks.exe,--type=renderer,APP-01,devon.r
+52e9f437f8,net.exe,--type=renderer,WS-02,ellis.p
+f880296681,chrome.exe,/query,WS-18,casey.t
+39fb5e7e70,net.exe,user,WS-16,finley.w
+bde2795824,powershell.exe,process list,WS-10,devon.r
+7e8a20ff27,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-12,kai.o
+e417198123,wmic.exe,/c dir,APP-04,jules.n
+41e818e70f,vssadmin.exe,/c dir,FS-01,casey.t
+0c6f4c2593,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,SQL-01,blake.m
+f631a54665,cmd.exe,/query,WS-14,jules.n
+d163213b52,powershell.exe,user,WS-04,harper.l
+c3e3f11366,net.exe,/c dir,WS-19,lane.d
+d513d018ed,chrome.exe,/c dir,WS-12,ellis.p
+519a38fe84,vssadmin.exe,user,WS-10,indy.b
+3ea0bc5d68,powershell.exe,list shadows,WS-22,harper.l
+e5fdbd3c68,chrome.exe,process list,WS-08,harper.l
+a7648811fc,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-04,ellis.p
+422b6e07ed,vssadmin.exe,user,WS-16,ellis.p
+c4340a4a9f,cmd.exe,/c dir,DISPATCH-03,indy.b
+76b4aafe0c,vssadmin.exe,user,WS-14,harper.l
+0ef3944961,cmd.exe,user,WS-19,harper.l
+69fe100fa9,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,devon.r
+2470178525,powershell.exe,process list,WS-02,lane.d
+53e5fa7439,cmd.exe,/query,WS-12,kai.o
+cf39404ffc,chrome.exe,--type=renderer,APP-04,kai.o
+fdd2901577,chrome.exe,process list,WS-15,casey.t
+06b8152a3a,powershell.exe,--type=renderer,WS-10,finley.w
+1c9c7ecc0f,powershell.exe,/query,FS-01,lane.d
+c706001e2f,wmic.exe,process list,WS-17,ellis.p
+efb61feb7d,cmd.exe,list shadows,WS-01,indy.b
+14815b6f99,vssadmin.exe,list shadows,WS-02,gray.s
+ccceb4f984,wmic.exe,--type=renderer,WS-06,casey.t
+3293a76f94,chrome.exe,/c dir,WS-22,devon.r
+dec5236e1e,schtasks.exe,user,WS-31,indy.b
+fa2ecd85a7,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-07,harper.l
+7cf7b4e916,wmic.exe,/c dir,WS-04,indy.b
+f0c00a9fb0,net.exe,--type=renderer,FS-01,harper.l
+986384d5ac,cmd.exe,list shadows,APP-04,ellis.p
+5649e654e7,chrome.exe,/c dir,FS-01,harper.l
+6f49051344,vssadmin.exe,list shadows,WS-04,kai.o
+735b9349bc,vssadmin.exe,list shadows,WS-15,kai.o
+8872a35df8,cmd.exe,user,WS-15,finley.w
+06028d3e31,chrome.exe,user,WS-03,finley.w
+b6c589e012,powershell.exe,process list,WS-07,casey.t
+bd8a73d46b,net.exe,user,WS-06,finley.w
+56b15f8181,vssadmin.exe,--type=renderer,WS-02,harper.l
+42061b8bb9,wmic.exe,--type=renderer,WS-07,harper.l
+3e21727395,chrome.exe,--type=renderer,APP-01,devon.r
+fcfeba532d,chrome.exe,list shadows,WS-02,finley.w
+b2595373a7,powershell.exe,/c dir,FS-01,devon.r
+2b90457fc7,wmic.exe,--type=renderer,WS-03,jules.n
+43eef862ce,vssadmin.exe,/c dir,DISPATCH-03,gray.s
+22b603cc10,net.exe,/query,DISPATCH-02,devon.r
+e721a412d3,wmic.exe,list shadows,WS-01,harper.l
+b6cc4f6499,net.exe,/query,FS-01,kai.o
+4a3eb2acc5,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-17,jules.n
+afac0fbda7,chrome.exe,/c dir,WS-17,harper.l
+60545317bd,powershell.exe,--type=renderer,WS-02,finley.w
+414c82c486,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,jules.n
+89153df30a,powershell.exe,/c dir,WS-16,finley.w
+27aadca583,cmd.exe,user,WS-08,blake.m
+c2cd7c0922,cmd.exe,--type=renderer,WS-34,kai.o
+8019214011,wmic.exe,/query,DISPATCH-02,blake.m
+93c329fdad,net.exe,/query,WS-17,jules.n
+817288e1b7,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,harper.l
+4021e6759b,net.exe,user,WS-16,finley.w
+0102565a0e,chrome.exe,list shadows,WS-17,jules.n
+9d306314b2,schtasks.exe,--type=renderer,SQL-01,finley.w
+998d3b56e8,vssadmin.exe,process list,SQL-01,jules.n
+c272a4fd14,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,SQL-01,harper.l
+41a232e784,wmic.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-14,indy.b
+03fed49bef,net.exe,process list,APP-01,devon.r
+bde38a554e,chrome.exe,/c dir,WS-01,harper.l
+b4adfdb945,powershell.exe,user,SQL-01,harper.l
+11bc176c5e,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-08,blake.m
+8911b0711b,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-16,casey.t
+63da0319bc,powershell.exe,process list,WS-19,devon.r
+89ddc50392,net.exe,process list,WS-22,casey.t
+0100928ffc,powershell.exe,/c dir,WS-20,gray.s
+e98eaa57af,wmic.exe,/query,WS-02,casey.t
+86aafc656b,chrome.exe,--type=renderer,WS-14,harper.l
+87a07e21a3,vssadmin.exe,process list,WS-04,devon.r
+fc57f4ce0f,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,ellis.p
+65af486f57,cmd.exe,user,WS-03,ellis.p
+de64e15b8d,wmic.exe,/query,WS-12,devon.r
+c1a6df1124,net.exe,--type=renderer,DISPATCH-03,blake.m
+36bf416052,cmd.exe,/c dir,DISPATCH-03,ellis.p
+fca910e70d,powershell.exe,/query,WS-19,casey.t
+b97b2068fb,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-01,casey.t
+b0f65c96ba,chrome.exe,/query,SQL-01,devon.r
+6dfc1aa64d,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,kai.o
+76d09e70ca,chrome.exe,list shadows,WS-07,devon.r
+e3513b65be,chrome.exe,process list,WS-04,ellis.p
+ddbe4721ee,wmic.exe,list shadows,WS-15,kai.o
+f78829b108,powershell.exe,process list,WS-07,blake.m
+cf52f40075,cmd.exe,--type=renderer,WS-10,indy.b
+68504cc393,schtasks.exe,/c dir,WS-10,casey.t
+6ba4cd4180,powershell.exe,process list,WS-14,casey.t
+1ef18361f8,wmic.exe,process list,WS-08,indy.b
+b2dc4195b1,net.exe,/c dir,WS-16,kai.o
+535316e45b,schtasks.exe,user,WS-22,lane.d
+ee6f10d2a4,powershell.exe,process list,WS-15,indy.b
+0b44077406,vssadmin.exe,/query,WS-12,lane.d
+21696433fc,vssadmin.exe,/query,WS-31,gray.s
+21ea23d66a,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,SQL-01,finley.w
+c376176929,schtasks.exe,--type=renderer,WS-17,indy.b
+a2faaf92e8,net.exe,/query,WS-19,harper.l
+169bbac2ad,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,APP-04,harper.l
+e1ecbad352,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-16,harper.l
+dafbd256f8,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,casey.t
+d04040fe2b,net.exe,list shadows,WS-19,devon.r
+792bc8852f,vssadmin.exe,process list,APP-01,finley.w
+15527f7653,cmd.exe,/query,FS-01,kai.o
+5b6d776193,powershell.exe,--type=renderer,SQL-01,gray.s
+a038243b6c,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-15,ellis.p
+aff812a9c9,cmd.exe,/c dir,WS-04,devon.r
+5a728117e1,vssadmin.exe,user,WS-02,finley.w
+67ab357862,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-14,blake.m
+5c679d0787,wmic.exe,--type=renderer,WS-11,gray.s
+548ebd51c4,chrome.exe,--type=renderer,WS-18,finley.w
+9473c2a9d7,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-17,kai.o
+608a31a726,cmd.exe,/c dir,WS-08,finley.w
+c830ceb901,cmd.exe,--type=renderer,DISPATCH-02,finley.w
+fb922b1eb4,vssadmin.exe,--type=renderer,DISPATCH-02,indy.b
+f8760fd7b7,net.exe,user,WS-22,gray.s
+44e2fd1c23,schtasks.exe,/c dir,WS-20,harper.l
+a538b25205,cmd.exe,process list,WS-08,finley.w
+e061623f8b,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-03,devon.r
+2544f32497,cmd.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-16,kai.o
+c7fb504310,cmd.exe,user,WS-19,finley.w
+7a8b7ad5d0,chrome.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-02,blake.m
+b7261ea0b4,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-01,jules.n
+833e721d59,wmic.exe,--type=renderer,WS-16,finley.w
+3b56083926,wmic.exe,user,WS-17,casey.t
+9f4bea85a6,powershell.exe,/c dir,WS-20,devon.r
+2d19da9a0e,chrome.exe,/query,WS-06,lane.d
+3976fba079,wmic.exe,process list,FS-01,kai.o
+53ef0e239a,vssadmin.exe,--type=renderer,WS-11,finley.w
+de323d8684,net.exe,user,WS-11,finley.w
+75ac42d9fd,chrome.exe,list shadows,WS-20,harper.l
+256305b1c4,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-01,finley.w
+a041a883b2,wmic.exe,/c dir,APP-04,devon.r
+4237754338,schtasks.exe,--type=renderer,WS-17,jules.n
+0ed8b54dbb,wmic.exe,process list,WS-06,jules.n
+7b32216218,powershell.exe,process list,WS-14,finley.w
+9060c17ba2,chrome.exe,/c dir,WS-04,jules.n
+8c04ed21a2,net.exe,list shadows,DISPATCH-02,devon.r
+6a27dc98e9,powershell.exe,user,WS-06,lane.d
+f6ccd95dc0,powershell.exe,--type=renderer,APP-04,kai.o
+f9e47b8fa4,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-07,blake.m
+ed82bb70e9,chrome.exe,user,WS-17,gray.s
+a92e87f7cd,vssadmin.exe,/query,APP-04,casey.t
+40161a52d8,chrome.exe,user,APP-01,harper.l
+8d0c7e84ab,wmic.exe,--type=renderer,WS-17,finley.w
+bc04d5679c,net.exe,--type=renderer,WS-31,indy.b
+ef949cbe9d,wmic.exe,--type=renderer,WS-04,ellis.p
+489494cdf0,chrome.exe,process list,WS-19,kai.o
+d608157729,wmic.exe,user,SQL-01,kai.o
+6a41592fec,cmd.exe,list shadows,WS-02,finley.w
+5b702967cd,net.exe,-NoProfile -File C:\Scripts\backup.ps1,FS-01,indy.b
+47717d0ae5,vssadmin.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-18,finley.w
+743095d230,schtasks.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-15,casey.t
+c3b6bd0c0e,powershell.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-11,gray.s
+2fa5182ae8,vssadmin.exe,process list,WS-15,gray.s
+7251126714,vssadmin.exe,list shadows,WS-07,gray.s
+f9aae4aafb,net.exe,/c dir,WS-04,finley.w
+52d5ba43de,cmd.exe,list shadows,WS-08,casey.t
+8a42041dc8,net.exe,-NoProfile -File C:\Scripts\backup.ps1,WS-19,harper.l
+ab9c50405b,pwsh.exe,-NoProfile -EncodedCommand JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAE4AZQB0AC4AVwBlAGIAQwBsAGkAZQBuAHQA,WS-12,devon.r
+7e0becea27,powershell.exe,-NoP -W Hidden -EncodedCommand UwB0AGEAcgB0AC0AUwBsAGUAZQBwACAALQBzACAAMQAwAA==,WS-34,devon.r
+d2b8586112,vssadmin.exe,delete shadows /all /quiet,WS-12,devon.r
+6c5cd25fb7,wmic.exe,shadowcopy delete,APP-01,svc-dispatch
+f8175a3143,net.exe,"group ""Enterprise Admins"" intruder /add /domain",APP-04,devon.r
+627d344dff,powershell.exe,-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\Patch\agent.ps1,FS-01,svc-patch
+e1934fa2e1,powershell.exe,-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\Patch\agent.ps1,DISPATCH-03,svc-patch
+91e0af94e5,powershell.exe,-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\Patch\agent.ps1,APP-01,svc-patch
+3f14902295,powershell.exe,-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\Patch\agent.ps1,SQL-01,svc-patch

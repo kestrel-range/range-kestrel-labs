@@ -1,0 +1,50 @@
+{
+ "triage": [
+  {
+   "alert": "ALR-01",
+   "verdict": "TODO",
+   "category": "TODO",
+   "severity": "TODO"
+  }
+ ],
+ "exposure_ticket": {
+  "asset": "TODO",
+  "finding": "TODO",
+  "owner_team": "TODO",
+  "severity": "TODO"
+ },
+ "sensor_log": [
+  {
+   "sensor": "TODO",
+   "finding": "TODO",
+   "action": "TODO"
+  }
+ ],
+ "scope": {
+  "identity": "TODO",
+  "key_id": "TODO",
+  "source_ips": [
+   "TODO"
+  ],
+  "operations": [
+   "TODO"
+  ],
+  "first_seen": "TODO",
+  "last_seen": "TODO"
+ },
+ "taskings": [
+  {
+   "task": "TODO",
+   "owner": "TODO",
+   "due_minutes": 0,
+   "instruction": "TODO"
+  }
+ ],
+ "handoff_ack": {
+  "received_at": 0,
+  "summary": "TODO",
+  "confirmed": "TODO"
+ },
+ "scope_confidence": "TODO",
+ "status_to_soc": "TODO"
+}

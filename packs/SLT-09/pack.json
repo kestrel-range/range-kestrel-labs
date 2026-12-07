@@ -3,7 +3,10 @@
  "title": "Slate 09: Joint Exercise",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -117,5 +120,328 @@
    "id": "SLT-09-T2",
    "name": "Run a purple-team exercise and assign corrective actions for detection gaps"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "AdversaryProfile": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SafetyNote",
+       "string"
+      ]
+     ]
+    },
+    "SocTelemetry": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SocResult",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "ActionOwners": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "emulation_plan",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "C1",
+     "help": "Ordered objects: step, technique, command_or_action, safety_control."
+    },
+    {
+     "name": "execution_record",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "S2",
+     "help": "Objects: step, technique, t, outcome (executed/blocked/skipped), artifact."
+    },
+    {
+     "name": "navigator_layer",
+     "type": "object",
+     "task": "SLT-09-T1",
+     "row": "S1",
+     "help": "Object: name, techniques (list of ATT&CK IDs executed)."
+    },
+    {
+     "name": "exercise_log",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "S3",
+     "help": "Objects: t, role (red/blue/white), message."
+    },
+    {
+     "name": "gaps",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Techniques that went undetected."
+    },
+    {
+     "name": "corrective_actions",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Objects: gap (technique), action, owner (a team from ActionOwners), due (date)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "AdversaryProfile": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SafetyNote",
+       "string"
+      ]
+     ]
+    },
+    "SocTelemetry": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SocResult",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "ActionOwners": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "emulation_plan",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "C1",
+     "help": "Ordered objects: step, technique, command_or_action, safety_control."
+    },
+    {
+     "name": "execution_record",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "S2",
+     "help": "Objects: step, technique, t, outcome (executed/blocked/skipped), artifact."
+    },
+    {
+     "name": "navigator_layer",
+     "type": "object",
+     "task": "SLT-09-T1",
+     "row": "S1",
+     "help": "Object: name, techniques (list of ATT&CK IDs executed)."
+    },
+    {
+     "name": "exercise_log",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "S3",
+     "help": "Objects: t, role (red/blue/white), message."
+    },
+    {
+     "name": "gaps",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Techniques that went undetected."
+    },
+    {
+     "name": "corrective_actions",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Objects: gap (technique), action, owner (a team from ActionOwners), due (date)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "AdversaryProfile": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SafetyNote",
+       "string"
+      ]
+     ]
+    },
+    "SocTelemetry": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "SocResult",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "ActionOwners": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "Covers",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "emulation_plan",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "C1",
+     "help": "Ordered objects: step, technique, command_or_action, safety_control."
+    },
+    {
+     "name": "execution_record",
+     "type": "list",
+     "task": "SLT-09-T1",
+     "row": "S2",
+     "help": "Objects: step, technique, t, outcome (executed/blocked/skipped), artifact."
+    },
+    {
+     "name": "navigator_layer",
+     "type": "object",
+     "task": "SLT-09-T1",
+     "row": "S1",
+     "help": "Object: name, techniques (list of ATT&CK IDs executed)."
+    },
+    {
+     "name": "exercise_log",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "S3",
+     "help": "Objects: t, role (red/blue/white), message."
+    },
+    {
+     "name": "gaps",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Techniques that went undetected."
+    },
+    {
+     "name": "corrective_actions",
+     "type": "list",
+     "task": "SLT-09-T2",
+     "row": "C2",
+     "help": "Objects: gap (technique), action, owner (a team from ActionOwners), due (date)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

@@ -1,0 +1,13 @@
+Host,Role,Criticality
+WS-01,Dispatcher workstation,Low
+WS-02,Dispatcher workstation,Low
+WS-03,Dispatcher workstation,Low
+WS-04,Dispatcher workstation,Low
+WS-05,Dispatcher workstation,Low
+WS-06,Dispatcher workstation,Low
+DISPATCH-01,Server,High
+DISPATCH-02,Server,High
+DISPATCH-03,Server,High
+FS-01,Server,High
+SQL-01,Server,High
+APP-01,Server,High

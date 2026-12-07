@@ -1,0 +1,12 @@
+Setting,Value
+st_exports.allow_blob_public_access,True
+st_exports.min_tls,TLS1_0
+st_exports.https_only,False
+nsg_app.rdp_source,*
+nsg_app.ssh_source,10.0.0.0/24
+kv_dispatch.purge_protection,False
+kv_dispatch.public_network,Enabled
+iam.owner_assignments,"['contractor8@outside.example', 'avery.k@northwind.example']"
+iam.mfa_required_for_admins,False
+vm_dispatch.disk_encryption,False
+vm_dispatch.managed_identity,True

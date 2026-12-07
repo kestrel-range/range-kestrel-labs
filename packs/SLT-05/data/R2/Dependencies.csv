@@ -1,0 +1,5 @@
+Package,Version,Advisory,Severity,FixedIn
+pillow,8.1.0,ADV-101,Critical,9.0.1
+urllib3,1.24.1,ADV-102,High,1.26.5
+werkzeug,0.15.3,ADV-103,Critical,1.0.1
+click,8.1.7,,None,

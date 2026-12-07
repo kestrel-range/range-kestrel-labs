@@ -1,0 +1,7 @@
+FindingId,Resource,Finding
+F1,st-exports,Blob public access allowed
+F2,st-exports,TLS below 1.2 and HTTP allowed
+F3,nsg-app,RDP open to any source
+F4,kv-dispatch,Purge protection off; public network enabled
+F5,iam,External user is Owner; MFA not required for admins
+F6,vm-dispatch,Data disk not encrypted

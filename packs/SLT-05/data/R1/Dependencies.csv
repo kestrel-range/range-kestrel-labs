@@ -1,0 +1,5 @@
+Package,Version,Advisory,Severity,FixedIn
+pillow,8.1.0,ADV-101,Critical,9.0.1
+django,3.0.1,ADV-102,High,3.2.18
+jinja2,2.10,ADV-103,Critical,2.11.3
+click,8.1.7,,None,

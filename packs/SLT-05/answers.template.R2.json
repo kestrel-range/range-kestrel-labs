@@ -1,0 +1,48 @@
+{
+ "pipeline": {
+  "stages": [
+   "build"
+  ],
+  "gates": {
+   "secret_scan": {
+    "enabled": "TODO",
+    "blocking": "TODO"
+   }
+  },
+  "on_gate_failure": "TODO"
+ },
+ "injected_defect_run": {
+  "defect_type": "TODO",
+  "build_result": "TODO",
+  "release_blocked": "TODO"
+ },
+ "corrected_run": {
+  "build_result": "TODO",
+  "release_blocked": "TODO"
+ },
+ "secrets_found": [
+  {
+   "file": "TODO",
+   "line": 0
+  }
+ ],
+ "secrets_remediation": [
+  {
+   "file": "TODO",
+   "action": "TODO",
+   "rotated": "TODO"
+  }
+ ],
+ "dependency_fixes": [
+  {
+   "package": "TODO",
+   "from_version": "TODO",
+   "to_version": "TODO"
+  }
+ ],
+ "image_fixes": {
+  "base_image": "TODO",
+  "user": "TODO",
+  "debug_env": "TODO"
+ }
+}

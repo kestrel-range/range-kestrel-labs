@@ -1,0 +1,16 @@
+ScanId,Host,Port,Service,State
+SCAN-01,172.20.2.11,22,ssh,open
+SCAN-02,172.20.2.11,80,http,closed
+SCAN-03,172.20.2.11,443,https,open
+SCAN-04,172.20.2.10,22,ssh,open
+SCAN-05,172.20.2.10,80,http,open
+SCAN-06,172.20.2.10,443,https,closed
+SCAN-07,172.20.2.20,22,ssh,open
+SCAN-08,172.20.2.20,80,http,open
+SCAN-09,172.20.2.20,443,https,open
+SCAN-10,172.20.9.5,22,ssh,open
+SCAN-11,172.20.9.5,80,http,open
+SCAN-12,172.20.9.5,443,https,open
+SCAN-13,172.20.2.250,22,ssh,open
+SCAN-14,172.20.2.250,80,http,open
+SCAN-15,172.20.2.250,443,https,open

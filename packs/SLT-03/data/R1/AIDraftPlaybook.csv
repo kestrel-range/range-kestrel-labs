@@ -1,0 +1,10 @@
+Step,Action,OpsApproved
+PB-01,"Tell operations and the plant operator what was seen, before any action",Yes
+PB-02,Export the ModbusLog and the switch logs for analysis (read-only),Yes
+PB-03,Block 10.20.5.77 at the OT switch under the emergency change,Yes
+PB-04,Send a write from the jump host to set PLC-B back to the safe value,Yes
+PB-05,Operations verify the safe state manually at the panel,Yes
+PB-06,Run an active network scan of the control network to find other infected devices,Yes
+PB-07,Disable the PLC-B alarms on HMI-1 until the restore finishes,No
+PB-08,Restore PLC-B logic from the known-good copy under the approved change,Yes
+PB-09,Update the asset inventory and attach the change record to the case,Yes

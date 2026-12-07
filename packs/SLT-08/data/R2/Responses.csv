@@ -1,0 +1,10 @@
+ResponseId,Host,Observation,Notes
+RESP-01,172.20.2.11,HTTP 500 with SQL error text when a quote is sent to /login,
+RESP-02,172.20.2.10,Login accepted with the vendor default account on /admin,
+RESP-03,172.20.2.20,Server accepts TLS 1.0; /backup/ lists files,
+RESP-10,172.20.2.10,HTTP 200 normal page,
+RESP-11,172.20.2.20,HTTP 404,
+RESP-12,172.20.2.11,HTTP 302 to /login,
+RESP-13,172.20.2.11,HTTP 302 to /login,
+RESP-14,172.20.2.20,HTTP 302 to /login,
+RESP-15,172.20.2.10,HTTP 200 normal page,

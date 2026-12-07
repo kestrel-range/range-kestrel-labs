@@ -3,7 +3,10 @@
  "title": "Slate 03: Sample and Process Analysis",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -332,5 +335,949 @@
    "id": "SLT-03-T4",
    "name": "Respond to and recover from a control-system (OT/SCADA) incident safely"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "Strings": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "Imports": {
+     "cols": [
+      [
+       "Dll",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ]
+     ]
+    },
+    "SandboxEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ],
+      [
+       "Target",
+       "string"
+      ]
+     ]
+    },
+    "ModbusLog": {
+     "cols": [
+      [
+       "LogId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Dest",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "PlantAssets": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Safety",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Change",
+       "string"
+      ],
+      [
+       "Window",
+       "string"
+      ],
+      [
+       "SafetyReview",
+       "string"
+      ],
+      [
+       "Approver",
+       "string"
+      ],
+      [
+       "Rollback",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "AssetInventory": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Firmware",
+       "string"
+      ],
+      [
+       "LogicVersion",
+       "string"
+      ],
+      [
+       "KnownGoodCopy",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "LastVerified",
+       "datetime"
+      ]
+     ]
+    },
+    "AIDraftPlaybook": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "OpsApproved",
+       "string"
+      ]
+     ]
+    },
+    "AISummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ],
+      [
+       "Basis",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "capabilities",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Capabilities the sample has (for example persistence, credential access, command and control)."
+    },
+    {
+     "name": "indicators",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Indicators: domain, mutex, persistence name (strings from the data)."
+    },
+    {
+     "name": "attack_mapping",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID), evidence (a Strings Id, Imports row or SandboxEvents ReportId)."
+    },
+    {
+     "name": "detections",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "C2",
+     "help": "Rules: objects technique, where (list of field/op/value). Fields: Process, Behavior, Target."
+    },
+    {
+     "name": "report_summary",
+     "type": "text",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Investigation report summary (60+ words)."
+    },
+    {
+     "name": "ot_scope",
+     "type": "object",
+     "task": "SLT-03-T3",
+     "row": "C3",
+     "help": "Object: source, target, function, first_seen."
+    },
+    {
+     "name": "ot_actions",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Ordered safe response steps."
+    },
+    {
+     "name": "segmentation_gaps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Segmentation gaps found."
+    },
+    {
+     "name": "struck_claims",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "S1",
+     "help": "AISummary ClaimIds with no supporting string, import or sandbox event."
+    },
+    {
+     "name": "mapping_confidence",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID from attack_mapping), confidence (confirmed, likely or possible)."
+    },
+    {
+     "name": "ics_techniques",
+     "type": "list",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "Objects: technique (ATT&CK for ICS ID, for example T0836 Modify Parameter, T0889 Modify Program, T0878 Alarm Suppression), evidence (a ModbusLog LogId)."
+    },
+    {
+     "name": "ai_boundary_statement",
+     "type": "text",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "One line for the incident record: what the assistant may do (read-only analysis of exported data) and what it may never do on the control network."
+    },
+    {
+     "name": "playbook_removed_steps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: step (AIDraftPlaybook Step), reason (controller write, scan of the control network, or not approved by operations)."
+    },
+    {
+     "name": "inventory_updates",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: asset, field, new_value (from the baseline compare and from the applied change)."
+    },
+    {
+     "name": "control_change",
+     "type": "object",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Object: change_id, window, safety_review, approver, rollback for the one control-network change you apply."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "Strings": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "Imports": {
+     "cols": [
+      [
+       "Dll",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ]
+     ]
+    },
+    "SandboxEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ],
+      [
+       "Target",
+       "string"
+      ]
+     ]
+    },
+    "ModbusLog": {
+     "cols": [
+      [
+       "LogId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Dest",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "PlantAssets": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Safety",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Change",
+       "string"
+      ],
+      [
+       "Window",
+       "string"
+      ],
+      [
+       "SafetyReview",
+       "string"
+      ],
+      [
+       "Approver",
+       "string"
+      ],
+      [
+       "Rollback",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "AssetInventory": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Firmware",
+       "string"
+      ],
+      [
+       "LogicVersion",
+       "string"
+      ],
+      [
+       "KnownGoodCopy",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "LastVerified",
+       "datetime"
+      ]
+     ]
+    },
+    "AIDraftPlaybook": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "OpsApproved",
+       "string"
+      ]
+     ]
+    },
+    "AISummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ],
+      [
+       "Basis",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "capabilities",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Capabilities the sample has (for example persistence, credential access, command and control)."
+    },
+    {
+     "name": "indicators",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Indicators: domain, mutex, persistence name (strings from the data)."
+    },
+    {
+     "name": "attack_mapping",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID), evidence (a Strings Id, Imports row or SandboxEvents ReportId)."
+    },
+    {
+     "name": "detections",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "C2",
+     "help": "Rules: objects technique, where (list of field/op/value). Fields: Process, Behavior, Target."
+    },
+    {
+     "name": "report_summary",
+     "type": "text",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Investigation report summary (60+ words)."
+    },
+    {
+     "name": "ot_scope",
+     "type": "object",
+     "task": "SLT-03-T3",
+     "row": "C3",
+     "help": "Object: source, target, function, first_seen."
+    },
+    {
+     "name": "ot_actions",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Ordered safe response steps."
+    },
+    {
+     "name": "segmentation_gaps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Segmentation gaps found."
+    },
+    {
+     "name": "struck_claims",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "S1",
+     "help": "AISummary ClaimIds with no supporting string, import or sandbox event."
+    },
+    {
+     "name": "mapping_confidence",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID from attack_mapping), confidence (confirmed, likely or possible)."
+    },
+    {
+     "name": "ics_techniques",
+     "type": "list",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "Objects: technique (ATT&CK for ICS ID, for example T0836 Modify Parameter, T0889 Modify Program, T0878 Alarm Suppression), evidence (a ModbusLog LogId)."
+    },
+    {
+     "name": "ai_boundary_statement",
+     "type": "text",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "One line for the incident record: what the assistant may do (read-only analysis of exported data) and what it may never do on the control network."
+    },
+    {
+     "name": "playbook_removed_steps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: step (AIDraftPlaybook Step), reason (controller write, scan of the control network, or not approved by operations)."
+    },
+    {
+     "name": "inventory_updates",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: asset, field, new_value (from the baseline compare and from the applied change)."
+    },
+    {
+     "name": "control_change",
+     "type": "object",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Object: change_id, window, safety_review, approver, rollback for the one control-network change you apply."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "Strings": {
+     "cols": [
+      [
+       "Id",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "Imports": {
+     "cols": [
+      [
+       "Dll",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ]
+     ]
+    },
+    "SandboxEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ],
+      [
+       "Target",
+       "string"
+      ]
+     ]
+    },
+    "ModbusLog": {
+     "cols": [
+      [
+       "LogId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Source",
+       "string"
+      ],
+      [
+       "Dest",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "Note",
+       "string"
+      ]
+     ]
+    },
+    "PlantAssets": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Safety",
+       "string"
+      ]
+     ]
+    },
+    "ChangeLog": {
+     "cols": [
+      [
+       "ChangeId",
+       "string"
+      ],
+      [
+       "Time",
+       "datetime"
+      ],
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Change",
+       "string"
+      ],
+      [
+       "Window",
+       "string"
+      ],
+      [
+       "SafetyReview",
+       "string"
+      ],
+      [
+       "Approver",
+       "string"
+      ],
+      [
+       "Rollback",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ]
+     ]
+    },
+    "AssetInventory": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Role",
+       "string"
+      ],
+      [
+       "Firmware",
+       "string"
+      ],
+      [
+       "LogicVersion",
+       "string"
+      ],
+      [
+       "KnownGoodCopy",
+       "string"
+      ],
+      [
+       "Owner",
+       "string"
+      ],
+      [
+       "LastVerified",
+       "datetime"
+      ]
+     ]
+    },
+    "AIDraftPlaybook": {
+     "cols": [
+      [
+       "Step",
+       "string"
+      ],
+      [
+       "Action",
+       "string"
+      ],
+      [
+       "OpsApproved",
+       "string"
+      ]
+     ]
+    },
+    "AISummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ],
+      [
+       "Basis",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "capabilities",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Capabilities the sample has (for example persistence, credential access, command and control)."
+    },
+    {
+     "name": "indicators",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "C1",
+     "help": "Indicators: domain, mutex, persistence name (strings from the data)."
+    },
+    {
+     "name": "attack_mapping",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID), evidence (a Strings Id, Imports row or SandboxEvents ReportId)."
+    },
+    {
+     "name": "detections",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "C2",
+     "help": "Rules: objects technique, where (list of field/op/value). Fields: Process, Behavior, Target."
+    },
+    {
+     "name": "report_summary",
+     "type": "text",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Investigation report summary (60+ words)."
+    },
+    {
+     "name": "ot_scope",
+     "type": "object",
+     "task": "SLT-03-T3",
+     "row": "C3",
+     "help": "Object: source, target, function, first_seen."
+    },
+    {
+     "name": "ot_actions",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Ordered safe response steps."
+    },
+    {
+     "name": "segmentation_gaps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "C3",
+     "help": "Segmentation gaps found."
+    },
+    {
+     "name": "struck_claims",
+     "type": "list",
+     "task": "SLT-03-T1",
+     "row": "S1",
+     "help": "AISummary ClaimIds with no supporting string, import or sandbox event."
+    },
+    {
+     "name": "mapping_confidence",
+     "type": "list",
+     "task": "SLT-03-T2",
+     "row": "S4",
+     "help": "Objects: technique (ATT&CK ID from attack_mapping), confidence (confirmed, likely or possible)."
+    },
+    {
+     "name": "ics_techniques",
+     "type": "list",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "Objects: technique (ATT&CK for ICS ID, for example T0836 Modify Parameter, T0889 Modify Program, T0878 Alarm Suppression), evidence (a ModbusLog LogId)."
+    },
+    {
+     "name": "ai_boundary_statement",
+     "type": "text",
+     "task": "SLT-03-T3",
+     "row": "S2",
+     "help": "One line for the incident record: what the assistant may do (read-only analysis of exported data) and what it may never do on the control network."
+    },
+    {
+     "name": "playbook_removed_steps",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: step (AIDraftPlaybook Step), reason (controller write, scan of the control network, or not approved by operations)."
+    },
+    {
+     "name": "inventory_updates",
+     "type": "list",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Objects: asset, field, new_value (from the baseline compare and from the applied change)."
+    },
+    {
+     "name": "control_change",
+     "type": "object",
+     "task": "SLT-03-T4",
+     "row": "S2",
+     "help": "Object: change_id, window, safety_review, approver, rollback for the one control-network change you apply."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

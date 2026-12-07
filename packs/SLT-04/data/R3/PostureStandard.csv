@@ -1,0 +1,10 @@
+Setting,Required
+st_exports.allow_blob_public_access,False
+st_exports.min_tls,TLS1_2
+st_exports.https_only,True
+nsg_app.rdp_source,not *
+kv_dispatch.purge_protection,True
+kv_dispatch.public_network,Disabled
+iam.owner_assignments,no external users
+iam.mfa_required_for_admins,True
+vm_dispatch.disk_encryption,True

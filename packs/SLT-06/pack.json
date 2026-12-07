@@ -3,7 +3,10 @@
  "title": "Slate 06: Scripted Workflows",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -97,5 +100,268 @@
    "id": "SLT-06-T2",
    "name": "Build SOAR workflows with approvals and logging"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "OpenCases": {
+     "cols": [
+      [
+       "CaseId",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ]
+     ]
+    },
+    "ApiGuide": {
+     "cols": [
+      [
+       "Endpoint",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ]
+     ]
+    },
+    "WorkflowStandard": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "enriched",
+     "type": "list",
+     "task": "SLT-06-T1",
+     "row": "C1",
+     "help": "One row per case: [case id, reputation, country] from the API (run tools/mock_api.py; see LAB_GUIDE)."
+    },
+    {
+     "name": "api_stats",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S2",
+     "help": "Object: total_calls, retries, failed_after_retry (from your script log)."
+    },
+    {
+     "name": "script_practices",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S1",
+     "help": "Object: error_handling (text), secrets_handling (text), idempotent (yes/no)."
+    },
+    {
+     "name": "workflow",
+     "type": "object",
+     "task": "SLT-06-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list of step names), approval_before (the step that needs approval), logging (fields logged per step)."
+    },
+    {
+     "name": "run_record",
+     "type": "list",
+     "task": "SLT-06-T2",
+     "row": "S4",
+     "help": "Objects per log entry: t, case, step, result, approver (blank if none)."
+    },
+    {
+     "name": "workflow_notes",
+     "type": "text",
+     "task": "SLT-06-T2",
+     "row": "S3",
+     "help": "Design notes (40+ words): approvals, retries, what happens on failure."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "OpenCases": {
+     "cols": [
+      [
+       "CaseId",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ]
+     ]
+    },
+    "ApiGuide": {
+     "cols": [
+      [
+       "Endpoint",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ]
+     ]
+    },
+    "WorkflowStandard": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "enriched",
+     "type": "list",
+     "task": "SLT-06-T1",
+     "row": "C1",
+     "help": "One row per case: [case id, reputation, country] from the API (run tools/mock_api.py; see LAB_GUIDE)."
+    },
+    {
+     "name": "api_stats",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S2",
+     "help": "Object: total_calls, retries, failed_after_retry (from your script log)."
+    },
+    {
+     "name": "script_practices",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S1",
+     "help": "Object: error_handling (text), secrets_handling (text), idempotent (yes/no)."
+    },
+    {
+     "name": "workflow",
+     "type": "object",
+     "task": "SLT-06-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list of step names), approval_before (the step that needs approval), logging (fields logged per step)."
+    },
+    {
+     "name": "run_record",
+     "type": "list",
+     "task": "SLT-06-T2",
+     "row": "S4",
+     "help": "Objects per log entry: t, case, step, result, approver (blank if none)."
+    },
+    {
+     "name": "workflow_notes",
+     "type": "text",
+     "task": "SLT-06-T2",
+     "row": "S3",
+     "help": "Design notes (40+ words): approvals, retries, what happens on failure."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "OpenCases": {
+     "cols": [
+      [
+       "CaseId",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ]
+     ]
+    },
+    "ApiGuide": {
+     "cols": [
+      [
+       "Endpoint",
+       "string"
+      ],
+      [
+       "Behavior",
+       "string"
+      ]
+     ]
+    },
+    "WorkflowStandard": {
+     "cols": [
+      [
+       "Rule",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "enriched",
+     "type": "list",
+     "task": "SLT-06-T1",
+     "row": "C1",
+     "help": "One row per case: [case id, reputation, country] from the API (run tools/mock_api.py; see LAB_GUIDE)."
+    },
+    {
+     "name": "api_stats",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S2",
+     "help": "Object: total_calls, retries, failed_after_retry (from your script log)."
+    },
+    {
+     "name": "script_practices",
+     "type": "object",
+     "task": "SLT-06-T1",
+     "row": "S1",
+     "help": "Object: error_handling (text), secrets_handling (text), idempotent (yes/no)."
+    },
+    {
+     "name": "workflow",
+     "type": "object",
+     "task": "SLT-06-T2",
+     "row": "C2",
+     "help": "Object: steps (ordered list of step names), approval_before (the step that needs approval), logging (fields logged per step)."
+    },
+    {
+     "name": "run_record",
+     "type": "list",
+     "task": "SLT-06-T2",
+     "row": "S4",
+     "help": "Objects per log entry: t, case, step, result, approver (blank if none)."
+    },
+    {
+     "name": "workflow_notes",
+     "type": "text",
+     "task": "SLT-06-T2",
+     "row": "S3",
+     "help": "Design notes (40+ words): approvals, retries, what happens on failure."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

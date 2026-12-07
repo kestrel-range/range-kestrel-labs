@@ -3,7 +3,10 @@
  "title": "Slate 01: Foundations",
  "engine": "kusto",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -183,5 +186,514 @@
    "id": "SLT-01-T3",
    "name": "Coordinate Slate support from a front-line hand-off"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Timed rehearsal 1",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ],
+      [
+       "ThreatIntelMatch",
+       "string"
+      ]
+     ]
+    },
+    "SeverityGuide": {
+     "cols": [
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "IfConfirmed",
+       "string"
+      ],
+      [
+       "Severity",
+       "string"
+      ]
+     ]
+    },
+    "AzureActivity": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "OperationName",
+       "string"
+      ],
+      [
+       "Caller",
+       "string"
+      ],
+      [
+       "CallerIpAddress",
+       "string"
+      ],
+      [
+       "Country",
+       "string"
+      ],
+      [
+       "KeyId",
+       "string"
+      ],
+      [
+       "Resource",
+       "string"
+      ]
+     ]
+    },
+    "SensorStatus": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ]
+     ]
+    },
+    "ExposureFeed": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "InInventory",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "C1",
+     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+    },
+    {
+     "name": "exposure_ticket",
+     "type": "object",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Object: asset, finding, owner_team, severity."
+    },
+    {
+     "name": "sensor_log",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Objects: sensor, finding, action."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "help": "Objects: task, owner, due_minutes, instruction."
+    },
+    {
+     "name": "handoff_ack",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "scope_confidence",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S3",
+     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+    },
+    {
+     "name": "status_to_soc",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S5",
+     "help": "Status message to the SOC (30+ words, include next update time)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Timed rehearsal 2",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ],
+      [
+       "ThreatIntelMatch",
+       "string"
+      ]
+     ]
+    },
+    "SeverityGuide": {
+     "cols": [
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "IfConfirmed",
+       "string"
+      ],
+      [
+       "Severity",
+       "string"
+      ]
+     ]
+    },
+    "AzureActivity": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "OperationName",
+       "string"
+      ],
+      [
+       "Caller",
+       "string"
+      ],
+      [
+       "CallerIpAddress",
+       "string"
+      ],
+      [
+       "Country",
+       "string"
+      ],
+      [
+       "KeyId",
+       "string"
+      ],
+      [
+       "Resource",
+       "string"
+      ]
+     ]
+    },
+    "SensorStatus": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ]
+     ]
+    },
+    "ExposureFeed": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "InInventory",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "C1",
+     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+    },
+    {
+     "name": "exposure_ticket",
+     "type": "object",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Object: asset, finding, owner_team, severity."
+    },
+    {
+     "name": "sensor_log",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Objects: sensor, finding, action."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "help": "Objects: task, owner, due_minutes, instruction."
+    },
+    {
+     "name": "handoff_ack",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "scope_confidence",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S3",
+     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+    },
+    {
+     "name": "status_to_soc",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S5",
+     "help": "Status message to the SOC (30+ words, include next update time)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "The practice Final Practical",
+   "tables": {
+    "AlertQueue": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "User",
+       "string"
+      ],
+      [
+       "ThreatIntelMatch",
+       "string"
+      ]
+     ]
+    },
+    "SeverityGuide": {
+     "cols": [
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "IfConfirmed",
+       "string"
+      ],
+      [
+       "Severity",
+       "string"
+      ]
+     ]
+    },
+    "AzureActivity": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "OperationName",
+       "string"
+      ],
+      [
+       "Caller",
+       "string"
+      ],
+      [
+       "CallerIpAddress",
+       "string"
+      ],
+      [
+       "Country",
+       "string"
+      ],
+      [
+       "KeyId",
+       "string"
+      ],
+      [
+       "Resource",
+       "string"
+      ]
+     ]
+    },
+    "SensorStatus": {
+     "cols": [
+      [
+       "Sensor",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ]
+     ]
+    },
+    "ExposureFeed": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "InInventory",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "triage",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "C1",
+     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+    },
+    {
+     "name": "exposure_ticket",
+     "type": "object",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Object: asset, finding, owner_team, severity."
+    },
+    {
+     "name": "sensor_log",
+     "type": "list",
+     "task": "SLT-01-T2",
+     "row": "S2",
+     "help": "Objects: sensor, finding, action."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "help": "Objects: task, owner, due_minutes, instruction."
+    },
+    {
+     "name": "handoff_ack",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "scope_confidence",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S3",
+     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+    },
+    {
+     "name": "status_to_soc",
+     "type": "text",
+     "task": "SLT-01-T3",
+     "row": "S5",
+     "help": "Status message to the SOC (30+ words, include next update time)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

@@ -1,0 +1,5 @@
+Rule
+Any account disable needs a recorded approval from a named approver before it runs
+"Every step is logged with a timestamp, step name and result"
+"Failures are retried at most 3 times, then the step is marked failed and the run continues to the next case"
+A run record lists every case and its outcome

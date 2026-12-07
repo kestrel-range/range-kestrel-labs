@@ -1,0 +1,7 @@
+ChangeId,Time,Asset,Change,Window,SafetyReview,Approver,Rollback,Status
+CHG-OT-1023,2026-10-24T00:00:00Z,SW-OT-1,"Boundary firewall rule: allow HIST-1 to corporate historian mirror, port 443 only",Sat 02:00 to 03:00 UTC,Done (ops engineer),Plant manager,Remove rule,Closed
+,2026-10-28T21:00:00Z,PLC-A,Restore PLC logic from laptop copy,,,,,Done
+CHG-OT-1933,2026-10-31T00:00:00Z,HMI-1,Operator screen patch,Sun 01:00 to 02:00 UTC,Done (ops engineer),Plant manager,Uninstall patch,Closed
+CHG-OT-1634,2026-11-03T02:00:00Z,PLC-B,Restore PLC-B logic v3.4 from the known-good copy,2026-11-03T06:00:00Z to 2026-11-03T07:00:00Z,Done (ops engineer and safety lead),Plant manager,Reload pre-change image of PLC-B,Approved
+CHG-OT-2056,2026-11-03T03:00:00Z,SW-OT-1,Block 10.20.5.77 at the OT switch,Immediate (emergency),Done (ops engineer),Shift supervisor,Remove block,Approved
+CHG-OT-2129,2026-10-18T00:00:00Z,PLC-B,Firmware update,Sat 02:00 to 04:00 UTC,Done (ops engineer),Plant manager,Reflash prior firmware,Closed

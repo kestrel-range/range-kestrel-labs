@@ -1,0 +1,6 @@
+Setting,Value
+stages,"build,test,deploy"
+secret_scan,absent
+dependency_scan,absent
+image_scan,absent
+on_gate_failure,continue

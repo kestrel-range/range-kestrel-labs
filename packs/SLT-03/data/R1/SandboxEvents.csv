@@ -1,0 +1,306 @@
+TimeGenerated,ReportId,Process,Behavior,Target
+2026-11-02T00:00:00Z,4df7fc784c,sample.exe,ProcessCreate,cmd.exe /c schtasks /create /tn DispatchSync
+2026-11-02T00:01:00Z,b995e6c908,sample.exe,RegistrySet,HKCU\Software\Microsoft\Windows\CurrentVersion\Run\DispatchSync
+2026-11-02T00:02:00Z,350d060dfc,sample.exe,NetworkConnect,file-share-cdn.example-c2.net:443
+2026-11-02T00:03:00Z,9f9c73e81e,sample.exe,ProcessAccess,lsass.exe PROCESS_VM_READ
+2026-11-02T00:04:00Z,c9c7fba23e,sample.exe,MutexCreate,Global\7C4C8A27EF51
+2026-11-02T00:10:15Z,76b2365968,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T00:13:59Z,b3efb9db57,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T00:17:16Z,516aa6599a,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T00:20:21Z,f375d32204,putty.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T00:21:12Z,78e5e110a0,sevenzip.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T00:21:23Z,e7294b1e98,acrobat.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T00:31:09Z,a5a17ae318,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T00:41:47Z,dea8a6f147,acrobat.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T00:46:42Z,91f3d40804,acrobat.exe,FileWrite,198.51.100.9:443
+2026-11-02T00:49:21Z,eb8b7353a5,notepad++.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T00:58:05Z,2fddb8d0d2,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T01:02:34Z,4dffe48c90,sevenzip.exe,FileWrite,HKCU\Software\App
+2026-11-02T01:03:47Z,f505f435ee,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T01:09:16Z,1e1b2aefae,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T01:11:39Z,f5ab971552,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T01:19:17Z,0ab8facc0a,putty.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T01:34:44Z,6e382a2523,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T01:36:15Z,4555e83ccd,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T01:43:49Z,66925fadca,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T01:44:09Z,d18a4400ff,sevenzip.exe,FileWrite,HKCU\Software\App
+2026-11-02T01:46:44Z,2f6786a6f8,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T01:51:55Z,f19f1a9a91,notepad++.exe,FileWrite,198.51.100.9:443
+2026-11-02T01:58:53Z,0336966dd4,putty.exe,RegistryRead,HKCU\Software\App
+2026-11-02T01:59:36Z,164a786292,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T02:00:10Z,eadea63d1d,putty.exe,FileWrite,cmd.exe /c dir
+2026-11-02T02:01:10Z,084d396d9e,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T02:01:23Z,904b04b665,acrobat.exe,FileWrite,cmd.exe /c dir
+2026-11-02T02:03:37Z,9cf129df7e,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T02:04:43Z,6c2991b9fd,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T02:21:54Z,cedeabd7d6,acrobat.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T02:25:04Z,92023ec83f,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T02:26:42Z,1476a3dbbc,sevenzip.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T02:42:40Z,af31348d0f,sevenzip.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T02:44:23Z,ebd9cd4870,sevenzip.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T02:45:47Z,b10cca3f29,notepad++.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T02:47:01Z,475cc4e858,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T02:57:18Z,962d76f797,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T03:00:13Z,895c117b31,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T03:05:20Z,53bdc1c42c,sevenzip.exe,FileWrite,cmd.exe /c dir
+2026-11-02T03:08:55Z,7f1c67b728,notepad++.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T03:20:28Z,72087b229d,notepad++.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T03:21:25Z,3512263799,acrobat.exe,FileWrite,198.51.100.9:443
+2026-11-02T03:27:43Z,31433588be,sevenzip.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T03:27:53Z,645499f278,putty.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T03:29:19Z,216a7ce69f,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T03:29:20Z,93b415e42c,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T03:39:24Z,644fc3b0ea,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T03:45:18Z,90669b85e7,sevenzip.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T03:46:47Z,af05b7e38b,sevenzip.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T03:46:49Z,5fc70b068e,notepad++.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T03:49:35Z,7a499dbfc0,notepad++.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T03:57:48Z,f80885d097,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T04:00:49Z,ba70aeb07d,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T04:08:13Z,0a85c5871b,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T04:14:25Z,b2c00d57fe,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T04:30:38Z,810298e4be,putty.exe,RegistryRead,HKCU\Software\App
+2026-11-02T04:33:30Z,a7cf120fee,acrobat.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T04:40:42Z,1fff89c148,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T04:46:06Z,6494917a86,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T04:52:27Z,7822fe0aed,putty.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T04:54:24Z,8f50f42030,acrobat.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T05:03:26Z,94b1973ef1,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T05:12:41Z,29150b2860,acrobat.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T05:20:25Z,f2c700f800,putty.exe,RegistryRead,198.51.100.9:443
+2026-11-02T05:25:15Z,fbea5ff2da,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T05:28:49Z,400f5ae220,sevenzip.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T05:30:22Z,0aeeeb11df,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T05:35:56Z,8fc346f615,putty.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T05:42:27Z,bafd1d04d1,notepad++.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T05:44:31Z,ed023ea91a,putty.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T05:45:35Z,09b8c6c0e6,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T05:46:07Z,7f4cf6f05c,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T05:47:08Z,c247cb1bf6,putty.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T05:52:06Z,e8d90f49b1,acrobat.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T06:08:11Z,af969726db,sevenzip.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T06:09:11Z,44e61743a5,notepad++.exe,FileWrite,cmd.exe /c dir
+2026-11-02T06:23:54Z,c5dbaa7b06,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T06:27:34Z,ea0cae44d9,notepad++.exe,FileWrite,198.51.100.9:443
+2026-11-02T06:28:44Z,09ae0d5a0d,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T06:31:30Z,eeba74f99c,putty.exe,FileWrite,cmd.exe /c dir
+2026-11-02T06:36:54Z,ea2c125cee,putty.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T06:41:41Z,4de1630db3,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T06:56:19Z,6e72c19d03,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T06:57:57Z,4b8adf3f7b,putty.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T06:59:55Z,4bb68d47ef,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T07:00:38Z,b1edcb365a,sevenzip.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T07:02:59Z,ac986528f2,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T07:08:57Z,5c9151d33f,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T07:11:10Z,1625fb9bd9,putty.exe,RegistryRead,HKCU\Software\App
+2026-11-02T07:12:32Z,36d388fe60,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T07:12:53Z,549f2a1f27,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T07:16:26Z,8022ff77b4,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T07:23:31Z,7235310572,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T07:24:10Z,10dac58daf,acrobat.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T07:26:31Z,9ce59ba6c1,acrobat.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T07:29:21Z,f0fc342bd2,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T07:36:29Z,e4fd5d8fba,putty.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T07:49:19Z,4915b88db7,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T07:51:16Z,6c875c297f,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T08:03:30Z,a8720ef7de,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T08:06:08Z,8c2929ff3f,acrobat.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T08:08:03Z,5cb6647587,notepad++.exe,FileWrite,HKCU\Software\App
+2026-11-02T08:08:25Z,a3e8b7892b,notepad++.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T08:09:18Z,fa424d9c9c,notepad++.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T08:12:13Z,98f981bfc0,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T08:24:52Z,af2b55fb69,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T08:26:46Z,10b74722ea,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T08:45:26Z,6c24f6db23,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T08:46:46Z,bac2891a71,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T08:50:27Z,9ecb771e92,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T08:58:33Z,4635223cd7,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T09:02:24Z,a46f694cd0,putty.exe,FileWrite,HKCU\Software\App
+2026-11-02T09:04:29Z,e79f131a6b,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T09:25:49Z,5532bff827,sevenzip.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T09:31:01Z,38b09b6c7a,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T09:35:45Z,8e281e53ca,putty.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T09:42:41Z,acf11c7305,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T09:51:58Z,4563c09bf4,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T10:01:35Z,0730097092,sevenzip.exe,FileWrite,HKCU\Software\App
+2026-11-02T10:09:10Z,5636c3bee1,notepad++.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T10:10:42Z,d2a03af54e,putty.exe,RegistryRead,198.51.100.9:443
+2026-11-02T10:12:34Z,6ab68d8f0d,acrobat.exe,RegistryRead,198.51.100.9:443
+2026-11-02T10:14:48Z,ef8799e986,notepad++.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T10:29:49Z,4420b5e8f1,acrobat.exe,FileWrite,cmd.exe /c dir
+2026-11-02T10:33:40Z,b1a1515bc3,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T10:35:14Z,21ce380015,acrobat.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T10:38:58Z,119573a2ee,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T10:40:53Z,6afaceff91,sevenzip.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T10:44:29Z,48f3ececf8,sevenzip.exe,FileWrite,cmd.exe /c dir
+2026-11-02T10:48:07Z,710506fcc2,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T10:51:30Z,6170f596bc,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T10:51:54Z,2262dda8b0,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T10:52:49Z,69d943009e,putty.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T11:03:58Z,d75f590e6d,putty.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T11:05:45Z,aaafd46fce,acrobat.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T11:12:49Z,02ca58d5f3,putty.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T11:18:44Z,b3b943db02,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T11:34:53Z,0e900d4055,sevenzip.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T11:39:23Z,cea3de04a2,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T11:48:15Z,4c8b139f8c,notepad++.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T11:48:53Z,67658fe1ee,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T12:01:40Z,d4e76b3951,acrobat.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T12:05:42Z,8d4d9323d1,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T12:06:04Z,1c06d1a9e7,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T12:06:37Z,5d03c83ef2,sevenzip.exe,FileWrite,HKCU\Software\App
+2026-11-02T12:08:19Z,4020142249,sevenzip.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T12:10:39Z,28ce3944c0,sevenzip.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T12:12:20Z,9b7adc53c3,putty.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T12:12:47Z,c200d91b06,sevenzip.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T12:15:16Z,80a733442d,notepad++.exe,FileWrite,198.51.100.9:443
+2026-11-02T12:21:21Z,a44859f6e0,acrobat.exe,FileWrite,HKCU\Software\App
+2026-11-02T12:38:35Z,e607c01804,putty.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T12:38:36Z,a485de82b4,acrobat.exe,FileWrite,HKCU\Software\App
+2026-11-02T12:40:10Z,0826fcde1c,acrobat.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T12:43:36Z,f4637729f4,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T12:46:15Z,0be46b7a8b,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T12:49:20Z,cfa373068c,acrobat.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T12:50:32Z,5f3c35ce06,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T12:55:04Z,5dcd4eb388,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T13:01:08Z,2b7435492d,notepad++.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T13:04:30Z,27c297ce4c,sevenzip.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T13:07:57Z,709df0fa8a,acrobat.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T13:17:20Z,2b9918e436,putty.exe,FileWrite,cmd.exe /c dir
+2026-11-02T13:17:26Z,19a775fdf3,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T13:22:21Z,cf7696e40d,notepad++.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T13:27:10Z,6067f742bc,notepad++.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T13:29:21Z,f9962135f6,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T13:35:06Z,5365ea5adb,sevenzip.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T13:40:16Z,fcac46ccb6,sevenzip.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T13:45:51Z,86dfaffc40,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T13:51:28Z,fc667cdb45,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T13:55:44Z,73a556ec21,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T14:01:53Z,e1314d6e0b,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T14:02:37Z,b68347ec06,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T14:18:30Z,96c7d3ae41,sevenzip.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T14:24:17Z,85b417a268,sevenzip.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T14:25:22Z,8116c7088f,notepad++.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T14:26:42Z,0237b49ff2,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T14:28:30Z,7f95f2622c,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T14:29:11Z,151db84128,sevenzip.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T14:30:41Z,d991b360af,sevenzip.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T14:34:52Z,0cabad3d3f,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T14:36:03Z,d969b12ba3,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T14:41:39Z,14532202f5,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T14:43:22Z,7065b74d1e,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T15:00:42Z,ccf0ca2987,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T15:02:43Z,7133f623ba,putty.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T15:03:53Z,4e63aab3fe,sevenzip.exe,FileWrite,cmd.exe /c dir
+2026-11-02T15:12:20Z,db4588e89c,acrobat.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T15:18:08Z,8a78089d14,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T15:25:02Z,f2b0e0e476,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T15:28:12Z,5d7a9ee684,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T15:37:45Z,80041beb35,sevenzip.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T15:50:08Z,4e863baead,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T15:55:48Z,65a80398c3,sevenzip.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T16:02:57Z,c034c6ba1f,sevenzip.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T16:10:44Z,dde2054c5a,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T16:28:16Z,73d14c0c55,sevenzip.exe,RegistryRead,198.51.100.9:443
+2026-11-02T16:36:16Z,6665ce3a74,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T16:40:06Z,33561b59f9,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T16:42:26Z,495f11dadf,putty.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T16:42:45Z,b5d7958569,sevenzip.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T16:45:58Z,566089210b,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T16:55:50Z,e7c037a3c7,notepad++.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T16:56:24Z,2ee4134056,acrobat.exe,FileWrite,cmd.exe /c dir
+2026-11-02T17:14:14Z,a5b2f3b2e2,putty.exe,RegistryRead,HKCU\Software\App
+2026-11-02T17:25:16Z,e002399ba8,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T17:29:42Z,c511fc25d7,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T17:32:49Z,60e015ee9c,notepad++.exe,FileWrite,198.51.100.9:443
+2026-11-02T17:33:48Z,3e088e5ee9,sevenzip.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T17:44:17Z,03428d17ed,acrobat.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T17:51:31Z,8a89a5d2b1,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T17:52:42Z,97de76f023,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T17:53:55Z,6fbdcbd744,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T17:55:16Z,bca387874e,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T17:56:56Z,73982e7ae8,sevenzip.exe,RegistryRead,HKCU\Software\App
+2026-11-02T17:58:22Z,973b8ebf5e,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T17:59:54Z,6801f42dff,acrobat.exe,FileWrite,198.51.100.9:443
+2026-11-02T18:02:43Z,1d7dc9e499,putty.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T18:06:53Z,e0e6623a74,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T18:08:24Z,a72c09b278,notepad++.exe,FileWrite,HKCU\Software\App
+2026-11-02T18:10:04Z,400c4a1e05,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T18:13:43Z,cde3083931,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T18:13:45Z,6fded892ac,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T18:26:41Z,58d32a5ae0,acrobat.exe,FileWrite,cmd.exe /c dir
+2026-11-02T18:40:11Z,5b30165932,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T18:49:52Z,e70ba52366,putty.exe,RegistryRead,HKCU\Software\App
+2026-11-02T18:52:22Z,e4ea076da3,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T18:54:16Z,998906d7df,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T19:03:54Z,9ca81117d5,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T19:22:26Z,c6c51e3be6,notepad++.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T19:23:43Z,f7a6b6b93a,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T19:28:22Z,f53c00fd2a,sevenzip.exe,FileWrite,cmd.exe /c dir
+2026-11-02T19:29:57Z,ffe3e8e604,notepad++.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T19:44:28Z,89d1f94cb0,sevenzip.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T19:47:04Z,58aed5c845,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T19:56:09Z,0cae5593f0,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T20:10:15Z,ee1f1ef83a,putty.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T20:10:56Z,72b4fa6726,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T20:11:21Z,3e0f23ff50,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T20:15:20Z,96c708cc77,sevenzip.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T20:17:50Z,e63effd8c9,putty.exe,FileWrite,cmd.exe /c dir
+2026-11-02T20:24:57Z,b4cc4c9a84,acrobat.exe,FileWrite,HKCU\Software\App
+2026-11-02T20:25:36Z,fc09026069,sevenzip.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T20:26:13Z,73361f7ea8,sevenzip.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T20:26:49Z,bf5e3cc031,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T20:38:08Z,83f721bc9d,acrobat.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T20:53:02Z,91fd12e800,notepad++.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T20:56:28Z,3dbb044be4,putty.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T20:56:53Z,fdc8db41f4,sevenzip.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T20:57:19Z,1e1b11f8f4,acrobat.exe,FileWrite,198.51.100.9:443
+2026-11-02T21:02:07Z,bff6fb6396,notepad++.exe,RegistryRead,198.51.100.9:443
+2026-11-02T21:18:39Z,ffee34b230,sevenzip.exe,FileWrite,HKCU\Software\App
+2026-11-02T21:28:42Z,02aa8a8281,putty.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T21:34:38Z,30151dd18a,putty.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T21:35:47Z,4617c1b3f5,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T21:43:57Z,48a8a7f415,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T21:44:54Z,0ee90ab24e,putty.exe,FileWrite,198.51.100.9:443
+2026-11-02T21:45:58Z,d240364120,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T21:51:41Z,6d066e9254,acrobat.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T21:56:56Z,610362f649,notepad++.exe,FileWrite,cmd.exe /c dir
+2026-11-02T22:00:13Z,3fff03b8b3,notepad++.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T22:00:37Z,9b3ca78bd5,acrobat.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T22:02:40Z,ae15609d2a,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T22:05:24Z,922a049161,notepad++.exe,FileWrite,198.51.100.9:443
+2026-11-02T22:05:46Z,2b409d41cd,sevenzip.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T22:14:10Z,78a98c6c4c,notepad++.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T22:17:51Z,5dda960124,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T22:20:32Z,374e8ed5c5,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T22:21:25Z,31afff8bef,acrobat.exe,RegistryRead,HKCU\Software\App
+2026-11-02T22:24:56Z,d0b92e7b9f,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T22:27:36Z,3faceef16c,sevenzip.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T22:27:40Z,e8646ba1dd,putty.exe,FileWrite,C:\Users\x\a.txt
+2026-11-02T22:28:24Z,f72b52d5f7,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T22:30:11Z,d8b9f21aab,acrobat.exe,RegistryRead,198.51.100.9:443
+2026-11-02T22:31:24Z,6cf52ddd3e,acrobat.exe,NetworkConnect,C:\Users\x\a.txt
+2026-11-02T22:31:57Z,23806b3aed,acrobat.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T22:34:32Z,9f46a4bf80,sevenzip.exe,ProcessCreate,198.51.100.9:443
+2026-11-02T22:34:37Z,e178909392,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T22:39:35Z,07b6d23c95,notepad++.exe,RegistryRead,HKCU\Software\App
+2026-11-02T22:40:00Z,ecee41ab1c,putty.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T22:40:43Z,65c241062a,sevenzip.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T22:46:00Z,365f79db2d,sevenzip.exe,NetworkConnect,198.51.100.9:443
+2026-11-02T22:47:36Z,12f1cbc36f,putty.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T22:47:51Z,108d7a62c2,notepad++.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T22:49:51Z,18c7393e37,sevenzip.exe,ProcessCreate,cmd.exe /c dir
+2026-11-02T22:50:38Z,4f9331b07b,notepad++.exe,ProcessCreate,HKCU\Software\App
+2026-11-02T22:52:34Z,8c1e5517a0,notepad++.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T22:54:21Z,428539c126,acrobat.exe,NetworkConnect,HKCU\Software\App
+2026-11-02T23:00:00Z,38619155bd,sevenzip.exe,FileWrite,198.51.100.9:443
+2026-11-02T23:00:37Z,10ece25ce0,acrobat.exe,FileWrite,HKCU\Software\App
+2026-11-02T23:02:34Z,23bbcc8de4,acrobat.exe,ProcessCreate,C:\Users\x\a.txt
+2026-11-02T23:20:22Z,7d492eff70,notepad++.exe,RegistryRead,cmd.exe /c dir
+2026-11-02T23:20:34Z,538816a94a,acrobat.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T23:26:48Z,1f46e4f838,acrobat.exe,FileWrite,198.51.100.9:443
+2026-11-02T23:35:20Z,4f053e57d2,sevenzip.exe,NetworkConnect,cmd.exe /c dir
+2026-11-02T23:37:02Z,494d70dc62,notepad++.exe,FileWrite,HKCU\Software\App
+2026-11-02T23:38:18Z,0072ae9dac,notepad++.exe,FileWrite,cmd.exe /c dir
+2026-11-02T23:47:42Z,184703799f,putty.exe,RegistryRead,C:\Users\x\a.txt
+2026-11-02T23:51:50Z,424a311fc8,putty.exe,NetworkConnect,C:\Users\x\a.txt

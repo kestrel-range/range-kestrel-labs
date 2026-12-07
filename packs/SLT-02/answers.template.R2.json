@@ -1,0 +1,38 @@
+{
+ "affected_hosts": [
+  "TODO"
+ ],
+ "containment": [
+  {
+   "step": "TODO",
+   "action": "TODO",
+   "target": "TODO",
+   "t": 0,
+   "evidence_ref": "TODO"
+  }
+ ],
+ "scope_statement": "TODO",
+ "forensic_collection": [
+  {
+   "host": "TODO",
+   "artifact": "TODO",
+   "method": "TODO",
+   "collected_at": "TODO",
+   "handler": "TODO"
+  }
+ ],
+ "memory_findings": [
+  "TODO"
+ ],
+ "timeline": [
+  {
+   "t": "TODO",
+   "event": "TODO",
+   "evidence_id": "TODO"
+  }
+ ],
+ "containment_rationale": "TODO",
+ "timeline_ids": [
+  "TODO"
+ ]
+}

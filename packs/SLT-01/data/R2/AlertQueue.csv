@@ -1,0 +1,11 @@
+AlertId,Summary,Host,User,ThreatIntelMatch
+ALR-01,repeated failed sign-ins on WS-05,WS-13,finley.w,none
+ALR-02,phishing email on WS-15,WS-10,ellis.p,none
+ALR-03,phishing email on WS-16,WS-03,harper.l,none
+ALR-04,phishing email on WS-11,WS-20,kai.o,none
+ALR-05,phishing email on WS-15,WS-04,gray.s,none
+ALR-06,phishing email on WS-09,WS-15,gray.s,match
+ALR-07,phishing email on WS-11,WS-10,jules.n,match
+ALR-08,policy violation on WS-03,WS-12,devon.r,match
+ALR-09,malware detection on WS-01,WS-18,indy.b,none
+ALR-10,repeated failed sign-ins on WS-10,WS-11,finley.w,none

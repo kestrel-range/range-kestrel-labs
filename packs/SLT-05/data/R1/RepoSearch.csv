@@ -1,0 +1,7 @@
+File,Line,Text
+src/portal/config.py,16,"DB_PASSWORD = ""Spring2027#"""
+infra/deploy.env,8,STORAGE_KEY=x7Qex7Qex7Qex7Qex7Qex7Qex7Qex7Qe
+scripts/start.ps1,24,"$token = ""ghp_c3D4c3D4c3D4c3D4c3D4c3D4c3D4c3D4c3D4"""
+README.md,8,"Set DB_PASSWORD in the vault, never in code"
+src/app/util.py,40,"password_hint = prompt(""Hint?"")"
+tests/test_auth.py,12,"FAKE_TOKEN = ""test-token-not-real"""
