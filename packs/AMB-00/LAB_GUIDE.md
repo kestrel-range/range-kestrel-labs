@@ -4,7 +4,7 @@ KESTREL program, Volume 1 (Amber). All names, hosts, accounts, addresses and eve
 
 This lab is **practice**. It has one form, P: `python3 engine/kr.py start AMB-00 --form P`. Your answers go in `work/AMB-00/answers.json`.
 
-Form P shows pass or fail and a hint for every check, and you can submit as often as you like. Nothing in this repository is graded; the graded Final Practicals are part of the Amber Final Evaluation (Chapter 8).
+Form P shows met or not met and a hint for every check, and you can submit as often as you like. Nothing in this repository is graded; the graded Final Practicals are part of the Amber Final Evaluation (Chapter 8).
 
 ## Where each book exercise is practiced
 
@@ -63,11 +63,11 @@ python3 engine/kr.py start AMB-00 --form P
 python3 engine/kr.py tables                 # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py check                   # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
-## Submit and attach to Moodle
+## Submit and attach to the LMS
 
-`submit` saves `results/AMB-00-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-00 Practice Final Practical** assignment in Moodle (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/AMB-00-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-00 Practice Final Practical** assignment in the LMS (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

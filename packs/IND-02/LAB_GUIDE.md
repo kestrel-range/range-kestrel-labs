@@ -2,7 +2,7 @@
 
 KESTREL program, Volume 3 (Indigo). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows pass or fail and a hint. Start it with `python3 engine/kr.py start IND-02 --form P`.
+This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start IND-02 --form P`.
 
 The graded Final Practicals are part of the Indigo Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -43,11 +43,11 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | S2 | Detection quality | Scored by the grader checks |
 | S3 | Test results recorded | Scored by the grader checks |
 | S4 | Versioning and review | Scored by the grader checks |
-| S5 | Cumulative Amber/Slate quality | Scored by the evaluator in Moodle |
+| S5 | Cumulative Amber/Slate quality | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
-Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows pass or fail and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
+Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows met or not met and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
 
 - **IND-02-T1-P1** (180 min): Map inventory to ATT&CK and rank gaps
 - **IND-02-T1-P2** (180 min): Integrated gap analysis with new intelligence inject
@@ -68,7 +68,7 @@ python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"                 # KQL in the Kusto emulator (open the KQL workspace)
 python3 engine/kr.py check                          # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
 **Workspace.** Open the **kql** Codespaces workspace (4 cores) so `kr query` can use the Microsoft Kusto emulator. `kr sql` works in either workspace.
@@ -77,8 +77,8 @@ python3 engine/kr.py submit --learner <Moodle username>
 
 Suggested time plan: 0 to 45 minutes map and rank (C1), 45 to 130 detections and tests (C2), 130 to 165 review notes, 165 to 180 submit.
 
-## 7. Submit and attach to Moodle
+## 7. Submit and attach to the LMS
 
-`submit` saves `results/IND-02-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-02 Practice Final Practical** assignment in Moodle if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/IND-02-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-02 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.
