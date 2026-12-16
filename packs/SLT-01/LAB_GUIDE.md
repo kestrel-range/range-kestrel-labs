@@ -2,7 +2,7 @@
 
 KESTREL program, Volume 2 (Slate). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows pass or fail and a hint. Start it with `python3 engine/kr.py start SLT-01 --form P`.
+This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start SLT-01 --form P`.
 
 The graded Final Practicals are part of the Slate Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -47,7 +47,7 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 
 ## 5. Practice exercises in the course
 
-Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows pass or fail and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
+Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows met or not met and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
 
 - **SLT-01-T2-P1** (120 min): Cloud lab orientation and the triage queue
 - **SLT-01-T2-P2** (150 min): Hand-off tasks in a mixed scenario
@@ -62,13 +62,13 @@ python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"                 # KQL in the Kusto emulator (open the KQL workspace)
 python3 engine/kr.py check                          # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
 **Tips.** Do the front-line work first: it is a critical row. For the hand-off, scope from the activity log: identity, key, source address and operations.
 
-## 7. Submit and attach to Moodle
+## 7. Submit and attach to the LMS
 
-`submit` saves `results/SLT-01-<form>_score_report.md` and `.json`. Download both and upload them to the **SLT-01 Practice Final Practical** assignment in Moodle if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/SLT-01-<form>_score_report.md` and `.json`. Download both and upload them to the **SLT-01 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

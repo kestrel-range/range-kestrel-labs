@@ -11,7 +11,7 @@ This lab is **practice**. It has two practice forms, plus three rehearsal sets (
 
 Form P2 is one realistic case, not a set of separate drills: it brings this chapter's skills together with what you learned in Chapter 1K (the offense coming at you, the frameworks and the clocks). Some cases include a summary written by the lab assistant, a tool built on AI, which federal documents now call Super Intelligence (SI). Treat the summary as a set of claims to check against the data, never as evidence.
 
-Forms P and P2 show pass or fail and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below). Practice results help you and your instructor see what to work on next. The graded Final Practicals are part of the Amber Final Evaluation (Chapter 8): they are sat in person, in a separate lab, on a new scenario. Nothing in this repository is graded.
+Forms P and P2 show met or not met and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below). Practice results help you and your instructor see what to work on next. The graded Final Practicals are part of the Amber Final Evaluation (Chapter 8): they are sat in person, in a separate lab, on a new scenario. Nothing in this repository is graded.
 
 ## Where each book exercise is practiced
 
@@ -105,7 +105,7 @@ Everything goes in `work/AMB-01-P2/answers.json`. Every evidence entry is a reco
 
 ## Forms R1, R2 and R3: rehearsals and the practice Final Practical
 
-These three forms are the same kind of case as form P, on data you have not seen: different hosts, accounts, addresses and answers. Use them under Final Practical conditions: on your own, within the time in the book, with no hints. The tool runs them with no hints: `check` shows only which fields are missing, and `submit` shows pass or fail for each check, with no feedback text and no hints. The score report still shows the points for each row.
+These three forms are the same kind of case as form P, on data you have not seen: different hosts, accounts, addresses and answers. Use them under Final Practical conditions: on your own, within the time in the book, with no hints. The tool runs them with no hints: `check` shows only which fields are missing, and `submit` shows met or not met for each check, with no feedback text and no hints. The score report still shows the points for each row.
 
 | Form | Use it for | Start it with | Your answers file |
 |---|---|---|---|
@@ -127,11 +127,11 @@ python3 engine/kr.py tables                 # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"          # KQL in the Kusto emulator (use the KQL workspace)
 python3 engine/kr.py check                   # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
-## Submit and attach to Moodle
+## Submit and attach to the LMS
 
-`submit` saves `results/AMB-01-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-01 Practice Final Practical** assignment in Moodle (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/AMB-01-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-01 Practice Final Practical** assignment in the LMS (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

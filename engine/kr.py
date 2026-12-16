@@ -15,9 +15,9 @@
   kr check [--no-hints]                preflight: is every answer field filled in and well formed? (--no-hints: status only)
   kr submit --learner USER [--task T] [--no-hints]
                                        send answers to the grader; saves a signed score report in results/.
-                                       R forms, --no-hints or KR_NO_HINTS=1: pass or fail per check, no feedback and no hints.
+                                       R forms, --no-hints or KR_NO_HINTS=1: met or not met per check, no feedback and no hints.
 """
-import argparse, csv, glob, json, os, shutil, sqlite3, sys, time, urllib.request, urllib.error, datetime as dt
+import argparse, csv, glob, json, os, re, shutil, sqlite3, sys, time, urllib.request, urllib.error, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GRADER = os.environ.get('GRADER_URL', 'https://kestrel-range-grader.onrender.com').rstrip('/')
 KUSTO = os.environ.get('KUSTO_URL', 'http://localhost:8080').rstrip('/'); DB = 'NetDefaultDB'
@@ -58,7 +58,7 @@ def cmd_start(a):
     if p['engine'] == 'kusto':
         try: load_kusto(c, a.form, p)
         except SystemExit as e: print('  (KQL emulator not ready:', e, ')  You can still use: kr sql')
-    if nh: print('\nNo hints: Final Practical conditions. Work on your own and keep your own time. check shows only what is missing; submit shows pass or fail per check, with no feedback and no hints.')
+    if nh: print('\nNo hints: Final Practical conditions. Work on your own and keep your own time. check shows only what is missing; submit shows met or not met per check, with no feedback and no hints.')
 # ---------- SQL (SQLite) ----------
 def connect(st):
     con = sqlite3.connect(':memory:')
@@ -121,6 +121,31 @@ def cmd_query(a):
     try: show(*kquery(csl), limit=a.limit)
     except Exception as e: print('KQL error:', e)
 # ---------- check / submit ----------
+def learner_text(s):
+    """Terminal wording for grader statuses. The request and the saved report stay as the grader sent them."""
+    if not isinstance(s, str) or not s: return s
+    holds = []
+    def hold(m):
+        holds.append(m.group(0)); return '\x00%d\x00' % (len(holds) - 1)
+    keep = re.compile(
+        r'SPF and DKIM passed|Pass-down|pass-down|An SPF or DKIM pass|'
+        r'Detections pass tests and fire on the scenario data|Detections pass the repository tests|'
+        r'\bpassword\w*|\b(?:spf|dkim|dmarc)\s*=\s*(?:pass|fail)\b', re.I)
+    s = keep.sub(hold, s)
+    def like(src, out):
+        if src.isupper(): return out.upper()
+        if src[:1].isupper(): return out[:1].upper() + out[1:]
+        return out
+    s = re.sub(r'pass\s+or\s+fail|pass\s*/\s*fail', lambda m: like(m.group(0), 'met or not met'), s, flags=re.I)
+    s = re.sub(r'\bdid\s+not\s+(?:passed|pass)\b', lambda m: like(m.group(0), 'was not met'), s, flags=re.I)
+    s = re.sub(r'\bnot\s+(?:passed|pass)\b', lambda m: like(m.group(0), 'not met'), s, flags=re.I)
+    s = re.sub(r'\b(?:passed|failed|pass|fail)\b', lambda m: like(m.group(0), 'met' if m.group(0).lower() in ('pass', 'passed') else 'not met'), s, flags=re.I)
+    return re.sub(r'\x00(\d+)\x00', lambda m: holds[int(m.group(1))], s)
+def learner_view(o):
+    if isinstance(o, dict): return {k: learner_view(v) for k, v in o.items()}
+    if isinstance(o, list): return [learner_view(v) for v in o]
+    if isinstance(o, str): return learner_text(o)
+    return o
 def cmd_check(a):
     st = state(); p = pack(st['code']); ans = json.load(open(os.path.join(wdir(st), 'answers.json'))); bad = 0; nh = no_hints(a, st)
     for f in meta(p, st['form'])['fields']:
@@ -161,7 +186,8 @@ def cmd_submit(a):
     if not practice(st['form']) and rep.get('attempt') is not None:
         hist = os.path.join(ROOT, 'results', f'{c}-{st["form"]}_{a.learner}_attempt{rep["attempt"]}_score_report')
         json.dump(rep, open(hist + '.json', 'w'), indent=1); open(hist + '.md', 'w').write(rep.get('report_markdown') or '')
-    print(rep.get('report_markdown') or json.dumps(rep, indent=1)); print('Saved', os.path.relpath(base, ROOT) + '.md/.json. Download the .md and .json and upload them to the Moodle assignment.')
+    md = rep.get('report_markdown') or ''
+    print(learner_text(md) if md else json.dumps(learner_view(rep), indent=1)); print('Saved', os.path.relpath(base, ROOT) + '.md/.json. Download the .md and .json and upload them to the LMS assignment.')
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='cmd', required=True)
     s.add_parser('list').set_defaults(f=cmd_list)

@@ -2,7 +2,7 @@
 
 KESTREL program, Volume 2 (Slate). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows pass or fail and a hint. Start it with `python3 engine/kr.py start SLT-05 --form P`.
+This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start SLT-05 --form P`.
 
 The graded Final Practicals are part of the Slate Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -41,11 +41,11 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | S2 | Fail-closed behavior | Scored by the grader checks |
 | S3 | Secrets handling | Scored by the grader checks |
 | S4 | Dependencies and images | Scored by the grader checks |
-| S5 | Cumulative Amber quality | Scored by the evaluator in Moodle |
+| S5 | Cumulative front-line quality | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
-Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows pass or fail and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
+Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows met or not met and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
 
 - **SLT-05-T1-P1** (135 min): Add required controls to the lab pipeline
 - **SLT-05-T1-P2** (135 min): Prove failures block release
@@ -64,13 +64,13 @@ python3 engine/kr.py start SLT-05 --form P   # set up data and an answers file
 python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py check                          # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
 **Tips.** Fail closed: a control that warns but does not block is not a control. Not every match for the word password is a secret; read the line.
 
-## 7. Submit and attach to Moodle
+## 7. Submit and attach to the LMS
 
-`submit` saves `results/SLT-05-<form>_score_report.md` and `.json`. Download both and upload them to the **SLT-05 Practice Final Practical** assignment in Moodle if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/SLT-05-<form>_score_report.md` and `.json`. Download both and upload them to the **SLT-05 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

@@ -2,7 +2,7 @@
 
 KESTREL program, Volume 3 (Indigo). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows pass or fail and a hint. Start it with `python3 engine/kr.py start IND-03 --form P`.
+This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start IND-03 --form P`.
 
 The graded Final Practicals are part of the Indigo Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -12,7 +12,7 @@ Northwind Freight (fictional) runs dispatch scheduling on **DISPATCH-01 and DISP
 
 At minute 0 a partner **intelligence package** (`IntelPackage`) lands. Your detection coverage is in `DetectionCoverage`. During the shift, **injects** (`Injects`) arrive at the minute shown. You decide how each is handled, escalate on the path and inside the limit in `EscalationMatrix`, keep the common operating picture (COP) current and end with a leadership brief.
 
-Work through the tables, then fill in `answers.json`. Practice form P gives pass or fail and a hint on each check.
+Work through the tables, then fill in `answers.json`. Practice form P gives met or not met and a hint on each check.
 
 ## 2. Primary training tasks this lab covers
 
@@ -50,7 +50,7 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 
 ## 5. Practice exercises in the course
 
-Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows pass or fail and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
+Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows met or not met and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
 
 - **IND-03-T1-P1** (150 min): Translate an intelligence package into a tasking board
 - **IND-03-T2-P1** (150 min): Shift-length floor direction practice
@@ -69,13 +69,13 @@ python3 engine/kr.py start IND-03 --form P   # set up data and an answers file
 python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py check                          # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
 **Tips.** Rank on three things together: outage cost on the target system, how weak your coverage is for the technique, and intelligence confidence. Times are minutes from shift start. Keep every rationale to a full sentence; the grader reads them.
 
-## 7. Submit and attach to Moodle
+## 7. Submit and attach to the LMS
 
-`submit` saves `results/IND-03-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-03 Practice Final Practical** assignment in Moodle if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/IND-03-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-03 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

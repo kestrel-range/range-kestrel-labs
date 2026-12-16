@@ -2,7 +2,7 @@
 
 KESTREL program, Volume 3 (Indigo). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows pass or fail and a hint. Start it with `python3 engine/kr.py start IND-08 --form P`.
+This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start IND-08 --form P`.
 
 The graded Final Practicals are part of the Indigo Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -41,11 +41,11 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | S2 | Prioritization by business impact (LDR-2) | Scored by the grader checks |
 | S3 | Escalation and operating picture (LDR-3) | Scored by the grader checks |
 | S4 | Development of people (LDR-5) | Scored by the grader checks |
-| S5 | Evaluator review of the record (evaluator observed) | Scored by the evaluator in Moodle |
+| S5 | Evaluator review of the record (evaluator observed) | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
-Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows pass or fail and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
+Run these on the practice form (P). `python3 engine/kr.py submit --learner <you> --task <TASK-ID>` shows met or not met and a hint for each check of that task. To work it the way a Final Practical runs, add `--no-hints`: `check` then shows only what is missing.
 
 - This course has its practice built into the Final Practical form.
 
@@ -56,13 +56,13 @@ python3 engine/kr.py start IND-08 --form P   # set up data and an answers file
 python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py check                          # preflight your answers
-python3 engine/kr.py submit --learner <Moodle username>
+python3 engine/kr.py submit --learner <LMS username>
 ```
 
 **Tips.** Use fictional or lab situations only. Every entry cites a RecordId from EvidenceList; copy hashes and dates exactly.
 
-## 7. Submit and attach to Moodle
+## 7. Submit and attach to the LMS
 
-`submit` saves `results/IND-08-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-08 Practice Final Practical** assignment in Moodle if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/IND-08-<form>_score_report.md` and `.json`. Download both and upload them to the **IND-08 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.
