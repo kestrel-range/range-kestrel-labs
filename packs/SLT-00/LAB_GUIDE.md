@@ -27,7 +27,7 @@ Everything goes in `work/SLT-00/answers.json`. Each field below belongs to a pri
 | `open_items` | SLT-00-T1 | C2 | Item ids still open. |
 | `top_category` | SLT-00-T1 | S1 | The category with the most items. |
 | `query_used` | SLT-00-T1 | S2 | The kr sql command you used for the open items (paste it). |
-| `placement_reflection` | SLT-00-T2 | S3 | Two or three sentences: what you expect to find easy and hard in this track (25+ words). |
+| `role_reflection` | SLT-00-T2 | S3 | Two or three sentences: what you expect to find easy and hard in this course (25+ words). |
 | `minutes_spent` | SLT-00-T1 | S4 | Minutes spent (number). |
 
 ## 4. How it is scored

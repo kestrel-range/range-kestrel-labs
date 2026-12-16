@@ -69,11 +69,11 @@
    "help": "The kr sql command you used for the open items (paste it)."
   },
   {
-   "name": "placement_reflection",
+   "name": "role_reflection",
    "type": "text",
    "task": "SLT-00-T2",
    "row": "S3",
-   "help": "Two or three sentences: what you expect to find easy and hard in this track (25+ words)."
+   "help": "Two or three sentences: what you expect to find easy and hard in this course (25+ words)."
   },
   {
    "name": "minutes_spent",

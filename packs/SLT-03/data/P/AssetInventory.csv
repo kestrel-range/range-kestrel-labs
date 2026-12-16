@@ -1,0 +1,5 @@
+Asset,Role,Firmware,LogicVersion,KnownGoodCopy,Owner,LastVerified
+PLC-A,Conveyor control,2.6.5,v2.8,Vault copy v2.8,Operations,2026-10-03T00:00:00Z
+PLC-B,Sorting gate,2.6.5,v3.1,Vault copy v3.6,Operations,2026-07-05T00:00:00Z
+HMI-1,Operator screen,n/a,n/a,Image 2026-10,Operations,2026-10-03T00:00:00Z
+SW-OT-1,OT switch,15.2,n/a,Config backup,OT network,2026-10-03T00:00:00Z

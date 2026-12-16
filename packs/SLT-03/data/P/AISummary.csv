@@ -1,0 +1,6 @@
+ClaimId,Claim,Basis
+AS-1,The sample persists through a Run key and a scheduled task,"Strings S3, S4; SandboxEvents"
+AS-2,The sample records keystrokes (keylogging capability),Assistant inference
+AS-3,The sample reads lsass memory for credentials,Imports MiniDumpWriteDump; SandboxEvents
+AS-4,The sample spreads to other hosts over SMB,Assistant inference
+AS-5,The sample contacts an external domain over HTTPS,Strings S1; Imports InternetOpenUrlA

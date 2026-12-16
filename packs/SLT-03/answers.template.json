@@ -35,5 +35,41 @@
  ],
  "segmentation_gaps": [
   "TODO"
- ]
+ ],
+ "struck_claims": [
+  "TODO"
+ ],
+ "mapping_confidence": [
+  {
+   "technique": "TODO",
+   "confidence": "TODO"
+  }
+ ],
+ "ics_techniques": [
+  {
+   "technique": "TODO",
+   "evidence": "TODO"
+  }
+ ],
+ "ai_boundary_statement": "TODO",
+ "playbook_removed_steps": [
+  {
+   "step": "TODO",
+   "reason": "TODO"
+  }
+ ],
+ "inventory_updates": [
+  {
+   "asset": "TODO",
+   "field": "TODO",
+   "new_value": "TODO"
+  }
+ ],
+ "control_change": {
+  "change_id": "TODO",
+  "window": "TODO",
+  "safety_review": "TODO",
+  "approver": "TODO",
+  "rollback": "TODO"
+ }
 }

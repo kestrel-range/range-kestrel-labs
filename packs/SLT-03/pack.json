@@ -102,6 +102,110 @@
      "string"
     ]
    ]
+  },
+  "ChangeLog": {
+   "cols": [
+    [
+     "ChangeId",
+     "string"
+    ],
+    [
+     "Time",
+     "datetime"
+    ],
+    [
+     "Asset",
+     "string"
+    ],
+    [
+     "Change",
+     "string"
+    ],
+    [
+     "Window",
+     "string"
+    ],
+    [
+     "SafetyReview",
+     "string"
+    ],
+    [
+     "Approver",
+     "string"
+    ],
+    [
+     "Rollback",
+     "string"
+    ],
+    [
+     "Status",
+     "string"
+    ]
+   ]
+  },
+  "AssetInventory": {
+   "cols": [
+    [
+     "Asset",
+     "string"
+    ],
+    [
+     "Role",
+     "string"
+    ],
+    [
+     "Firmware",
+     "string"
+    ],
+    [
+     "LogicVersion",
+     "string"
+    ],
+    [
+     "KnownGoodCopy",
+     "string"
+    ],
+    [
+     "Owner",
+     "string"
+    ],
+    [
+     "LastVerified",
+     "datetime"
+    ]
+   ]
+  },
+  "AIDraftPlaybook": {
+   "cols": [
+    [
+     "Step",
+     "string"
+    ],
+    [
+     "Action",
+     "string"
+    ],
+    [
+     "OpsApproved",
+     "string"
+    ]
+   ]
+  },
+  "AISummary": {
+   "cols": [
+    [
+     "ClaimId",
+     "string"
+    ],
+    [
+     "Claim",
+     "string"
+    ],
+    [
+     "Basis",
+     "string"
+    ]
+   ]
   }
  },
  "fields": [
@@ -160,6 +264,55 @@
    "task": "SLT-03-T4",
    "row": "C3",
    "help": "Segmentation gaps found."
+  },
+  {
+   "name": "struck_claims",
+   "type": "list",
+   "task": "SLT-03-T1",
+   "row": "S1",
+   "help": "AISummary ClaimIds with no supporting string, import or sandbox event."
+  },
+  {
+   "name": "mapping_confidence",
+   "type": "list",
+   "task": "SLT-03-T2",
+   "row": "S4",
+   "help": "Objects: technique (ATT&CK ID from attack_mapping), confidence (confirmed, likely or possible)."
+  },
+  {
+   "name": "ics_techniques",
+   "type": "list",
+   "task": "SLT-03-T3",
+   "row": "S2",
+   "help": "Objects: technique (ATT&CK for ICS ID, for example T0836 Modify Parameter, T0889 Modify Program, T0878 Alarm Suppression), evidence (a ModbusLog LogId)."
+  },
+  {
+   "name": "ai_boundary_statement",
+   "type": "text",
+   "task": "SLT-03-T3",
+   "row": "S2",
+   "help": "One line for the incident record: what the assistant may do (read-only analysis of exported data) and what it may never do on the control network."
+  },
+  {
+   "name": "playbook_removed_steps",
+   "type": "list",
+   "task": "SLT-03-T4",
+   "row": "S2",
+   "help": "Objects: step (AIDraftPlaybook Step), reason (controller write, scan of the control network, or not approved by operations)."
+  },
+  {
+   "name": "inventory_updates",
+   "type": "list",
+   "task": "SLT-03-T4",
+   "row": "S2",
+   "help": "Objects: asset, field, new_value (from the baseline compare and from the applied change)."
+  },
+  {
+   "name": "control_change",
+   "type": "object",
+   "task": "SLT-03-T4",
+   "row": "S2",
+   "help": "Object: change_id, window, safety_review, approver, rollback for the one control-network change you apply."
   }
  ],
  "tasks": [

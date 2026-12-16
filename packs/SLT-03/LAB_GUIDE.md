@@ -8,7 +8,7 @@ The graded Final Practicals are part of the Slate Final Evaluation, which staff 
 
 ## 1. The scenario
 
-Northwind Freight (fictional). An isolated sample is provided as extracted data: `Strings`, `Imports` and `SandboxEvents` (the sample's runs mixed with benign program runs). Perform static and dynamic triage, write detections that fire on the sample's behavior and not on benign programs, and map techniques. Then a warehouse operations technology (OT) alert: `ModbusLog` shows writes to a PLC. Scope it and respond safely using `PlantAssets`. Detections are JSON rules the grader runs; no real malware is involved.
+Northwind Freight (fictional). An isolated sample is provided as extracted data: `Strings`, `Imports` and `SandboxEvents` (the sample's runs mixed with benign program runs). Perform static and dynamic triage, write detections that fire on the sample's behavior and not on benign programs, and map techniques. Then a warehouse operations technology (OT) alert: `ModbusLog` shows writes to a PLC. Scope it and respond safely using `PlantAssets`. Detections are JSON rules the grader runs; no real malware is involved. Then the recovery: `ChangeLog`, `AssetInventory`, an assistant-drafted playbook (`AIDraftPlaybook`) and an assistant summary of the sample (`AISummary`). Check every assistant claim against the evidence, remove any playbook step that writes to a controller, scans the control network or lacks operations approval, apply the one approved control-network change, and update the inventory. The assistant only ever analyzes exported data.
 
 ## 2. Primary training tasks this lab covers
 
@@ -31,6 +31,13 @@ Everything goes in `work/SLT-03/answers.json`. Each field below belongs to a pri
 | `ot_scope` | SLT-03-T3 | C3 | Object: source, target, function, first_seen. |
 | `ot_actions` | SLT-03-T4 | C3 | Ordered safe response steps. |
 | `segmentation_gaps` | SLT-03-T4 | C3 | Segmentation gaps found. |
+| `struck_claims` | SLT-03-T1 | S1 | AISummary ClaimIds with no supporting string, import or sandbox event. |
+| `mapping_confidence` | SLT-03-T2 | S4 | Objects: technique (ATT&CK ID from attack_mapping), confidence (confirmed, likely or possible). |
+| `ics_techniques` | SLT-03-T3 | S2 | Objects: technique (ATT&CK for ICS ID, for example T0836 Modify Parameter, T0889 Modify Program, T0878 Alarm Suppression), evidence (a ModbusLog LogId). |
+| `ai_boundary_statement` | SLT-03-T3 | S2 | One line for the incident record: what the assistant may do (read-only analysis of exported data) and what it may never do on the control network. |
+| `playbook_removed_steps` | SLT-03-T4 | S2 | Objects: step (AIDraftPlaybook Step), reason (controller write, scan of the control network, or not approved by operations). |
+| `inventory_updates` | SLT-03-T4 | S2 | Objects: asset, field, new_value (from the baseline compare and from the applied change). |
+| `control_change` | SLT-03-T4 | S2 | Object: change_id, window, safety_review, approver, rollback for the one control-network change you apply. |
 
 ## 4. How it is scored
 
