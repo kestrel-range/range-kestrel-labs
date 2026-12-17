@@ -1,0 +1,6 @@
+Category,Meaning
+Phishing,"A message (email, chat or text) that tries to trick a person into clicking, opening or giving something away"
+Brute force,"Repeated password guesses against one or more accounts, whether or not any succeeded"
+Policy violation,A user breaks a data-handling or acceptable-use rule (for example a personal cloud upload); no attacker involved
+Public-facing exploit attempt,"An attack on an internet-facing website, application or API, blocked or not"
+Malware,"Malicious code found, blocked, started or running on a host"

@@ -22,11 +22,31 @@
      "int"
     ],
     [
-     "Description",
+     "Source",
      "string"
     ],
     [
+     "Asset",
+     "string"
+    ],
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "Description",
+     "string"
+    ]
+   ]
+  },
+  "Categories": {
+   "cols": [
+    [
      "Category",
+     "string"
+    ],
+    [
+     "Meaning",
      "string"
     ]
    ]
@@ -42,7 +62,11 @@
      "int"
     ],
     [
-     "Examples",
+     "EscalationPath",
+     "string"
+    ],
+    [
+     "WhenToUse",
      "string"
     ]
    ]
@@ -90,7 +114,8 @@
    "type": "list",
    "task": "AMB-01-T3",
    "row": "C1",
-   "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+   "help": "One record per EventQueue row: event, category (a Categories name, from the evidence), severity (High/Medium/Low, from the evidence and SeverityAndTimelines), escalation (path), t_notified (minute), summary.",
+   "per_row_of": "EventQueue"
   },
   {
    "name": "handoffs",
@@ -111,7 +136,8 @@
    "type": "list",
    "task": "AMB-01-T3",
    "row": "S3",
-   "help": "EventIds in the order you worked them."
+   "help": "Every EventId, in the order you worked them.",
+   "per_row_of": "EventQueue"
   },
   {
    "name": "handoff_notes",
@@ -500,7 +526,7 @@
      "type": "object",
      "task": "AMB-01-T3",
      "row": "S3",
-     "help": "Object: time (UTC, from the earliest sign in the logs), clock_line."
+     "help": "Object: time (UTC) = first-seen: the earliest record of this attack in any log you were given, the lure in the message trace included; not the first risky sign-in, the alert or the report; clock_line."
     },
     {
      "name": "attack_map",

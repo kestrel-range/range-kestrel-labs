@@ -15,22 +15,32 @@ Forms P and P2 show met or not met and a hint for every check, and you can submi
 
 ## Where each book exercise is practiced
 
-| Book | Exercise | In this lab |
-|---|---|---|
-| 1.1, 1.2 | Event retrieval and case documentation | form P (queries and triage records); the console steps and the Navigator layer are run in the cloud lab with your instructor |
-| 1.5 | Timed case documentation | form R1 (fresh data, no hints, under the clock) |
-| 1.3, 1.4 | Alert queue: categorize, set severity, escalate, reporting timelines | form P |
-| 1.6 | Timed mixed alert set with hand-offs | form R2 (fresh data, no hints, under the clock); its combined case (a risky sign-in after a reported message) is form P2 |
-| 1.7 | An identity compromise, end to end (Parts A and B) | form P2 |
-| Practice Final Practical | The Chapter 1 practice Final Practical | form R3 (fresh data, no hints, under the clock) |
+Chapter 1 uses three places to work. Each exercise below names the one it needs.
 
-Steps that need the live cloud lab consoles (Microsoft Sentinel, Defender and Entra screens, ATT&CK Navigator layer exports, partner work and role-play) are run with your instructor. This lab gives you the same kind of seeded data to analyze and checks your decisions.
+- **Codespaces practice lab (this repository).** Seeded data and the `kr` tool. You can use it on your own at any time.
+- **Instructor-led cloud lab.** The Harbourview lab tenant consoles (Microsoft Sentinel, Defender XDR, Entra, ticketing, ATT&CK Navigator). Your instructor opens and runs these sessions; the access checklist in the book (Exercise 1.1) and in KESTREL 00 is done before the first one.
+- **Paper.** The worked examples and printed inputs in the book, for any step that needs neither lab.
+
+| Book exercise | Where | Data you use | On your own, without the cloud lab |
+|---|---|---|---|
+| 1.1 Cloud lab orientation and SIEM event retrieval | Instructor-led cloud lab (access checklist, Sentinel, saved queries, Navigator layer) | The OPS-SRV-02 sample case in the cloud lab | Form P: `SigninLogs` for the field queries and the last-event habit; the empty-search reasons use the book's worked example |
+| 1.2 Case documentation in the operational replica | Instructor-led cloud lab | Five events in the cloud lab queue | Form P: write full case records for any five `EventQueue` rows; run the pick-up test yourself after a break (book, section 1.2) |
+| 1.3 Simulated alert queue: categorize, set severity and escalate | Codespaces practice lab, form P | `EventQueue`, `Categories`, `SeverityAndTimelines`, `HandoffCriteria` | All of it |
+| 1.4 Alert queue practice with reporting timelines | Codespaces practice lab, form P | The same tables; record `t_notified` for each event | All of it; the lure pair and the messaging-app lure are run in the cloud lab |
+| 1.5 Timed case documentation | Codespaces practice lab, form R1 (fresh data, no hints, 90 minutes) | Form R1 tables | All of it |
+| 1.6 Timed mixed alert set with hand-offs | Codespaces practice lab, form R2 (fresh data, no hints, 120 minutes) | Form R2 tables; its combined case is form P2 | All of it |
+| 1.7 An identity compromise, end to end (Parts A and B) | Codespaces practice lab, form P2 | `SigninExport`, `AuditExport`, `ConsentExport`, `MessageTrace`, `CmdbExtract`, `ChangeLog`, `AiSummary`, `TenantSettings`, `PrivilegedRoles` | All of it |
+| Practice Final Practical | Codespaces practice lab, form R3 (fresh data, no hints, 150 minutes) | Form R3 tables | All of it |
+
+Steps that need the live consoles (Sentinel, Defender and Entra screens, Navigator layer exports, partner work and role-play) are run with your instructor. If you have no cloud lab, use the "on your own" column and tell your instructor or advisor which steps you could not run.
 
 ## Form P: the Chapter 1 practice scenario
 
 ### The scenario
 
-Northwind Freight (fictional). A mixed set of 15 events arrives over 150 minutes (`EventQueue`). Triage each with a category, a severity and an escalation path, notify inside the timelines in `SeverityAndTimelines`, find the two events that meet `HandoffCriteria` and hand them to Slate, and use sign-in data (`SigninLogs`) to answer the evidence questions.
+Northwind Freight (fictional). A mixed set of 15 events arrives over 150 minutes (`EventQueue`). Each event gives you its source, the asset, the account and what the tool saw. No event comes with a category: you set it from the evidence, using the names in `Categories`. Set a severity from the evidence and the lab's escalation policy (`SeverityAndTimelines`), notify on the path it names inside its deadline, find the two events that meet `HandoffCriteria` and hand them to Slate, and use sign-in data (`SigninLogs`) to answer the evidence questions.
+
+**The lab's escalation policy.** `SeverityAndTimelines` is this lab's own escalation policy for Northwind Freight, and it is fictional. It sets the deadline by severity: High 15 minutes, Medium 60 minutes, Low 240 minutes. The matrix in Chapter 1 is a teaching example that sets deadlines by category. Every organization writes its own matrix, so always use the one for the environment you are working in: this table in this lab, your SOC's matrix on the job.
 
 ### Tasks this form covers
 
@@ -45,10 +55,10 @@ Everything goes in `work/AMB-01/answers.json`.
 
 | Field | Task | Row | What goes in it |
 |---|---|---|---|
-| `triage_records` | AMB-01-T3 | C1 | Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary. |
+| `triage_records` | AMB-01-T3 | C1 | One record per EventQueue row: event, category (a Categories name, from the evidence), severity (High/Medium/Low, from the evidence and SeverityAndTimelines), escalation (path), t_notified (minute), summary. |
 | `handoffs` | AMB-01-T4 | C2 | Objects: event, to (Slate), reason (a HandoffCriteria), t. |
 | `query_answers` | AMB-01-T2 | S1 | Object: failed_signins_for_indy_b (number), attacker_ip, success_after_failures (yes/no). |
-| `queue_order` | AMB-01-T3 | S3 | EventIds in the order you worked them. |
+| `queue_order` | AMB-01-T3 | S3 | Every EventId, in the order you worked them. |
 | `handoff_notes` | AMB-01-T4 | S5 | Hand-off note for Slate: what you know, what you did, what you need (40+ words). |
 
 ### What the checks look at
@@ -85,7 +95,7 @@ Everything goes in `work/AMB-01-P2/answers.json`. Every evidence entry is a reco
 | `claim_table` | AMB-01-T3 | S1 | Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (a record id from the data). |
 | `ci_change` | AMB-01-T3 | S2 | Object: ci_id, owner, criticality, change_check (a change id, or "no matching change"). |
 | `case_record` | AMB-01-T3 | S3 | The ten required fields: event_source, time, affected_asset, user, category, severity, escalation_path, evidence_references, actions_taken, status. |
-| `first_seen` | AMB-01-T3 | S3 | Object: time (UTC, from the earliest sign in the logs), clock_line. |
+| `first_seen` | AMB-01-T3 | S3 | Object: time (UTC) = first-seen: the earliest record of this attack in any log you were given, the lure in the message trace included; not the first risky sign-in, the alert or the report; clock_line. |
 | `attack_map` | AMB-01-T2 | S4 | Objects: finding, technique (ATT&CK ID) for the sign-in, the new method, the new device and the consent. |
 | `baseline` | AMB-01-T3 | S5 | Part B. Objects: item, status (met / not met), evidence (record id) for the three baseline items. |
 
@@ -100,6 +110,8 @@ Everything goes in `work/AMB-01-P2/answers.json`. Every evidence entry is a reco
 | S3 | Case record, first-seen and the clock line |
 | S4 | ATT&CK mapping |
 | S5 | Baseline comparison (Part B) |
+
+**First-seen in this case.** First-seen is the earliest record of this attack in any log you were given. Here that includes the message trace: if the lure that started the attack arrived before the first risky sign-in, the lure's time is first-seen. It is not the time the alert fired, the time the user reported the message, or the first risky sign-in. Write it in UTC, to the second, with the record id behind it. If a later record shows an earlier sign of the attack, correct first-seen and say which measured times change with it (time to detect and dwell time are counted from first-seen; time to contain is not).
 
 **Tips.** `python3 engine/kr.py sql "select RecordId, createdDateTime, location_countryOrRegion, deviceDetail_isManaged, mfaDetail_authMethod from SigninExport where createdDateTime >= '2026-11-18'"`. The assistant's summary contains three unsupported claims; each one is contradicted by a single record in the data. A password reset is the last containment step, not the first.
 
@@ -117,7 +129,7 @@ The answer fields are the ones in the form P table above. Start each form once; 
 
 ## How the checks work
 
-Each form has two critical rows and five scored rows, the same 95-point shape as the practice Final Practicals in the book (76 of 95 with both critical rows met). The grader holds the practice keys; they are never in this repository.
+Each form has two critical rows and five scored rows, the same 95-point shape as the practice Final Practicals in the book. The cut score is 76 of 95 with both critical rows met. Scored rows move in steps of 3, so in practice that means at least 27 of the 45 row points (77 of 95). The grader holds the practice keys; they are never in this repository.
 
 ## Working in the lab
 
@@ -126,7 +138,7 @@ python3 engine/kr.py start AMB-01 --form P     # or --form P2 for the combined c
 python3 engine/kr.py tables                 # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"          # KQL in the Kusto emulator (use the KQL workspace)
-python3 engine/kr.py check                   # preflight your answers
+python3 engine/kr.py check                   # preflight: every field, nested ones too; exits 1 until all are filled in
 python3 engine/kr.py submit --learner <LMS username>
 ```
 

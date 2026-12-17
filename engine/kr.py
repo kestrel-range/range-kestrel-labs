@@ -82,8 +82,10 @@ def cmd_tables(a):
         print(f'{t} ({n} rows): ' + ', '.join(cols))
 def cmd_sql(a):
     st = state(); con = connect(st)
-    try: cur = con.execute(a.sql); show([c[0] for c in cur.description], cur.fetchall(), a.limit)
-    except sqlite3.Error as e: print('SQL error:', e)
+    try: cur = con.execute(a.sql)
+    except sqlite3.Error as e: print('SQL error:', e, file=sys.stderr); sys.exit(1)
+    if cur.description is None: return print('(statement ran; no rows returned)')
+    show([c[0] for c in cur.description], cur.fetchall(), a.limit)
 # ---------- KQL (Kusto emulator) ----------
 def _post(path, csl, timeout=120):
     req = urllib.request.Request(KUSTO + path, data=json.dumps({'db': DB, 'csl': csl}).encode(), headers={'Content-Type': 'application/json'})
@@ -118,8 +120,9 @@ def cmd_query(a):
     csl = open(a.file).read() if a.file else a.kql
     if not csl: sys.exit('Give a KQL query or -f file.kql')
     csl = '\n'.join(l for l in csl.splitlines() if not l.strip().startswith('//'))
-    try: show(*kquery(csl), limit=a.limit)
-    except Exception as e: print('KQL error:', e)
+    try: res = kquery(csl)
+    except Exception as e: print('KQL error:', e, file=sys.stderr); sys.exit(1)
+    show(*res, limit=a.limit)
 # ---------- check / submit ----------
 def learner_text(s):
     """Terminal wording for grader statuses. The request and the saved report stay as the grader sent them."""
@@ -146,14 +149,98 @@ def learner_view(o):
     if isinstance(o, list): return [learner_view(v) for v in o]
     if isinstance(o, str): return learner_text(o)
     return o
+def _todo(v): return isinstance(v, str) and v.strip().upper().startswith('TODO')
+def _has_todo(t):
+    if isinstance(t, dict): return any(_has_todo(x) for x in t.values())
+    if isinstance(t, list): return any(_has_todo(x) for x in t)
+    return _todo(t)
+def _num(v):
+    if isinstance(v, bool): return False
+    if isinstance(v, (int, float)): return True
+    try: float(str(v).strip()); return True
+    except ValueError: return False
+def _generic(v, path, out):
+    """No template shape to compare with: flag any TODO key or value, at any depth."""
+    if isinstance(v, dict):
+        for k, x in v.items():
+            if _todo(k): out.append(('MISSING', f'{path}.{k}', 'is a TODO placeholder'))
+            else: _generic(x, f'{path}.{k}', out)
+    elif isinstance(v, list):
+        for i, x in enumerate(v): _generic(x, f'{path}[{i}]', out)
+    elif _todo(v): out.append(('MISSING', path, 'is still TODO'))
+def _walk(v, t, path, out):
+    """Compare an answer with its template, all the way down. out gets (kind, path, why); kind is MISSING or TYPE.
+    A template value of TODO must be replaced; prefilled values (settings to correct) may be changed freely."""
+    need = _has_todo(t)
+    if isinstance(t, dict) and any(_todo(k) for k in t):   # placeholder object {"TODO": "TODO"}: any filled-in object
+        if not isinstance(v, dict): return out.append(('MISSING' if v in (None, '', [], {}) else 'TYPE', path, 'should be an object'))
+        if not v or all(_todo(k) for k in v): return out.append(('MISSING', path, 'is empty or still TODO'))
+        return _generic(v, path, out)
+    if isinstance(t, dict):
+        if not isinstance(v, dict): return out.append(('MISSING' if v in (None, '', [], {}) else 'TYPE', path, 'should be an object with: ' + ', '.join(t)))
+        for k, tv in t.items():
+            if k not in v: out.append(('MISSING', f'{path}.{k}', 'is not there'))
+            else: _walk(v[k], tv, f'{path}.{k}', out)
+        for k in v:
+            if k not in t: _generic(v[k], f'{path}.{k}', out)
+        return
+    if isinstance(t, list):
+        if not isinstance(v, list): return out.append(('MISSING' if v in (None, '', {}) else 'TYPE', path, 'should be a list'))
+        if not v:
+            if need: out.append(('MISSING', path, 'is an empty list'))
+            return
+        if t:
+            for i, x in enumerate(v): _walk(x, t[0], f'{path}[{i}]', out)
+        return
+    if v is None or (isinstance(v, str) and not v.strip()):
+        if need: out.append(('MISSING', path, 'is empty'))
+        return
+    if _todo(v): return out.append(('MISSING', path, 'is still TODO'))
+    if isinstance(t, bool):
+        if not (isinstance(v, bool) or str(v).strip().lower() in ('true', 'false', 'yes', 'no')): out.append(('TYPE', path, 'should be true or false'))
+    elif isinstance(t, (int, float)):
+        if not _num(v): out.append(('TYPE', path, 'should be a number'))
+    elif isinstance(t, str):
+        if isinstance(v, dict) or isinstance(v, bool): out.append(('TYPE', path, 'should be text'))
+        elif isinstance(v, list):
+            if not v or any(isinstance(x, (dict, list)) or x is None or (isinstance(x, str) and (not x.strip() or _todo(x))) for x in v): out.append(('MISSING' if need else 'TYPE', path, 'should be text (or a list of filled-in ids)'))
+def _rows(st, table):
+    f = os.path.join(wdir(st), 'data', table + '.csv')
+    if not os.path.exists(f): return 0
+    with open(f, newline='') as fh: return max(0, sum(1 for _ in csv.reader(fh)) - 1)
+def check_answers(st, p, ans):
+    """Preflight for every field: required fields, TODO placeholders, nested objects and lists, types and record counts.
+    Returns [(field, status, [(kind, path, why), ...])]."""
+    m = meta(p, st['form']); tp = os.path.join(ROOT, 'packs', st['code'], m['template'])
+    tmpl = json.load(open(tp)) if os.path.exists(tp) else {}
+    res = []
+    for f in m['fields']:
+        name = f['name']; v = ans.get(name) if isinstance(ans, dict) else None; out = []
+        if v in (None, '', [], {}) or _todo(v): out.append(('MISSING', name, 'is empty or still TODO'))
+        elif (f['type'] == 'list' and not isinstance(v, list)) or (f['type'] == 'text' and not isinstance(v, str)) or (f['type'] == 'object' and not isinstance(v, dict)):
+            out.append(('TYPE', name, f'should be {"a list" if f["type"] == "list" else "text" if f["type"] == "text" else "an object"}'))
+        else:
+            t = tmpl.get(name, v)
+            if f['type'] == 'list' and not isinstance(t, list): t = [t]
+            _walk(v, t if t is not None else v, name, out)
+            if isinstance(v, list):
+                n = int(f.get('min_items') or 0); src = f.get('per_row_of')
+                if src: n = max(n, _rows(st, src))
+                if n and len(v) < n: out.append(('MISSING', name, f'has {len(v)} record(s); {n} are needed' + (f' (one for each row of {src})' if src else '')))
+        res.append((name, 'OK' if not out else ('MISSING' if any(k == 'MISSING' for k, _, _ in out) else 'TYPE'), out, f))
+    return res
 def cmd_check(a):
-    st = state(); p = pack(st['code']); ans = json.load(open(os.path.join(wdir(st), 'answers.json'))); bad = 0; nh = no_hints(a, st)
-    for f in meta(p, st['form'])['fields']:
-        v = ans.get(f['name'])
-        empty = v in (None, '', [], {}) or (isinstance(v, str) and v.strip().upper().startswith('TODO')) or (isinstance(v, list) and v and isinstance(v[0], dict) and any(str(x).upper().startswith('TODO') for x in v[0].values()))
-        wrongtype = not empty and ((f['type'] == 'list' and not isinstance(v, list)) or (f['type'] == 'text' and not isinstance(v, str)) or (f['type'] == 'object' and not isinstance(v, dict)))
-        print(f'  {"OK     " if not empty and not wrongtype else "MISSING" if empty else "TYPE   "} {f["name"]:24}' + ('' if nh else f' {f["help"]}')); bad += empty or wrongtype
-    print('\nReady to submit.' if not bad else f'\n{bad} field(s) need work. The grader will mark empty fields as not met.')
+    st = state(); p = pack(st['code']); nh = no_hints(a, st)
+    try: ans = json.load(open(os.path.join(wdir(st), 'answers.json')))
+    except ValueError as e: print('answers.json is not valid JSON:', e, file=sys.stderr); sys.exit(2)
+    bad = 0
+    for name, status, out, f in check_answers(st, p, ans):
+        print(f'  {status:7} {name:24}' + ('' if nh else f' {f["help"]}')); bad += status != 'OK'
+        for kind, path, why in out[:6]:
+            if path != name or why not in ('is empty or still TODO',): print(f'          {path} {why}')
+        if len(out) > 6: print(f'          ... and {len(out) - 6} more in {name}')
+    print('\nReady to submit.' if not bad else f'\n{bad} field(s) need work. The grader will mark unfinished fields as not met.')
+    if bad: sys.exit(1)
 def prior_receipts(course, form, learner):
     out = []
     d = os.path.join(ROOT, 'results')

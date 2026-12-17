@@ -1,4 +1,4 @@
-Severity,NotifyWithinMinutes,Examples
-High,15,Confirmed malware execution; successful exploit
-Medium,60,Suspicious but unconfirmed
-Low,240,"Policy violation, blocked attempts"
+Severity,NotifyWithinMinutes,EscalationPath,WhenToUse
+High,15,Shift lead now; hand off to Slate if a HandoffCriteria line is met,"Confirmed harm: malware ran, or an exploit against a public-facing system succeeded"
+Medium,60,Shift lead,"Suspicious but not confirmed: a click with no confirmed harm, an execution that was stopped, repeated guessing with signs it got close, a possible exposure of sensitive data, an attack whose outcome is unknown"
+Low,240,Ticket to the queue owner,Blocked or failed attempts with no success; policy violations with no sensitive data; reported mail that nobody clicked
