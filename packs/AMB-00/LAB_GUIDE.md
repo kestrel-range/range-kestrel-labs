@@ -56,6 +56,18 @@ Everything goes in `work/AMB-00/answers.json`.
 
 Each form has two critical rows and five scored rows, the same 95-point shape as the practice Final Practicals in the book (76 of 95 with both critical rows met). The grader holds the practice keys; they are never in this repository.
 
+**S5 is scored by your instructor.** S5 (9 points) is the orientation interview. Until your instructor scores it, your report shows your auto-checked points out of 86. Both critical rows met and 76 or more shows **GO (provisional)**. 67 to 75 shows **PENDING EVALUATOR**, because S5 can still bring you to 76. Below 67 is **NO GO**.
+
+## Your first five minutes
+
+New to a terminal? Do this once before the drill. Nothing here is scored.
+
+1. In the terminal, run `python3 engine/kr.py selftest`. Every line should say OK. If one says PROBLEM, send the output to your instructor.
+2. Run `python3 engine/kr.py start AMB-00 --form P`, then `python3 engine/kr.py tables` to see the tables and their columns.
+3. Look at a few rows: `python3 engine/kr.py sql "select * from ShiftHandover limit 3"`. The text in quotes is SQL; change the table name or the number to see more.
+4. Open `work/AMB-00/answers.json` in the editor. Set `minutes_spent` to a number, such as 12 (no quotes), and save. Run `python3 engine/kr.py check`: the `minutes_spent` line now shows OK. Text answers go in double quotes, lists in square brackets.
+5. When you submit, your report lands in `results/`. Find it in the file list on the left.
+
 ## Working in the lab
 
 ```bash
@@ -68,6 +80,6 @@ python3 engine/kr.py submit --learner <LMS username>
 
 ## Submit and attach to the LMS
 
-`submit` saves `results/AMB-00-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-00 Practice Final Practical** assignment in the LMS (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/AMB-00-<form>_score_report.md` and `.json`. Download both score report files (.md and .json) and upload them to the **AMB-00 Practice Final Practical** assignment in the LMS (ungraded) only if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

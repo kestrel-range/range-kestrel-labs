@@ -11,7 +11,7 @@ This lab is **practice**. It has two practice forms, plus three rehearsal sets (
 
 Form P2 is one realistic case, not a set of separate drills: it brings this chapter's skills together with what you learned in Chapter 1K (the offense coming at you, the frameworks and the clocks). Some cases include a summary written by the lab assistant, a tool built on AI, which federal documents now call Super Intelligence (SI). Treat the summary as a set of claims to check against the data, never as evidence.
 
-Forms P and P2 show met or not met and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below). Practice results help you and your instructor see what to work on next. The graded Final Practicals are part of the Amber Final Evaluation (Chapter 8): they are sat in person, in a separate lab, on a new scenario. Nothing in this repository is graded.
+Forms P and P2 show met or not met and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below). Practice results help you and your instructor see what to work on next. The graded Final Practicals are part of the Amber Final Evaluation (Chapter 8): they are taken in person, in a separate lab, on a new scenario. Nothing in this repository is graded.
 
 ## Where each book exercise is practiced
 
@@ -129,6 +129,6 @@ python3 engine/kr.py submit --learner <LMS username>
 
 ## Submit and attach to the LMS
 
-`submit` saves `results/AMB-06-<form>_score_report.md` and `.json`. Download both and upload them to the **AMB-06 Practice Final Practical** assignment in the LMS (ungraded) if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/AMB-06-<form>_score_report.md` and `.json`. Download both score report files (.md and .json) and upload them to the **AMB-06 Practice Final Practical** assignment in the LMS (ungraded) only if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.

@@ -10,6 +10,7 @@
                                        Every lab here is practice only. The graded Final Practicals are part of each track's
                                        Final Evaluation, which staff run in person, not this repository.
   kr tables                            tables in your lab data
+  kr selftest                          check the lab tools on this workspace with built-in data (no course data)
   kr sql "select ..."                  quick SQL over the lab tables (SQLite; works everywhere)
   kr query "<KQL>" | -f file.kql       KQL in the Kusto emulator (Sentinel-style; needs the KQL workspace)
   kr check [--no-hints]                preflight: is every answer field filled in and well formed? (--no-hints: status only)
@@ -60,14 +61,25 @@ def cmd_start(a):
         except SystemExit as e: print('  (KQL emulator not ready:', e, ')  You can still use: kr sql')
     if nh: print('\nNo hints: Final Practical conditions. Work on your own and keep your own time. check shows only what is missing; submit shows met or not met per check, with no feedback and no hints.')
 # ---------- SQL (SQLite) ----------
+SQL_TYPES = {'int': 'INTEGER', 'long': 'INTEGER', 'real': 'REAL', 'double': 'REAL', 'decimal': 'REAL', 'bool': 'INTEGER', 'datetime': 'TEXT', 'string': 'TEXT'}
+def table_specs(code, form):
+    # Column types from pack.json (and the form's own tables, where a form has them), so numbers compare and sort as numbers.
+    p = pack(code); spec = dict(p.get('tables') or {})
+    spec.update(((p.get('form_meta') or {}).get(form) or {}).get('tables') or {})
+    return spec
+def load_csv(con, t, path, spec):
+    types = {c: SQL_TYPES.get(ty, 'TEXT') for c, ty in (spec.get(t) or {}).get('cols', [])}
+    with open(path, newline='') as fh:
+        rd = csv.reader(fh); cols = next(rd)
+        ty = [types.get(c, 'TEXT') for c in cols]
+        con.execute(f'create table "{t}" (' + ','.join(f'"{c}" {ty[i]}' for i, c in enumerate(cols)) + ')')
+        rows = ([None if (v == '' and ty[i] != 'TEXT') else v for i, v in enumerate(r)] for r in rd)
+        con.executemany(f'insert into "{t}" values (' + ','.join('?' * len(cols)) + ')', rows)
 def connect(st):
     con = sqlite3.connect(':memory:')
+    spec = table_specs(st['code'], st.get('form', 'P'))
     for f in sorted(glob.glob(os.path.join(wdir(st), 'data', '*.csv'))):
-        t = os.path.basename(f)[:-4]
-        with open(f, newline='') as fh:
-            rd = csv.reader(fh); cols = next(rd)
-            con.execute(f'create table "{t}" (' + ','.join(f'"{c}"' for c in cols) + ')')
-            con.executemany(f'insert into "{t}" values (' + ','.join('?' * len(cols)) + ')', rd)
+        load_csv(con, os.path.basename(f)[:-4], f, spec)
     return con
 def show(cols, rows, limit=60):
     if not cols: return print('(no rows)')
@@ -86,6 +98,37 @@ def cmd_sql(a):
     except sqlite3.Error as e: print('SQL error:', e, file=sys.stderr); sys.exit(1)
     if cur.description is None: return print('(statement ran; no rows returned)')
     show([c[0] for c in cur.description], cur.fetchall(), a.limit)
+# ---------- selftest (built-in validation data; no course data, no answers) ----------
+SELFTEST_COLS = [('EventId', 'string'), ('MinuteFromStart', 'int'), ('Score', 'real'), ('TimeGenerated', 'datetime')]
+SELFTEST_ROWS = [['T-01', '4', '1.5', '2026-01-05T08:04:00Z'], ['T-02', '11', '2.5', '2026-01-05T08:11:00Z'], ['T-03', '23', '0.5', '2026-01-05T08:23:00Z'],
+                 ['T-04', '105', '3.0', '2026-01-05T09:45:00Z'], ['T-05', '31', '', '2026-01-05T08:31:00Z'], ['T-06', '9', '1.0', '2026-01-05T08:09:00Z']]
+def cmd_selftest(a):
+    import tempfile
+    probs = []
+    def say(ok, what):
+        print(('  OK      ' if ok else '  PROBLEM ') + what)
+        if not ok: probs.append(what)
+    print('KESTREL lab selftest (built-in validation data, not course data)')
+    say(sys.version_info >= (3, 8), f'Python {sys.version.split()[0]} (needs 3.8 or later)')
+    d = tempfile.mkdtemp(); p = os.path.join(d, 'SelftestEvents.csv')
+    with open(p, 'w', newline='') as fh: w = csv.writer(fh); w.writerow([c for c, _ in SELFTEST_COLS]); w.writerows(SELFTEST_ROWS)
+    con = sqlite3.connect(':memory:'); load_csv(con, 'SelftestEvents', p, {'SelftestEvents': {'cols': SELFTEST_COLS}}); shutil.rmtree(d, ignore_errors=True)
+    one = lambda q: con.execute(q).fetchone()[0]
+    say(one('select count(*) from SelftestEvents') == 6, 'kr sql loads data: 6 rows in SelftestEvents')
+    say(one('select typeof(MinuteFromStart) from SelftestEvents limit 1') == 'integer', 'whole-number columns load as numbers')
+    say(one('select count(*) from SelftestEvents where MinuteFromStart <= 30') == 4, 'number filter: 4 rows with MinuteFromStart <= 30')
+    say(one('select EventId from SelftestEvents order by MinuteFromStart limit 1') == 'T-01', 'number sort: T-01 first')
+    say(one('select count(*) from SelftestEvents where Score is null') == 1, 'an empty number cell loads as empty (NULL), not 0')
+    say(abs(one('select sum(Score) from SelftestEvents') - 8.5) < 1e-9, 'decimal column adds up: 8.5')
+    try:
+        _post('/v1/rest/mgmt', '.show version', timeout=3); print('  OK      KQL emulator answers on ' + KUSTO)
+    except BaseException:
+        print('  NOTE    KQL emulator not answering on ' + KUSTO + '. In the kql workspace it needs a minute after start; kr sql works meanwhile.')
+    if os.path.exists(STATE):
+        st = state(); n = len(glob.glob(os.path.join(wdir(st), 'data', '*.csv')))
+        say(n > 0, f'your current lab ({st["code"]} form {st.get("form", "P")}) has {n} data table(s) in work/')
+    if probs: print(f'\n{len(probs)} problem(s). Copy this output and send it to your instructor or the LMS help page.'); sys.exit(1)
+    print('\nAll checks OK. The lab tools work on this workspace.')
 # ---------- KQL (Kusto emulator) ----------
 def _post(path, csl, timeout=120):
     req = urllib.request.Request(KUSTO + path, data=json.dumps({'db': DB, 'csl': csl}).encode(), headers={'Content-Type': 'application/json'})
@@ -274,12 +317,13 @@ def cmd_submit(a):
         hist = os.path.join(ROOT, 'results', f'{c}-{st["form"]}_{a.learner}_attempt{rep["attempt"]}_score_report')
         json.dump(rep, open(hist + '.json', 'w'), indent=1); open(hist + '.md', 'w').write(rep.get('report_markdown') or '')
     md = rep.get('report_markdown') or ''
-    print(learner_text(md) if md else json.dumps(learner_view(rep), indent=1)); print('Saved', os.path.relpath(base, ROOT) + '.md/.json. Download the .md and .json and upload them to the LMS assignment.')
+    print(learner_text(md) if md else json.dumps(learner_view(rep), indent=1)); print('Saved', os.path.relpath(base, ROOT) + '.md/.json. Download both files (.md and .json) and upload them to the LMS practice assignment only if your instructor asks for them.')
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='cmd', required=True)
     s.add_parser('list').set_defaults(f=cmd_list)
     x = s.add_parser('start'); x.add_argument('code'); x.add_argument('--form', default='P'); x.add_argument('--reset', action='store_true'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_start)
     s.add_parser('tables').set_defaults(f=cmd_tables)
+    s.add_parser('selftest').set_defaults(f=cmd_selftest)
     x = s.add_parser('sql'); x.add_argument('sql'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_sql)
     x = s.add_parser('query'); x.add_argument('kql', nargs='?'); x.add_argument('-f', '--file'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_query)
     x = s.add_parser('check'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_check)

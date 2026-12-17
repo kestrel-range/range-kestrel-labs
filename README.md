@@ -36,11 +36,22 @@ Starting a kql workspace accepts the license of the Microsoft Kusto emulator con
 
 The grader is on a free plan and sleeps after about 15 minutes idle. The first submit can take a minute; wait and try again if it does not answer at once.
 
+## If something doesn't work
+
+Run `python3 engine/kr.py selftest` first. It checks the lab tools with built-in data that belongs to no course, so it never shows an answer.
+
+| What you see | What to do |
+|---|---|
+| KQL emulator not ready (the Kusto emulator is not answering) | It needs about a minute after the workspace starts. Run the start command again. Meanwhile `kr sql` works on the same data. |
+| SQL error: ... | The command stops with an error status. Check the table and column names with `kr tables`, then run it again. |
+| Counts or sorting look wrong | Run `kr selftest`. If it reports a problem, copy its output and send it to your instructor or the LMS help page. |
+| submit takes a long time | The grader sleeps when idle. Wait a minute and run submit again. |
+
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `engine/kr.py` | Learner tool: start, tables, sql, query (KQL), check, submit |
+| `engine/kr.py` | Learner tool: start, tables, sql, query (KQL), check, submit, selftest |
 | `packs/<CODE>/` | Lab guide, answers template(s), `pack.json`, `data/P` (and `data/P2`, `data/R1` to `data/R3` where the pack has them), LMS link snippet |
 | `.devcontainer/` | Default 2-core `devcontainer.json`, plus `kql` and `light` definitions |
 | `lms/links.csv` | Lab link per course for the LMS link-out items |

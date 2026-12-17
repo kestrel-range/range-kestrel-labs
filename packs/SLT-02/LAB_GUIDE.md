@@ -72,6 +72,6 @@ python3 engine/kr.py submit --learner <LMS username>
 
 ## 7. Submit and attach to the LMS
 
-`submit` saves `results/SLT-02-<form>_score_report.md` and `.json`. Download both and upload them to the **SLT-02 Practice Final Practical** assignment in the LMS if your instructor asks for it. The grader is on a free service that sleeps when idle: the first submit can take a minute.
+`submit` saves `results/SLT-02-<form>_score_report.md` and `.json`. Download both score report files (.md and .json) and upload them to the **SLT-02 Practice Final Practical** assignment in the LMS only if your instructor asks for them. The grader is on a free service that sleeps when idle: the first submit can take a minute.
 
 When you finish, stop the workspace (Codespaces menu, Stop Current Codespace) so it does not use your free hours.
