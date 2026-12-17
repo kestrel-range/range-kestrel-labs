@@ -18,7 +18,7 @@ Northwind Freight (fictional). You start the shift with an alert queue (`AlertQu
 
 ## 2. Primary training tasks this lab covers
 
-- **SLT-01-T1**: Complete Work Style Profile and Right Seat review
+- **SLT-01-T1**: Review your Work Style Profile and Right Seat results from KESTREL 00 with an instructor
 - **SLT-01-T2**: Perform front-line tasks to the triage standard
 - **SLT-01-T3**: Coordinate Slate support from a front-line hand-off
 
