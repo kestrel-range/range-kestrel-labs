@@ -1,0 +1,45 @@
+{
+ "malicious_ips": [
+  "TODO"
+ ],
+ "beacon_hosts": [
+  "TODO"
+ ],
+ "beacon_interval_seconds": "TODO",
+ "dns_findings": {
+  "domain": "TODO",
+  "host": "TODO",
+  "technique": "TODO"
+ },
+ "persistence": [
+  {
+   "host": "TODO",
+   "technique": "TODO",
+   "artifact": "TODO"
+  }
+ ],
+ "lateral_movement": [
+  {
+   "source": "TODO",
+   "destination": "TODO",
+   "technique": "TODO",
+   "account": "TODO"
+  }
+ ],
+ "correlation": [
+  {
+   "host": "TODO",
+   "network_evidence": "TODO",
+   "endpoint_evidence": "TODO",
+   "conclusion": "TODO"
+  }
+ ],
+ "leads": [
+  {
+   "technique": "TODO",
+   "table": "TODO",
+   "logic": "TODO",
+   "expected_false_positives": "TODO"
+  }
+ ]
+}

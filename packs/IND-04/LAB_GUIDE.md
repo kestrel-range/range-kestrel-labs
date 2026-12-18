@@ -2,7 +2,13 @@
 
 KESTREL program, Volume 3 (Indigo). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start IND-04 --form P`.
+This lab is **practice**. It has one practice form, P, plus three rehearsal sets (R1, R2 and R3, below):
+
+| Form | What it is | Start it with | Your answers file |
+|---|---|---|---|
+| P | The chapter practice scenario | `python3 engine/kr.py start IND-04 --form P` | `work/IND-04/answers.json` |
+
+Form P shows met or not met and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below).
 
 The graded Final Practicals are part of the Indigo Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -52,15 +58,27 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-04-T2-P2** (180 min): Repeatability drill: hand off a hunt notebook
 - **IND-04-T1-P2** (180 min): Build a ranked hunt backlog from an intelligence and exposure package
 - **IND-04-T2-P3** (180 min): Scope planted activity and hand over a repeatable notebook
-- **IND-04-P1** (180 min): Integrated scenario with Amber and Slate tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-04-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-04-P2** (180 min): Timed rehearsal 1: Hypothesis Studio
 - **IND-04-P3** (180 min): Coached clinic lab: fix your open defects
 - **IND-04-P4** (180 min): Timed rehearsal 2: Hypothesis Studio
 
+## Forms R1, R2 and R3: rehearsals and the practice Final Practical
+
+These three forms are the same kind of case as form P, on data you have not seen: different hosts, accounts, addresses and answers. Use them under Final Practical conditions: on your own, within the time in the book, with no hints. The tool runs them with no hints: `check` shows only which fields are missing, and `submit` shows met or not met for each check, with no feedback text and no hints. The score report still shows the points for each row.
+
+| Form | Use it for | Start it with | Your answers file |
+|---|---|---|---|
+| R1 | Rehearsal 1 | `python3 engine/kr.py start IND-04 --form R1` | `work/IND-04-R1/answers.json` |
+| R2 | Rehearsal 2 | `python3 engine/kr.py start IND-04 --form R2` | `work/IND-04-R2/answers.json` |
+| R3 | Practice Final Practical | `python3 engine/kr.py start IND-04 --form R3` | `work/IND-04-R3/answers.json` |
+
+The answer fields are the ones in the form P table above. Start each form once; `--reset` gives you a clean answers file if you need to begin again.
+
 ## 6. Working in the lab
 
 ```bash
-python3 engine/kr.py start IND-04 --form P   # set up data and an answers file
+python3 engine/kr.py start IND-04 --form P   # set up data and an answers file (or --form R1, R2 or R3)
 python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"                 # KQL in the Kusto emulator (open the KQL workspace)

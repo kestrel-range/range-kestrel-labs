@@ -3,7 +3,10 @@
  "title": "Indigo 05: Trace Analysis",
  "engine": "kusto",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -195,5 +198,562 @@
    "id": "IND-05-T2",
    "name": "Analyze endpoint telemetry for persistence and lateral movement"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "NetFlow": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "SrcHost",
+       "string"
+      ],
+      [
+       "DstIP",
+       "string"
+      ],
+      [
+       "DstPort",
+       "int"
+      ],
+      [
+       "Bytes",
+       "int"
+      ],
+      [
+       "Proto",
+       "string"
+      ]
+     ]
+    },
+    "DnsEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Client",
+       "string"
+      ],
+      [
+       "QueryName",
+       "string"
+      ],
+      [
+       "QueryType",
+       "string"
+      ]
+     ]
+    },
+    "DeviceRegistryEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "RegistryKey",
+       "string"
+      ],
+      [
+       "ValueName",
+       "string"
+      ],
+      [
+       "ValueData",
+       "string"
+      ],
+      [
+       "InitiatingProcess",
+       "string"
+      ]
+     ]
+    },
+    "DeviceLogonEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "RemoteDeviceName",
+       "string"
+      ],
+      [
+       "LogonType",
+       "string"
+      ],
+      [
+       "Protocol",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "malicious_ips",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Destination IPs of the malicious communication."
+    },
+    {
+     "name": "beacon_hosts",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Hosts that talk to it."
+    },
+    {
+     "name": "beacon_interval_seconds",
+     "type": "text",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Typical seconds between connections (number)."
+    },
+    {
+     "name": "dns_findings",
+     "type": "object",
+     "task": "IND-05-T1",
+     "row": "S1",
+     "help": "Object: domain, host, technique (ATT&CK ID) for the DNS abuse."
+    },
+    {
+     "name": "persistence",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: host, technique (ATT&CK ID), artifact."
+    },
+    {
+     "name": "lateral_movement",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: source, destination, technique (ATT&CK ID), account."
+    },
+    {
+     "name": "correlation",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S3",
+     "help": "Objects: host, network_evidence, endpoint_evidence, conclusion; tie network and endpoint data together."
+    },
+    {
+     "name": "leads",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S4",
+     "help": "Detections or hunt leads: objects technique, table, logic, expected_false_positives."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "NetFlow": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "SrcHost",
+       "string"
+      ],
+      [
+       "DstIP",
+       "string"
+      ],
+      [
+       "DstPort",
+       "int"
+      ],
+      [
+       "Bytes",
+       "int"
+      ],
+      [
+       "Proto",
+       "string"
+      ]
+     ]
+    },
+    "DnsEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Client",
+       "string"
+      ],
+      [
+       "QueryName",
+       "string"
+      ],
+      [
+       "QueryType",
+       "string"
+      ]
+     ]
+    },
+    "DeviceRegistryEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "RegistryKey",
+       "string"
+      ],
+      [
+       "ValueName",
+       "string"
+      ],
+      [
+       "ValueData",
+       "string"
+      ],
+      [
+       "InitiatingProcess",
+       "string"
+      ]
+     ]
+    },
+    "DeviceLogonEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "RemoteDeviceName",
+       "string"
+      ],
+      [
+       "LogonType",
+       "string"
+      ],
+      [
+       "Protocol",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "malicious_ips",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Destination IPs of the malicious communication."
+    },
+    {
+     "name": "beacon_hosts",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Hosts that talk to it."
+    },
+    {
+     "name": "beacon_interval_seconds",
+     "type": "text",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Typical seconds between connections (number)."
+    },
+    {
+     "name": "dns_findings",
+     "type": "object",
+     "task": "IND-05-T1",
+     "row": "S1",
+     "help": "Object: domain, host, technique (ATT&CK ID) for the DNS abuse."
+    },
+    {
+     "name": "persistence",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: host, technique (ATT&CK ID), artifact."
+    },
+    {
+     "name": "lateral_movement",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: source, destination, technique (ATT&CK ID), account."
+    },
+    {
+     "name": "correlation",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S3",
+     "help": "Objects: host, network_evidence, endpoint_evidence, conclusion; tie network and endpoint data together."
+    },
+    {
+     "name": "leads",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S4",
+     "help": "Detections or hunt leads: objects technique, table, logic, expected_false_positives."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "NetFlow": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "SrcHost",
+       "string"
+      ],
+      [
+       "DstIP",
+       "string"
+      ],
+      [
+       "DstPort",
+       "int"
+      ],
+      [
+       "Bytes",
+       "int"
+      ],
+      [
+       "Proto",
+       "string"
+      ]
+     ]
+    },
+    "DnsEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "Client",
+       "string"
+      ],
+      [
+       "QueryName",
+       "string"
+      ],
+      [
+       "QueryType",
+       "string"
+      ]
+     ]
+    },
+    "DeviceRegistryEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "RegistryKey",
+       "string"
+      ],
+      [
+       "ValueName",
+       "string"
+      ],
+      [
+       "ValueData",
+       "string"
+      ],
+      [
+       "InitiatingProcess",
+       "string"
+      ]
+     ]
+    },
+    "DeviceLogonEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "RemoteDeviceName",
+       "string"
+      ],
+      [
+       "LogonType",
+       "string"
+      ],
+      [
+       "Protocol",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "malicious_ips",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Destination IPs of the malicious communication."
+    },
+    {
+     "name": "beacon_hosts",
+     "type": "list",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Hosts that talk to it."
+    },
+    {
+     "name": "beacon_interval_seconds",
+     "type": "text",
+     "task": "IND-05-T1",
+     "row": "C1",
+     "help": "Typical seconds between connections (number)."
+    },
+    {
+     "name": "dns_findings",
+     "type": "object",
+     "task": "IND-05-T1",
+     "row": "S1",
+     "help": "Object: domain, host, technique (ATT&CK ID) for the DNS abuse."
+    },
+    {
+     "name": "persistence",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: host, technique (ATT&CK ID), artifact."
+    },
+    {
+     "name": "lateral_movement",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "C2",
+     "help": "Objects: source, destination, technique (ATT&CK ID), account."
+    },
+    {
+     "name": "correlation",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S3",
+     "help": "Objects: host, network_evidence, endpoint_evidence, conclusion; tie network and endpoint data together."
+    },
+    {
+     "name": "leads",
+     "type": "list",
+     "task": "IND-05-T2",
+     "row": "S4",
+     "help": "Detections or hunt leads: objects technique, table, logic, expected_false_positives."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

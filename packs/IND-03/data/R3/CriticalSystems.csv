@@ -1,0 +1,9 @@
+System,Function,OutageCostPerHour
+DISPATCH-01,Truck scheduling engine,40000
+DISPATCH-02,Route optimizer,22000
+FS-01,Shared exports file server,6000
+MAIL-GW,Email gateway,9000
+VPN-EDGE,Remote access gateway,15000
+HR-APP,Payroll web app,3000
+WH-SCAN,Warehouse scanners backend,12000
+WS-POOL,Dispatcher workstations,8000

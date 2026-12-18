@@ -1,0 +1,6 @@
+IncidentId,Headline,SuggestedOwnerTeam,Category,BusinessImpact1to10
+INC-D,New internet-facing service found: an unreviewed test portal,,exposure,5
+INC-B,Lateral movement from a workstation toward the scheduling server,,server,10
+INC-E,Cloud access key used from a new country by a build service account,,cloud,9
+INC-A,Credential theft: 14 users clicked a phishing link and 3 entered passwords,,identity,8
+INC-C,EDR sensor degraded on 6 dispatcher workstations,,sensor,6

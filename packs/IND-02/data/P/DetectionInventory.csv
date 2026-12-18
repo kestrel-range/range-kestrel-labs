@@ -4,4 +4,4 @@ T1059.001,PowerShell,"Analytics rule ""Encoded PowerShell""",Tested November 1: 
 T1003.001,LSASS Memory,none,n/a,DeviceProcessEvents,yes
 T1547.001,Registry Run Keys / Startup Folder,none,n/a,DeviceRegistryEvents,yes
 T1078,Valid Accounts,"Analytics rule ""Sign-in from new country""",Never tested. Multi-factor is required for interactive users; a canary account is in place,SigninLogs,yes
-T1021.002,SMB/Windows Admin Shares,none,n/a,Share-access events are not collected on the dispatch servers (telemetry ticket open with Amber),yes
+T1021.002,SMB/Windows Admin Shares,none,n/a,Share-access events are not collected on the dispatch servers (telemetry ticket open with the front-line sensor team),yes

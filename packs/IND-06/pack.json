@@ -3,7 +3,10 @@
  "title": "Indigo 06: Data Pipelines",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -76,5 +79,205 @@
    "id": "IND-06-T2",
    "name": "Analyze security data and report findings"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "RawFirewall": {
+     "cols": [
+      [
+       "Line",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "normalized_rows",
+     "type": "list",
+     "task": "IND-06-T1",
+     "row": "C1",
+     "help": "Your pipeline output: every valid, de-duplicated event as [timestamp ISO-8601 Z, src, dst, dst_port, ALLOW|DENY]."
+    },
+    {
+     "name": "validation",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S2",
+     "help": "Object: rows_in, rows_out, duplicates_removed, rejected (counts from your pipeline)."
+    },
+    {
+     "name": "pipeline_design",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S1",
+     "help": "Object: stages (list), idempotent (yes/no), failure_handling (text)."
+    },
+    {
+     "name": "top_rdp_deny_sources",
+     "type": "list",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "The three source IPs with most DENY events to port 3389, most first."
+    },
+    {
+     "name": "deny_percent",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "Percent of normalized events that are DENY, one decimal."
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S3",
+     "help": "How you got the answers: steps, filters, handling of duplicates (30+ words)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S4",
+     "help": "Findings for the SOC: what the data says, limits, next step (60+ words)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "RawFirewall": {
+     "cols": [
+      [
+       "Line",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "normalized_rows",
+     "type": "list",
+     "task": "IND-06-T1",
+     "row": "C1",
+     "help": "Your pipeline output: every valid, de-duplicated event as [timestamp ISO-8601 Z, src, dst, dst_port, ALLOW|DENY]."
+    },
+    {
+     "name": "validation",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S2",
+     "help": "Object: rows_in, rows_out, duplicates_removed, rejected (counts from your pipeline)."
+    },
+    {
+     "name": "pipeline_design",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S1",
+     "help": "Object: stages (list), idempotent (yes/no), failure_handling (text)."
+    },
+    {
+     "name": "top_rdp_deny_sources",
+     "type": "list",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "The three source IPs with most DENY events to port 3389, most first."
+    },
+    {
+     "name": "deny_percent",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "Percent of normalized events that are DENY, one decimal."
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S3",
+     "help": "How you got the answers: steps, filters, handling of duplicates (30+ words)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S4",
+     "help": "Findings for the SOC: what the data says, limits, next step (60+ words)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "RawFirewall": {
+     "cols": [
+      [
+       "Line",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "normalized_rows",
+     "type": "list",
+     "task": "IND-06-T1",
+     "row": "C1",
+     "help": "Your pipeline output: every valid, de-duplicated event as [timestamp ISO-8601 Z, src, dst, dst_port, ALLOW|DENY]."
+    },
+    {
+     "name": "validation",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S2",
+     "help": "Object: rows_in, rows_out, duplicates_removed, rejected (counts from your pipeline)."
+    },
+    {
+     "name": "pipeline_design",
+     "type": "object",
+     "task": "IND-06-T1",
+     "row": "S1",
+     "help": "Object: stages (list), idempotent (yes/no), failure_handling (text)."
+    },
+    {
+     "name": "top_rdp_deny_sources",
+     "type": "list",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "The three source IPs with most DENY events to port 3389, most first."
+    },
+    {
+     "name": "deny_percent",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "C2",
+     "help": "Percent of normalized events that are DENY, one decimal."
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S3",
+     "help": "How you got the answers: steps, filters, handling of duplicates (30+ words)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-06-T2",
+     "row": "S4",
+     "help": "Findings for the SOC: what the data says, limits, next step (60+ words)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

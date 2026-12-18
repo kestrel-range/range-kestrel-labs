@@ -1,0 +1,11 @@
+WorkProductId,Observation
+WP-D1,Severity field is blank.
+WP-D2,All required fields present and evidence referenced.
+WP-B1,No evidence reference recorded.
+WP-B2,Containment record names a host that is not in the incident scope.
+WP-E1,All required fields present and evidence referenced.
+WP-E2,All required fields present and evidence referenced.
+WP-A1,Severity field is blank.
+WP-A2,All required fields present and evidence referenced.
+WP-C1,All required fields present and evidence referenced.
+WP-C2,All required fields present and evidence referenced.

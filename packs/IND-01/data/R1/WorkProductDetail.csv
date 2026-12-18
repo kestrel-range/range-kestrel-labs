@@ -1,0 +1,11 @@
+WorkProductId,Observation
+WP-E1,Containment record names a host that is not in the incident scope.
+WP-E2,Containment record names a host that is not in the incident scope.
+WP-A1,No evidence reference recorded.
+WP-A2,All required fields present and evidence referenced.
+WP-B1,Action time is before the case was opened.
+WP-B2,Severity field is blank.
+WP-C1,All required fields present and evidence referenced.
+WP-C2,All required fields present and evidence referenced.
+WP-D1,All required fields present and evidence referenced.
+WP-D2,All required fields present and evidence referenced.

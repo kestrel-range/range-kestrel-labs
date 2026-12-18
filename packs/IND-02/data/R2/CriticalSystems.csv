@@ -1,0 +1,25 @@
+Host,Role,BusinessImpact
+DISPATCH-01,Dispatch scheduling server,"A dispatch outage stops every truck; about $40,000 an hour (fictional)"
+DISPATCH-02,Dispatch scheduling server,"A dispatch outage stops every truck; about $40,000 an hour (fictional)"
+DISPATCH-03,Dispatch scheduling server,"A dispatch outage stops every truck; about $40,000 an hour (fictional)"
+DISPATCH-04,Dispatch scheduling server,"A dispatch outage stops every truck; about $40,000 an hour (fictional)"
+WS-01,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-02,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-03,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-04,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-05,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-06,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-07,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-08,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-09,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-10,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-11,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-12,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-13,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-14,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-15,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-16,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-17,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-18,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-19,Dispatcher workstation,Used by dispatchers; initial access often starts here
+WS-20,Dispatcher workstation,Used by dispatchers; initial access often starts here

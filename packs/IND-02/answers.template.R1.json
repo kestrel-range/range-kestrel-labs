@@ -1,0 +1,46 @@
+{
+ "gaps": [
+  {
+   "rank": 1,
+   "technique": "TODO",
+   "critical_systems": "TODO",
+   "rationale": "TODO"
+  }
+ ],
+ "top3": [
+  "TODO"
+ ],
+ "detections": [
+  {
+   "id": "DET-1",
+   "technique": "TODO",
+   "table": "TODO",
+   "logic": "TODO",
+   "test_cases": "TODO",
+   "threshold": 7,
+   "tuning": "TODO",
+   "where": [
+    {
+     "field": "CommandLine",
+     "op": "contains",
+     "value": "TODO"
+    }
+   ]
+  }
+ ],
+ "test_results": [
+  {
+   "technique": "TODO",
+   "planted_hit": 0,
+   "planted_total": 0,
+   "baseline_alerts": 0,
+   "threshold": 7,
+   "commands": "TODO"
+  }
+ ],
+ "review": {
+  "commits": 0,
+  "reviewer": "TODO",
+  "notes": "TODO"
+ }
+}

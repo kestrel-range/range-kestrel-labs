@@ -1,0 +1,25 @@
+{
+ "entries": [
+  {
+   "task": "LDR-1",
+   "situation": "TODO",
+   "action": "TODO",
+   "outcome": "TODO",
+   "evidence_id": "TODO"
+  }
+ ],
+ "evidence_register": [
+  {
+   "record_id": "TODO",
+   "sha256_first16": "TODO",
+   "date": "TODO"
+  }
+ ],
+ "development_plan": {
+  "person_role": "TODO",
+  "strength": "TODO",
+  "gap": "TODO",
+  "action": "TODO",
+  "review_date": "TODO"
+ }
+}

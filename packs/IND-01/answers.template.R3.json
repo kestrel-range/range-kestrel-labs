@@ -1,0 +1,25 @@
+{
+ "priority_order": [
+  "TODO"
+ ],
+ "tasking_log": [
+  {
+   "incident": "TODO",
+   "team": "TODO",
+   "priority": 1,
+   "t": 0,
+   "instruction": "TODO"
+  }
+ ],
+ "work_product_defects": [
+  "TODO"
+ ],
+ "cop": {
+  "t": 0,
+  "summary": "TODO"
+ },
+ "brief": "TODO",
+ "threat_context": [
+  "TODO"
+ ]
+}

@@ -1,0 +1,7 @@
+IntelId,Adversary,Technique,TechniqueName,TargetSystem,Confidence,Source
+INTEL-1,Ember Shrike,T1219,Remote Access Software,MAIL-GW,low,Vendor advisory
+INTEL-2,Salt Marten,T1003.001,LSASS Memory,DISPATCH-01,low,Peer freight ISAC member report
+INTEL-3,Pale Osprey,T1021.001,Remote Desktop Protocol,DISPATCH-02,low,Industry partner bulletin
+INTEL-4,Grey Heron,T1567,Exfiltration Over Web Service,DISPATCH-02,high,Peer freight ISAC member report
+INTEL-5,Iron Wren,T1078,Valid Accounts,DISPATCH-01,medium,Vendor advisory
+INTEL-6,Copper Finch,T1190,Exploit Public-Facing Application,MAIL-GW,medium,Vendor advisory

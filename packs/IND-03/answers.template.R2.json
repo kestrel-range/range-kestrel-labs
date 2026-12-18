@@ -1,0 +1,48 @@
+{
+ "priorities": [
+  {
+   "rank": 1,
+   "intel_id": "TODO",
+   "technique": "TODO",
+   "systems": "TODO",
+   "confidence": "TODO",
+   "citation": "TODO"
+  }
+ ],
+ "taskings": [
+  {
+   "id": "TASK-1",
+   "owner": "TODO",
+   "task": "TODO",
+   "due": 0,
+   "citation": "TODO"
+  }
+ ],
+ "collection_gaps": [
+  "TODO"
+ ],
+ "change_triggers": [
+  {
+   "priority_intel_id": "TODO",
+   "trigger": "TODO"
+  }
+ ],
+ "inject_log": [
+  {
+   "inject": "INJ-01",
+   "t_received": 0,
+   "decision": "TODO",
+   "rationale": "TODO",
+   "escalated_to": "TODO",
+   "t_escalated": 0
+  }
+ ],
+ "cop_updates": [
+  {
+   "t": 0,
+   "summary": "TODO"
+  }
+ ],
+ "cop_shared_with_leadership": "TODO",
+ "leadership_brief": "TODO"
+}

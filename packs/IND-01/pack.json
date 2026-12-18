@@ -3,7 +3,10 @@
  "title": "Indigo 01: Foundations",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -93,7 +96,7 @@
    "type": "list",
    "task": "IND-01-T3",
    "row": "C2",
-   "help": "Objects: incident, team (Amber triage / Amber sensor care / Amber exposure handling / Slate incident response / Slate cloud response), priority (1 = first), t (minute), instruction."
+   "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
   },
   {
    "name": "work_product_defects",
@@ -135,7 +138,378 @@
   },
   {
    "id": "IND-01-T3",
-   "name": "Direct Amber and Slate tasks"
+   "name": "Direct front-line and response-bench tasks"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "Incidents": {
+     "cols": [
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Headline",
+       "string"
+      ],
+      [
+       "SuggestedOwnerTeam",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "BusinessImpact1to10",
+       "int"
+      ]
+     ]
+    },
+    "TeamCapacity": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "PeopleOnShift",
+       "int"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "WorkProducts": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "FieldsPresent",
+       "string"
+      ]
+     ]
+    },
+    "WorkProductDetail": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "Observation",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S1",
+     "help": "Incident IDs, highest priority first (business impact decides)."
+    },
+    {
+     "name": "tasking_log",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "C2",
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+    },
+    {
+     "name": "work_product_defects",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S3",
+     "help": "Work product IDs you checked and found defective."
+    },
+    {
+     "name": "cop",
+     "type": "object",
+     "task": "IND-01-T3",
+     "row": "S4",
+     "help": "Common operating picture: object with t and summary strings."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "Five-minute leadership brief, 90 to 260 words, bottom line first."
+    },
+    {
+     "name": "threat_context",
+     "type": "list",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "ATT&CK technique IDs behind the top two incidents."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "Incidents": {
+     "cols": [
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Headline",
+       "string"
+      ],
+      [
+       "SuggestedOwnerTeam",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "BusinessImpact1to10",
+       "int"
+      ]
+     ]
+    },
+    "TeamCapacity": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "PeopleOnShift",
+       "int"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "WorkProducts": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "FieldsPresent",
+       "string"
+      ]
+     ]
+    },
+    "WorkProductDetail": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "Observation",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S1",
+     "help": "Incident IDs, highest priority first (business impact decides)."
+    },
+    {
+     "name": "tasking_log",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "C2",
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+    },
+    {
+     "name": "work_product_defects",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S3",
+     "help": "Work product IDs you checked and found defective."
+    },
+    {
+     "name": "cop",
+     "type": "object",
+     "task": "IND-01-T3",
+     "row": "S4",
+     "help": "Common operating picture: object with t and summary strings."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "Five-minute leadership brief, 90 to 260 words, bottom line first."
+    },
+    {
+     "name": "threat_context",
+     "type": "list",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "ATT&CK technique IDs behind the top two incidents."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "Incidents": {
+     "cols": [
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Headline",
+       "string"
+      ],
+      [
+       "SuggestedOwnerTeam",
+       "string"
+      ],
+      [
+       "Category",
+       "string"
+      ],
+      [
+       "BusinessImpact1to10",
+       "int"
+      ]
+     ]
+    },
+    "TeamCapacity": {
+     "cols": [
+      [
+       "Team",
+       "string"
+      ],
+      [
+       "PeopleOnShift",
+       "int"
+      ],
+      [
+       "Notes",
+       "string"
+      ]
+     ]
+    },
+    "WorkProducts": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "IncidentId",
+       "string"
+      ],
+      [
+       "Kind",
+       "string"
+      ],
+      [
+       "FieldsPresent",
+       "string"
+      ]
+     ]
+    },
+    "WorkProductDetail": {
+     "cols": [
+      [
+       "WorkProductId",
+       "string"
+      ],
+      [
+       "Observation",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priority_order",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S1",
+     "help": "Incident IDs, highest priority first (business impact decides)."
+    },
+    {
+     "name": "tasking_log",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "C2",
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+    },
+    {
+     "name": "work_product_defects",
+     "type": "list",
+     "task": "IND-01-T3",
+     "row": "S3",
+     "help": "Work product IDs you checked and found defective."
+    },
+    {
+     "name": "cop",
+     "type": "object",
+     "task": "IND-01-T3",
+     "row": "S4",
+     "help": "Common operating picture: object with t and summary strings."
+    },
+    {
+     "name": "brief",
+     "type": "text",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "Five-minute leadership brief, 90 to 260 words, bottom line first."
+    },
+    {
+     "name": "threat_context",
+     "type": "list",
+     "task": "IND-01-T2",
+     "row": "C1",
+     "help": "ATT&CK technique IDs behind the top two incidents."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

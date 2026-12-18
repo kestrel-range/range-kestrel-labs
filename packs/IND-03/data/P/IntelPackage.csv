@@ -1,5 +1,5 @@
 IntelId,Adversary,Technique,TechniqueName,TargetSystem,Confidence,Source
-INTEL-1,Slate Wren,T1567,Exfiltration Over Web Service,MAIL-GW,low,Industry partner bulletin
+INTEL-1,Iron Wren,T1567,Exfiltration Over Web Service,MAIL-GW,low,Industry partner bulletin
 INTEL-2,Grey Heron,T1078,Valid Accounts,DISPATCH-02,medium,Peer freight ISAC member report
 INTEL-3,Copper Finch,T1190,Exploit Public-Facing Application,DISPATCH-01,medium,Peer freight ISAC member report
 INTEL-4,Pale Osprey,T1003.001,LSASS Memory,HR-APP,medium,Peer freight ISAC member report

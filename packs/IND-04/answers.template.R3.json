@@ -1,0 +1,45 @@
+{
+ "hypothesis": {
+  "statement": "TODO",
+  "intel_ids": [
+   "TODO"
+  ],
+  "techniques": [
+   "TODO"
+  ],
+  "data_sources": [
+   "TODO"
+  ],
+  "expected_evidence": "TODO",
+  "disproof": "TODO"
+ },
+ "hunt_notebook": [
+  {
+   "step": 1,
+   "table": "TODO",
+   "query": "TODO",
+   "rows_returned": 0,
+   "conclusion": "TODO"
+  }
+ ],
+ "findings_ids": [
+  "TODO"
+ ],
+ "false_positive_notes": "TODO",
+ "repeatable": {
+  "schedule": "TODO",
+  "owner": "TODO",
+  "logic": "TODO",
+  "threshold": "TODO"
+ },
+ "scope": {
+  "hosts": [
+   "TODO"
+  ],
+  "accounts": [
+   "TODO"
+  ],
+  "time_spent_minutes": 0
+ },
+ "findings_report": "TODO"
+}

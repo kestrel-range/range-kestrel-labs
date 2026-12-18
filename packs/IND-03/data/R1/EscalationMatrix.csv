@@ -1,0 +1,7 @@
+EventType,EscalateTo,LimitMinutes
+Sensor or log source failure,Front-line sensor care,20
+Confirmed malicious activity on a server,Response-bench incident response,15
+Executive asks for status,Leadership,10
+Suspicious email reported by staff,Front-line triage,30
+New intelligence relevant to a critical system,IND floor lead review and re-prioritize,30
+Vendor patch notice,Log only,120

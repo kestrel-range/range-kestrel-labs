@@ -2,7 +2,13 @@
 
 KESTREL program, Volume 3 (Indigo). All names, hosts, accounts, addresses and events in this lab are fictional. No real organization data. All times are UTC. Author: Paul Gault.
 
-This lab is **practice** (form P): every check shows met or not met and a hint. Start it with `python3 engine/kr.py start IND-02 --form P`.
+This lab is **practice**. It has one practice form, P, plus three rehearsal sets (R1, R2 and R3, below):
+
+| Form | What it is | Start it with | Your answers file |
+|---|---|---|---|
+| P | The chapter practice scenario | `python3 engine/kr.py start IND-02 --form P` | `work/IND-02/answers.json` |
+
+Form P shows met or not met and a hint for every check, and you can submit as often as you like. Forms R1, R2 and R3 give you fresh data for the timed rehearsals and the practice Final Practical, with no hints (see below).
 
 The graded Final Practicals are part of the Indigo Final Evaluation, which staff run in person. They are not in this repository.
 
@@ -43,7 +49,7 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | S2 | Detection quality | Scored by the grader checks |
 | S3 | Test results recorded | Scored by the grader checks |
 | S4 | Versioning and review | Scored by the grader checks |
-| S5 | Cumulative Amber/Slate quality | Scored by the evaluator in the LMS |
+| S5 | Cumulative front-line and response-bench quality | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
@@ -54,16 +60,28 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-02-T2-P1** (180 min): Build detections and run planted-event tests
 - **IND-02-T2-P2** (180 min): Tune detections that exceed the FP threshold
 - **IND-02-T2-P3** (180 min): Version, review, and hand off a detection set
-- **IND-02-P1** (180 min): Integrated scenario with Amber and Slate tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-02-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-02-P2** (180 min): Timed rehearsal 1: Signal Design
 - **IND-02-P3** (180 min): Coached clinic lab: fix your open defects
 - **IND-02-P4** (180 min): Timed rehearsal 2: Signal Design
 - **IND-02-FP-LAB** (15 min): IND-02 Final Practical: open your lab
 
+## Forms R1, R2 and R3: rehearsals and the practice Final Practical
+
+These three forms are the same kind of case as form P, on data you have not seen: different hosts, accounts, addresses and answers. Use them under Final Practical conditions: on your own, within the time in the book, with no hints. The tool runs them with no hints: `check` shows only which fields are missing, and `submit` shows met or not met for each check, with no feedback text and no hints. The score report still shows the points for each row.
+
+| Form | Use it for | Start it with | Your answers file |
+|---|---|---|---|
+| R1 | Rehearsal 1 | `python3 engine/kr.py start IND-02 --form R1` | `work/IND-02-R1/answers.json` |
+| R2 | Rehearsal 2 | `python3 engine/kr.py start IND-02 --form R2` | `work/IND-02-R2/answers.json` |
+| R3 | Practice Final Practical | `python3 engine/kr.py start IND-02 --form R3` | `work/IND-02-R3/answers.json` |
+
+The answer fields are the ones in the form P table above. Start each form once; `--reset` gives you a clean answers file if you need to begin again.
+
 ## 6. Working in the lab
 
 ```bash
-python3 engine/kr.py start IND-02 --form P   # set up data and an answers file
+python3 engine/kr.py start IND-02 --form P   # set up data and an answers file (or --form R1, R2 or R3)
 python3 engine/kr.py tables                        # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
 python3 engine/kr.py query "<KQL>"                 # KQL in the Kusto emulator (open the KQL workspace)

@@ -1,0 +1,11 @@
+WorkProductId,IncidentId,Kind,FieldsPresent
+WP-C1,INC-C,cloud finding,see detail
+WP-C2,INC-C,cloud finding,see detail
+WP-B1,INC-B,cloud finding,see detail
+WP-B2,INC-B,containment record,see detail
+WP-D1,INC-D,exposure ticket,see detail
+WP-D2,INC-D,cloud finding,see detail
+WP-A1,INC-A,triage record,complete
+WP-A2,INC-A,cloud finding,complete
+WP-E1,INC-E,triage record,see detail
+WP-E2,INC-E,triage record,see detail

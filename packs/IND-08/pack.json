@@ -3,7 +3,10 @@
  "title": "Indigo 08: Leadership Record",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -100,5 +103,229 @@
    "id": "LDR-6",
    "name": "Keep reporting and qualification records"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "EvidenceList": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ],
+      [
+       "Date",
+       "string"
+      ]
+     ]
+    },
+    "LeadershipTasks": {
+     "cols": [
+      [
+       "Task",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ]
+     ]
+    },
+    "EntryStandard": {
+     "cols": [
+      [
+       "Part",
+       "string"
+      ],
+      [
+       "Standard",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "entries",
+     "type": "list",
+     "task": "LDR-1",
+     "row": "C1",
+     "help": "Six objects, one per LDR task: task, situation, action, outcome, evidence_id."
+    },
+    {
+     "name": "evidence_register",
+     "type": "list",
+     "task": "LDR-4",
+     "row": "C2",
+     "help": "Objects: record_id, sha256_first16, date (copy from EvidenceList)."
+    },
+    {
+     "name": "development_plan",
+     "type": "object",
+     "task": "LDR-5",
+     "row": "S4",
+     "help": "Object: person_role, strength, gap, action, review_date."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "EvidenceList": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ],
+      [
+       "Date",
+       "string"
+      ]
+     ]
+    },
+    "LeadershipTasks": {
+     "cols": [
+      [
+       "Task",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ]
+     ]
+    },
+    "EntryStandard": {
+     "cols": [
+      [
+       "Part",
+       "string"
+      ],
+      [
+       "Standard",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "entries",
+     "type": "list",
+     "task": "LDR-1",
+     "row": "C1",
+     "help": "Six objects, one per LDR task: task, situation, action, outcome, evidence_id."
+    },
+    {
+     "name": "evidence_register",
+     "type": "list",
+     "task": "LDR-4",
+     "row": "C2",
+     "help": "Objects: record_id, sha256_first16, date (copy from EvidenceList)."
+    },
+    {
+     "name": "development_plan",
+     "type": "object",
+     "task": "LDR-5",
+     "row": "S4",
+     "help": "Object: person_role, strength, gap, action, review_date."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "EvidenceList": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Sha256First16",
+       "string"
+      ],
+      [
+       "Date",
+       "string"
+      ]
+     ]
+    },
+    "LeadershipTasks": {
+     "cols": [
+      [
+       "Task",
+       "string"
+      ],
+      [
+       "Name",
+       "string"
+      ]
+     ]
+    },
+    "EntryStandard": {
+     "cols": [
+      [
+       "Part",
+       "string"
+      ],
+      [
+       "Standard",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "entries",
+     "type": "list",
+     "task": "LDR-1",
+     "row": "C1",
+     "help": "Six objects, one per LDR task: task, situation, action, outcome, evidence_id."
+    },
+    {
+     "name": "evidence_register",
+     "type": "list",
+     "task": "LDR-4",
+     "row": "C2",
+     "help": "Objects: record_id, sha256_first16, date (copy from EvidenceList)."
+    },
+    {
+     "name": "development_plan",
+     "type": "object",
+     "task": "LDR-5",
+     "row": "S4",
+     "help": "Object: person_role, strength, gap, action, review_date."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

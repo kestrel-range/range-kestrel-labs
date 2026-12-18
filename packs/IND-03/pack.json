@@ -3,7 +3,10 @@
  "title": "Indigo 03: Floor Direction",
  "engine": "python",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -183,5 +186,526 @@
    "id": "IND-03-T2",
    "name": "Direct SOC operations through an extended scenario"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "IntelPackage": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Adversary",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "TechniqueName",
+       "string"
+      ],
+      [
+       "TargetSystem",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CriticalSystems": {
+     "cols": [
+      [
+       "System",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "OutageCostPerHour",
+       "int"
+      ]
+     ]
+    },
+    "DetectionCoverage": {
+     "cols": [
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Coverage",
+       "string"
+      ]
+     ]
+    },
+    "Roster": {
+     "cols": [
+      [
+       "Analyst",
+       "string"
+      ],
+      [
+       "Skill",
+       "string"
+      ]
+     ]
+    },
+    "EscalationMatrix": {
+     "cols": [
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "EscalateTo",
+       "string"
+      ],
+      [
+       "LimitMinutes",
+       "int"
+      ]
+     ]
+    },
+    "Injects": {
+     "cols": [
+      [
+       "InjectId",
+       "string"
+      ],
+      [
+       "MinuteFromShiftStart",
+       "int"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "Message",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priorities",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Ranked list of objects: rank, intel_id, technique, systems, confidence (low/medium/high), citation (the INTEL id)."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Objects: id, owner (from the Roster), task, due (minute), citation (INTEL id)."
+    },
+    {
+     "name": "collection_gaps",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Strings: what you cannot see today and need collected, one per gap."
+    },
+    {
+     "name": "change_triggers",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Objects: priority_intel_id, trigger (what new fact would change this priority)."
+    },
+    {
+     "name": "inject_log",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "C2",
+     "help": "One object per inject: inject, t_received, decision, rationale, escalated_to, t_escalated (minutes from shift start)."
+    },
+    {
+     "name": "cop_updates",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "Objects: t (minute), summary. Common operating picture updates."
+    },
+    {
+     "name": "cop_shared_with_leadership",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "yes or no."
+    },
+    {
+     "name": "leadership_brief",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S5",
+     "help": "BLUF brief, 80 to 250 words: impact, what you decided, what you need from leadership."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "IntelPackage": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Adversary",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "TechniqueName",
+       "string"
+      ],
+      [
+       "TargetSystem",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CriticalSystems": {
+     "cols": [
+      [
+       "System",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "OutageCostPerHour",
+       "int"
+      ]
+     ]
+    },
+    "DetectionCoverage": {
+     "cols": [
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Coverage",
+       "string"
+      ]
+     ]
+    },
+    "Roster": {
+     "cols": [
+      [
+       "Analyst",
+       "string"
+      ],
+      [
+       "Skill",
+       "string"
+      ]
+     ]
+    },
+    "EscalationMatrix": {
+     "cols": [
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "EscalateTo",
+       "string"
+      ],
+      [
+       "LimitMinutes",
+       "int"
+      ]
+     ]
+    },
+    "Injects": {
+     "cols": [
+      [
+       "InjectId",
+       "string"
+      ],
+      [
+       "MinuteFromShiftStart",
+       "int"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "Message",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priorities",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Ranked list of objects: rank, intel_id, technique, systems, confidence (low/medium/high), citation (the INTEL id)."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Objects: id, owner (from the Roster), task, due (minute), citation (INTEL id)."
+    },
+    {
+     "name": "collection_gaps",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Strings: what you cannot see today and need collected, one per gap."
+    },
+    {
+     "name": "change_triggers",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Objects: priority_intel_id, trigger (what new fact would change this priority)."
+    },
+    {
+     "name": "inject_log",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "C2",
+     "help": "One object per inject: inject, t_received, decision, rationale, escalated_to, t_escalated (minutes from shift start)."
+    },
+    {
+     "name": "cop_updates",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "Objects: t (minute), summary. Common operating picture updates."
+    },
+    {
+     "name": "cop_shared_with_leadership",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "yes or no."
+    },
+    {
+     "name": "leadership_brief",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S5",
+     "help": "BLUF brief, 80 to 250 words: impact, what you decided, what you need from leadership."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "IntelPackage": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Adversary",
+       "string"
+      ],
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "TechniqueName",
+       "string"
+      ],
+      [
+       "TargetSystem",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Source",
+       "string"
+      ]
+     ]
+    },
+    "CriticalSystems": {
+     "cols": [
+      [
+       "System",
+       "string"
+      ],
+      [
+       "Function",
+       "string"
+      ],
+      [
+       "OutageCostPerHour",
+       "int"
+      ]
+     ]
+    },
+    "DetectionCoverage": {
+     "cols": [
+      [
+       "Technique",
+       "string"
+      ],
+      [
+       "Coverage",
+       "string"
+      ]
+     ]
+    },
+    "Roster": {
+     "cols": [
+      [
+       "Analyst",
+       "string"
+      ],
+      [
+       "Skill",
+       "string"
+      ]
+     ]
+    },
+    "EscalationMatrix": {
+     "cols": [
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "EscalateTo",
+       "string"
+      ],
+      [
+       "LimitMinutes",
+       "int"
+      ]
+     ]
+    },
+    "Injects": {
+     "cols": [
+      [
+       "InjectId",
+       "string"
+      ],
+      [
+       "MinuteFromShiftStart",
+       "int"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "Message",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "priorities",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Ranked list of objects: rank, intel_id, technique, systems, confidence (low/medium/high), citation (the INTEL id)."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "C1",
+     "help": "Objects: id, owner (from the Roster), task, due (minute), citation (INTEL id)."
+    },
+    {
+     "name": "collection_gaps",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Strings: what you cannot see today and need collected, one per gap."
+    },
+    {
+     "name": "change_triggers",
+     "type": "list",
+     "task": "IND-03-T1",
+     "row": "S1",
+     "help": "Objects: priority_intel_id, trigger (what new fact would change this priority)."
+    },
+    {
+     "name": "inject_log",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "C2",
+     "help": "One object per inject: inject, t_received, decision, rationale, escalated_to, t_escalated (minutes from shift start)."
+    },
+    {
+     "name": "cop_updates",
+     "type": "list",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "Objects: t (minute), summary. Common operating picture updates."
+    },
+    {
+     "name": "cop_shared_with_leadership",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S4",
+     "help": "yes or no."
+    },
+    {
+     "name": "leadership_brief",
+     "type": "text",
+     "task": "IND-03-T2",
+     "row": "S5",
+     "help": "BLUF brief, 80 to 250 words: impact, what you decided, what you need from leadership."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

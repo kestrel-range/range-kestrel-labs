@@ -3,7 +3,10 @@
  "title": "Indigo 04: Hypothesis Studio",
  "engine": "kusto",
  "forms": [
-  "P"
+  "P",
+  "R1",
+  "R2",
+  "R3"
  ],
  "practice_only": true,
  "tables": {
@@ -168,5 +171,481 @@
    "id": "IND-04-T2",
    "name": "Execute and document hunts"
   }
- ]
+ ],
+ "form_meta": {
+  "R1": {
+   "title": "Rehearsal 1",
+   "tables": {
+    "DeviceProcessEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "FileName",
+       "string"
+      ],
+      [
+       "ProcessCommandLine",
+       "string"
+      ],
+      [
+       "InitiatingProcessFileName",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "AppDisplayName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    },
+    "IntelReports": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Technique1",
+       "string"
+      ],
+      [
+       "Technique2",
+       "string"
+      ]
+     ]
+    },
+    "ExposureReports": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Finding",
+       "string"
+      ],
+      [
+       "Scope",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hypothesis",
+     "type": "object",
+     "task": "IND-04-T1",
+     "row": "C1",
+     "help": "Object: statement, intel_ids (list), techniques (list of ATT&CK IDs), data_sources (list of tables), expected_evidence, disproof (what result would reject it)."
+    },
+    {
+     "name": "hunt_notebook",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "One object per query: step, table, query, rows_returned, conclusion."
+    },
+    {
+     "name": "findings_ids",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "ReportIds of the events you judge malicious."
+    },
+    {
+     "name": "false_positive_notes",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Why lookalike activity (for example certutil used by IT) was ruled out."
+    },
+    {
+     "name": "repeatable",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Object: schedule, owner, logic (the query or rule to repeat the hunt), threshold."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S4",
+     "help": "Object: hosts (list), accounts (list), time_spent_minutes (number)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S2",
+     "help": "Short report: what you found, scope, confidence, recommended actions (60+ words)."
+    }
+   ],
+   "template": "answers.template.R1.json",
+   "no_hints": true
+  },
+  "R2": {
+   "title": "Rehearsal 2",
+   "tables": {
+    "DeviceProcessEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "FileName",
+       "string"
+      ],
+      [
+       "ProcessCommandLine",
+       "string"
+      ],
+      [
+       "InitiatingProcessFileName",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "AppDisplayName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    },
+    "IntelReports": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Technique1",
+       "string"
+      ],
+      [
+       "Technique2",
+       "string"
+      ]
+     ]
+    },
+    "ExposureReports": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Finding",
+       "string"
+      ],
+      [
+       "Scope",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hypothesis",
+     "type": "object",
+     "task": "IND-04-T1",
+     "row": "C1",
+     "help": "Object: statement, intel_ids (list), techniques (list of ATT&CK IDs), data_sources (list of tables), expected_evidence, disproof (what result would reject it)."
+    },
+    {
+     "name": "hunt_notebook",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "One object per query: step, table, query, rows_returned, conclusion."
+    },
+    {
+     "name": "findings_ids",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "ReportIds of the events you judge malicious."
+    },
+    {
+     "name": "false_positive_notes",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Why lookalike activity (for example certutil used by IT) was ruled out."
+    },
+    {
+     "name": "repeatable",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Object: schedule, owner, logic (the query or rule to repeat the hunt), threshold."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S4",
+     "help": "Object: hosts (list), accounts (list), time_spent_minutes (number)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S2",
+     "help": "Short report: what you found, scope, confidence, recommended actions (60+ words)."
+    }
+   ],
+   "template": "answers.template.R2.json",
+   "no_hints": true
+  },
+  "R3": {
+   "title": "Practice Final Practical",
+   "tables": {
+    "DeviceProcessEvents": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "DeviceName",
+       "string"
+      ],
+      [
+       "AccountName",
+       "string"
+      ],
+      [
+       "FileName",
+       "string"
+      ],
+      [
+       "ProcessCommandLine",
+       "string"
+      ],
+      [
+       "InitiatingProcessFileName",
+       "string"
+      ]
+     ]
+    },
+    "SigninLogs": {
+     "cols": [
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "ReportId",
+       "string"
+      ],
+      [
+       "UserPrincipalName",
+       "string"
+      ],
+      [
+       "AppDisplayName",
+       "string"
+      ],
+      [
+       "IPAddress",
+       "string"
+      ],
+      [
+       "Location",
+       "string"
+      ],
+      [
+       "ResultType",
+       "int"
+      ]
+     ]
+    },
+    "IntelReports": {
+     "cols": [
+      [
+       "IntelId",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Technique1",
+       "string"
+      ],
+      [
+       "Technique2",
+       "string"
+      ]
+     ]
+    },
+    "ExposureReports": {
+     "cols": [
+      [
+       "ExposureId",
+       "string"
+      ],
+      [
+       "Finding",
+       "string"
+      ],
+      [
+       "Scope",
+       "string"
+      ]
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "hypothesis",
+     "type": "object",
+     "task": "IND-04-T1",
+     "row": "C1",
+     "help": "Object: statement, intel_ids (list), techniques (list of ATT&CK IDs), data_sources (list of tables), expected_evidence, disproof (what result would reject it)."
+    },
+    {
+     "name": "hunt_notebook",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "One object per query: step, table, query, rows_returned, conclusion."
+    },
+    {
+     "name": "findings_ids",
+     "type": "list",
+     "task": "IND-04-T2",
+     "row": "C2",
+     "help": "ReportIds of the events you judge malicious."
+    },
+    {
+     "name": "false_positive_notes",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Why lookalike activity (for example certutil used by IT) was ruled out."
+    },
+    {
+     "name": "repeatable",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S3",
+     "help": "Object: schedule, owner, logic (the query or rule to repeat the hunt), threshold."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "IND-04-T2",
+     "row": "S4",
+     "help": "Object: hosts (list), accounts (list), time_spent_minutes (number)."
+    },
+    {
+     "name": "findings_report",
+     "type": "text",
+     "task": "IND-04-T2",
+     "row": "S2",
+     "help": "Short report: what you found, scope, confidence, recommended actions (60+ words)."
+    }
+   ],
+   "template": "answers.template.R3.json",
+   "no_hints": true
+  }
+ }
 }

@@ -1,0 +1,7 @@
+IntelId,Adversary,Technique,TechniqueName,TargetSystem,Confidence,Source
+INTEL-1,Salt Marten,T1486,Data Encrypted for Impact,FS-01,medium,Industry partner bulletin
+INTEL-2,Iron Wren,T1021.001,Remote Desktop Protocol,VPN-EDGE,high,Peer freight ISAC member report
+INTEL-3,Grey Heron,T1190,Exploit Public-Facing Application,MAIL-GW,medium,Internal hunt lead
+INTEL-4,Copper Finch,T1219,Remote Access Software,FS-01,low,Internal hunt lead
+INTEL-5,Ember Shrike,T1567,Exfiltration Over Web Service,MAIL-GW,medium,Peer freight ISAC member report
+INTEL-6,Pale Osprey,T1003.001,LSASS Memory,DISPATCH-02,low,Vendor advisory
