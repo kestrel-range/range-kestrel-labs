@@ -1,11 +1,11 @@
-AlertId,Summary,Host,User,ThreatIntelMatch
-ALR-01,policy violation on WS-03,WS-04,finley.w,none
-ALR-02,policy violation on WS-12,WS-07,avery.k,match
-ALR-03,repeated failed sign-ins on WS-07,WS-01,devon.r,match
-ALR-04,phishing email on WS-20,WS-20,casey.t,match
-ALR-05,repeated failed sign-ins on WS-16,WS-02,jules.n,match
-ALR-06,malware detection on WS-01,WS-11,devon.r,match
-ALR-07,malware detection on WS-14,WS-04,casey.t,match
-ALR-08,phishing email on WS-07,WS-16,jules.n,none
-ALR-09,phishing email on WS-16,WS-16,jules.n,none
-ALR-10,policy violation on WS-14,WS-15,ellis.p,none
+AlertId,MinuteFromStart,Category,Host,User,SourceIp,Summary,Detail,ThreatIntelMatch,ChangeOrTicket
+ALR-01,4,Brute force,WS-12,s.foster@redwoodsupport.example,198.51.100.122,Brute force alert on WS-12,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-02,9,Phishing,WS-15,a.brooks@redwoodsupport.example,203.0.113.136,Phishing alert on WS-15,Credential-harvest link clicked and password submitted on look-alike page; no change ticket,match,none
+ALR-03,14,Brute force,WS-10,d.patel@redwoodsupport.example,198.51.100.235,Brute force alert on WS-10,38 failed logons in 3 minutes followed by successful interactive sign-in from unfamiliar ASN,match,none
+ALR-04,19,Malware,WS-14,a.brooks@redwoodsupport.example,198.51.100.231,Malware alert on WS-14,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102
+ALR-05,24,Phishing,WS-11,k.rivera@redwoodsupport.example,203.0.113.35,Phishing alert on WS-11,Quarterly awareness simulation email reported by user with no click; campaign SIM-2026-Q4,none,SIM-2026-Q4
+ALR-06,29,Policy,WS-15,s.foster@redwoodsupport.example,203.0.113.90,Policy alert on WS-15,"Approved vulnerability scan from authorized internal scanner; covered by CHG-6105 (Day 1, 07:00 UTC to Day 1, 12:00 UTC)",low_scanner,CHG-6105
+ALR-07,34,Brute force,WS-12,r.ellis@redwoodsupport.example,203.0.113.28,Brute force alert on WS-12,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-08,39,Malware,WS-10,m.chen@redwoodsupport.example,198.51.100.40,Malware alert on WS-10,Unsigned payload executed from %TEMP% and attempted outbound beacon; quarantined only partially,match,none
+ALR-09,44,Policy,WS-10,d.patel@redwoodsupport.example,203.0.113.36,Policy alert on WS-10,Unapproved bulk export of client directory to personal cloud storage; no exception ticket,none,none
+ALR-10,49,Malware,WS-14,a.brooks@redwoodsupport.example,198.51.100.85,Malware alert on WS-14,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102

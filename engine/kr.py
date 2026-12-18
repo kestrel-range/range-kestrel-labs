@@ -10,9 +10,10 @@
                                        Every lab here is practice only. The graded Final Practicals are part of each track's
                                        Final Evaluation, which staff run in person, not this repository.
   kr tables                            tables in your lab data
-  kr selftest                          check the lab tools on this workspace with built-in data (no course data)
-  kr sql "select ..."                  quick SQL over the lab tables (SQLite; works everywhere)
-  kr query "<KQL>" | -f file.kql       KQL in the Kusto emulator (Sentinel-style; needs the KQL workspace)
+  kr selftest [--kql]                  check the lab tools on this workspace with built-in data (no course data)
+  kr sql "select ..." [--full]         quick SQL over the lab tables (SQLite; works everywhere)
+  kr query "<KQL>" | -f file.kql [--full]
+                                       KQL in the Kusto emulator (Sentinel-style; needs the KQL workspace)
   kr check [--no-hints]                preflight: is every answer field filled in and well formed? (--no-hints: status only)
   kr submit --learner USER [--task T] [--no-hints]
                                        send answers to the grader; saves a signed score report in results/.
@@ -46,9 +47,30 @@ def cmd_start(a):
     a.form = a.form.upper()
     if not practice(a.form): sys.exit('Labs in this repository are practice only: use --form P, P2, R1, R2 or R3 where the pack has it (see the lab guide). The graded Final Practicals are part of each track\'s Final Evaluation, not this repository.')
     if a.form not in p['forms']: sys.exit('Forms available: ' + ', '.join(p['forms']))
-    m = meta(p, a.form); d = os.path.join(ROOT, 'work', wname(c, a.form)); os.makedirs(os.path.join(d, 'data'), exist_ok=True)
-    for f in glob.glob(os.path.join(d, 'data', '*.csv')): os.remove(f)   # only this form's tables
-    for f in glob.glob(os.path.join(ROOT, 'packs', c, 'data', a.form, '*.csv')): shutil.copy(f, os.path.join(d, 'data'))
+    m = meta(p, a.form); d = os.path.join(ROOT, 'work', wname(c, a.form)); ddata = os.path.join(d, 'data')
+    os.makedirs(ddata, exist_ok=True)
+    src_dir = os.path.join(ROOT, 'packs', c, 'data', a.form)
+    src_csvs = sorted(glob.glob(os.path.join(src_dir, '*.csv')))
+    pack_names = {os.path.basename(f) for f in src_csvs}
+    # UAT-104: replace only the CSV files supplied by the pack; preserve learner-created files (such as notes.csv).
+    for f in src_csvs:
+        shutil.copy(f, os.path.join(ddata, os.path.basename(f)))
+    extra = sorted(f for f in os.listdir(ddata) if f.endswith('.csv') and f not in pack_names)
+    if a.reset and extra:
+        if sys.stdin.isatty():
+            ans = input(f'Learner-created file(s) in work/{wname(c, a.form)}/data/: {", ".join(extra)}. Remove them? [y/N] ').strip().lower()
+            if ans in ('y', 'yes'):
+                for fn in extra: os.remove(os.path.join(ddata, fn))
+                extra = []
+        if extra:
+            print(f'  (Kept learner-created file(s) in data/: {", ".join(extra)})')
+    # UAT-105: verify every table listed in the pack exists and is readable before reporting ready.
+    expected_tables = list((m.get('tables') or {}).keys())
+    missing = [t for t in expected_tables if not os.path.isfile(os.path.join(ddata, t + '.csv')) or os.path.getsize(os.path.join(ddata, t + '.csv')) == 0]
+    if missing:
+        print(f'Cannot start {c} form {a.form}: missing dataset file(s): {", ".join(t + ".csv" for t in missing)}.', file=sys.stderr)
+        print('Re-clone the repository or ask your instructor for a fresh copy of the pack.', file=sys.stderr)
+        sys.exit(1)
     ap = os.path.join(d, 'answers.json')
     if not os.path.exists(ap) or a.reset: shutil.copy(os.path.join(ROOT, 'packs', c, m['template']), ap)
     os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
@@ -81,12 +103,37 @@ def connect(st):
     for f in sorted(glob.glob(os.path.join(wdir(st), 'data', '*.csv'))):
         load_csv(con, os.path.basename(f)[:-4], f, spec)
     return con
-def show(cols, rows, limit=60):
+def show(cols, rows, limit=60, full=False):
     if not cols: return print('(no rows)')
-    w = [min(48, max([len(str(c))] + [len(str(r[i])) for r in rows[:limit]])) for i, c in enumerate(cols)]
+    shown = rows[:limit]
+    if full:
+        # UAT-113: full untruncated output; switch to readable vertical blocks when wide.
+        widths = [max([len(str(c))] + [len(str(r[i])) for r in shown]) for i, c in enumerate(cols)]
+        if sum(widths) + 3 * max(0, len(cols) - 1) <= 120:
+            print(' | '.join(str(c).ljust(widths[i]) for i, c in enumerate(cols)))
+            for r in shown: print(' | '.join(str(v).ljust(widths[i]) for i, v in enumerate(r)))
+        else:
+            cw = max(len(str(c)) for c in cols)
+            for idx, r in enumerate(shown, 1):
+                print(f'--- row {idx} ---')
+                for c, v in zip(cols, r): print(f'  {str(c).ljust(cw)} : {v}')
+        print(f'({len(rows)} rows)' + (f', first {limit} shown' if len(rows) > limit else ''))
+        return
+    cap = 72
+    truncated = False
+    def clip(v):
+        nonlocal truncated
+        s = str(v)
+        if len(s) > cap:
+            truncated = True
+            return s[:cap - 1] + '…'
+        return s
+    clipped = [[clip(v) for v in r] for r in shown]
+    w = [min(cap, max([len(str(c))] + [len(r[i]) for r in clipped])) for i, c in enumerate(cols)]
     print(' | '.join(str(c).ljust(w[i]) for i, c in enumerate(cols)))
-    for r in rows[:limit]: print(' | '.join(str(v)[:48].ljust(w[i]) for i, v in enumerate(r)))
+    for r in clipped: print(' | '.join(r[i].ljust(w[i]) for i in range(len(cols))))
     print(f'({len(rows)} rows)' + (f', first {limit} shown' if len(rows) > limit else ''))
+    if truncated: print('(some cells truncated with …; re-run with --full to see complete values)')
 def cmd_tables(a):
     st = state(); con = connect(st)
     for (t,) in con.execute("select name from sqlite_master where type='table'"):
@@ -97,7 +144,7 @@ def cmd_sql(a):
     try: cur = con.execute(a.sql)
     except sqlite3.Error as e: print('SQL error:', e, file=sys.stderr); sys.exit(1)
     if cur.description is None: return print('(statement ran; no rows returned)')
-    show([c[0] for c in cur.description], cur.fetchall(), a.limit)
+    show([c[0] for c in cur.description], cur.fetchall(), a.limit, full=getattr(a, 'full', False))
 # ---------- selftest (built-in validation data; no course data, no answers) ----------
 SELFTEST_COLS = [('EventId', 'string'), ('MinuteFromStart', 'int'), ('Score', 'real'), ('TimeGenerated', 'datetime')]
 SELFTEST_ROWS = [['T-01', '4', '1.5', '2026-01-05T08:04:00Z'], ['T-02', '11', '2.5', '2026-01-05T08:11:00Z'], ['T-03', '23', '0.5', '2026-01-05T08:23:00Z'],
@@ -120,14 +167,29 @@ def cmd_selftest(a):
     say(one('select EventId from SelftestEvents order by MinuteFromStart limit 1') == 'T-01', 'number sort: T-01 first')
     say(one('select count(*) from SelftestEvents where Score is null') == 1, 'an empty number cell loads as empty (NULL), not 0')
     say(abs(one('select sum(Score) from SelftestEvents') - 8.5) < 1e-9, 'decimal column adds up: 8.5')
-    try:
-        _post('/v1/rest/mgmt', '.show version', timeout=3); print('  OK      KQL emulator answers on ' + KUSTO)
-    except BaseException:
-        print('  NOTE    KQL emulator not answering on ' + KUSTO + '. In the kql workspace it needs a minute after start; kr sql works meanwhile.')
+    active_kql = False
     if os.path.exists(STATE):
-        st = state(); n = len(glob.glob(os.path.join(wdir(st), 'data', '*.csv')))
+        st = state(); pk = pack(st['code']); active_kql = pk.get('engine') == 'kusto'
+        n = len(glob.glob(os.path.join(wdir(st), 'data', '*.csv')))
         say(n > 0, f'your current lab ({st["code"]} form {st.get("form", "P")}) has {n} data table(s) in work/')
-    if probs: print(f'\n{len(probs)} problem(s). Copy this output and send it to your instructor or the LMS help page.'); sys.exit(1)
+    need_kql = bool(getattr(a, 'kql', False) or active_kql)
+    kql_ok = False
+    try:
+        _post('/v1/rest/mgmt', '.show version', timeout=3); kql_ok = True
+        print('  OK      KQL emulator answers on ' + KUSTO)
+    except BaseException:
+        if need_kql:
+            print('  NOT READY KQL emulator is not answering on ' + KUSTO + '. Wait a minute after the KQL workspace starts and run selftest again.')
+        else:
+            print('  NOTE    KQL emulator is not answering on ' + KUSTO + ' (not needed for SQL-only labs; in a KQL workspace wait a minute after start and retry).')
+    if probs:
+        print(f'\n{len(probs)} problem(s). Copy this output and send it to your instructor or the LMS help page.'); sys.exit(1)
+    if need_kql and not kql_ok:
+        print('\nSQL OK, KQL not ready. Wait a minute after the KQL workspace starts, then re-run: python3 engine/kr.py selftest')
+        sys.exit(1)
+    if not kql_ok:
+        print('\nSQL OK; KQL not ready (only needed for KQL labs).')
+        return
     print('\nAll checks OK. The lab tools work on this workspace.')
 # ---------- KQL (Kusto emulator) ----------
 def _post(path, csl, timeout=120):
@@ -165,7 +227,7 @@ def cmd_query(a):
     csl = '\n'.join(l for l in csl.splitlines() if not l.strip().startswith('//'))
     try: res = kquery(csl)
     except Exception as e: print('KQL error:', e, file=sys.stderr); sys.exit(1)
-    show(*res, limit=a.limit)
+    show(*res, limit=a.limit, full=getattr(a, 'full', False))
 # ---------- check / submit ----------
 def learner_text(s):
     """Terminal wording for grader statuses. The request and the saved report stay as the grader sent them."""
@@ -193,27 +255,37 @@ def learner_view(o):
     if isinstance(o, str): return learner_text(o)
     return o
 def _todo(v): return isinstance(v, str) and v.strip().upper().startswith('TODO')
+def _placeholder(v): return isinstance(v, str) and v.strip().lower() in ('x', 'xx', 'xxx', 'tbd', 'placeholder')
 def _has_todo(t):
     if isinstance(t, dict): return any(_has_todo(x) for x in t.values())
     if isinstance(t, list): return any(_has_todo(x) for x in t)
     return _todo(t)
+def _whole_num(v):
+    if isinstance(v, bool): return False
+    if isinstance(v, int): return True
+    if isinstance(v, float) and v.is_integer(): return True
+    return False
 def _num(v):
     if isinstance(v, bool): return False
     if isinstance(v, (int, float)): return True
-    try: float(str(v).strip()); return True
-    except ValueError: return False
+    return False
 def _generic(v, path, out):
-    """No template shape to compare with: flag any TODO key or value, at any depth."""
+    """No template shape to compare with: flag any TODO, placeholder, or empty value at any depth."""
     if isinstance(v, dict):
+        if not v: out.append(('MISSING', path, 'is empty')); return
         for k, x in v.items():
-            if _todo(k): out.append(('MISSING', f'{path}.{k}', 'is a TODO placeholder'))
+            if _todo(k) or _placeholder(k): out.append(('MISSING', f'{path}.{k}', 'is a placeholder'))
             else: _generic(x, f'{path}.{k}', out)
     elif isinstance(v, list):
+        if not v: out.append(('MISSING', path, 'is an empty list')); return
         for i, x in enumerate(v): _generic(x, f'{path}[{i}]', out)
+    elif v is None or (isinstance(v, str) and not v.strip()):
+        out.append(('MISSING', path, 'is empty'))
     elif _todo(v): out.append(('MISSING', path, 'is still TODO'))
+    elif _placeholder(v): out.append(('MISSING', path, 'is a placeholder'))
 def _walk(v, t, path, out):
     """Compare an answer with its template, all the way down. out gets (kind, path, why); kind is MISSING or TYPE.
-    A template value of TODO must be replaced; prefilled values (settings to correct) may be changed freely."""
+    Empty values (null or blank text), TODOs and placeholders inside nested objects/lists are always flagged."""
     need = _has_todo(t)
     if isinstance(t, dict) and any(_todo(k) for k in t):   # placeholder object {"TODO": "TODO"}: any filled-in object
         if not isinstance(v, dict): return out.append(('MISSING' if v in (None, '', [], {}) else 'TYPE', path, 'should be an object'))
@@ -230,46 +302,117 @@ def _walk(v, t, path, out):
     if isinstance(t, list):
         if not isinstance(v, list): return out.append(('MISSING' if v in (None, '', {}) else 'TYPE', path, 'should be a list'))
         if not v:
-            if need: out.append(('MISSING', path, 'is an empty list'))
+            out.append(('MISSING', path, 'is an empty list'))
             return
         if t:
             for i, x in enumerate(v): _walk(x, t[0], f'{path}[{i}]', out)
         return
     if v is None or (isinstance(v, str) and not v.strip()):
-        if need: out.append(('MISSING', path, 'is empty'))
+        if not (isinstance(t, str) and t == '' and isinstance(v, str)):
+            out.append(('MISSING', path, 'is empty'))
         return
     if _todo(v): return out.append(('MISSING', path, 'is still TODO'))
+    if _placeholder(v): return out.append(('MISSING', path, 'is a placeholder'))
     if isinstance(t, bool):
         if not (isinstance(v, bool) or str(v).strip().lower() in ('true', 'false', 'yes', 'no')): out.append(('TYPE', path, 'should be true or false'))
-    elif isinstance(t, (int, float)):
+    elif isinstance(t, int) and not isinstance(t, bool):
+        if not _whole_num(v): out.append(('TYPE', path, 'should be a whole number (0 or more)'))
+        elif int(v) < 0: out.append(('TYPE', path, 'should be 0 or more'))
+    elif isinstance(t, float):
         if not _num(v): out.append(('TYPE', path, 'should be a number'))
     elif isinstance(t, str):
         if isinstance(v, dict) or isinstance(v, bool): out.append(('TYPE', path, 'should be text'))
         elif isinstance(v, list):
-            if not v or any(isinstance(x, (dict, list)) or x is None or (isinstance(x, str) and (not x.strip() or _todo(x))) for x in v): out.append(('MISSING' if need else 'TYPE', path, 'should be text (or a list of filled-in ids)'))
+            if not v or any(isinstance(x, (dict, list)) or x is None or (isinstance(x, str) and (not x.strip() or _todo(x) or _placeholder(x))) for x in v):
+                out.append(('MISSING' if need else 'TYPE', path, 'should be text (or a list of filled-in ids)'))
 def _rows(st, table):
     f = os.path.join(wdir(st), 'data', table + '.csv')
     if not os.path.exists(f): return 0
     with open(f, newline='') as fh: return max(0, sum(1 for _ in csv.reader(fh)) - 1)
+def _col_values(st, table, col):
+    f = os.path.join(wdir(st), 'data', table + '.csv')
+    if not os.path.exists(f): return []
+    with open(f, newline='') as fh:
+        rd = csv.DictReader(fh)
+        return [str(r.get(col, '')).strip() for r in rd if str(r.get(col, '')).strip()]
+def _norm_verdict(val):
+    s = re.sub(r'[\s_-]+', '_', str(val or '').strip().lower())
+    if s in ('true_positive', 'tp'): return 'tp'
+    if s in ('false_positive', 'fp'): return 'fp'
+    if s in ('inconclusive', 'needs_investigation', 'needs_more_investigation', 'uncertain'): return 'inc'
+    return ''
 def check_answers(st, p, ans):
-    """Preflight for every field: required fields, TODO placeholders, nested objects and lists, types and record counts.
-    Returns [(field, status, [(kind, path, why), ...])]."""
+    """Preflight for every field: required fields, TODO/placeholder values, nested objects/lists, types, record counts, uniqueness and reconciliation.
+    Returns [(name, status, [(kind, path, why), ...], field_meta)]."""
     m = meta(p, st['form']); tp = os.path.join(ROOT, 'packs', st['code'], m['template'])
     tmpl = json.load(open(tp)) if os.path.exists(tp) else {}
     res = []
     for f in m['fields']:
         name = f['name']; v = ans.get(name) if isinstance(ans, dict) else None; out = []
-        if v in (None, '', [], {}) or _todo(v): out.append(('MISSING', name, 'is empty or still TODO'))
-        elif (f['type'] == 'list' and not isinstance(v, list)) or (f['type'] == 'text' and not isinstance(v, str)) or (f['type'] == 'object' and not isinstance(v, dict)):
-            out.append(('TYPE', name, f'should be {"a list" if f["type"] == "list" else "text" if f["type"] == "text" else "an object"}'))
+        ftype = f.get('type', 'text')
+        if ftype == 'number':
+            min_v = int(f.get('min_value', 0))
+            if v is None or (isinstance(v, str) and not v.strip()) or _todo(v):
+                out.append(('MISSING', name, 'is empty or still TODO'))
+            elif not _whole_num(v):
+                out.append(('TYPE', name, f'should be a whole number ({min_v} or more)'))
+            elif int(v) < min_v:
+                out.append(('TYPE', name, f'should be {min_v} or more'))
+        elif v in (None, '', [], {}) or _todo(v) or _placeholder(v):
+            out.append(('MISSING', name, 'is empty or still TODO'))
+        elif (ftype == 'list' and not isinstance(v, list)) or (ftype == 'text' and not isinstance(v, str)) or (ftype == 'object' and not isinstance(v, dict)):
+            out.append(('TYPE', name, f'should be {"a list" if ftype == "list" else "text" if ftype == "text" else "an object"}'))
         else:
             t = tmpl.get(name, v)
-            if f['type'] == 'list' and not isinstance(t, list): t = [t]
+            if ftype == 'list' and not isinstance(t, list): t = [t]
             _walk(v, t if t is not None else v, name, out)
+            if isinstance(v, dict):
+                # UAT-106: verify tables_loaded matches actual tables in the pack
+                if 'tables_loaded' in v and _whole_num(v.get('tables_loaded')):
+                    exp_t = len(m.get('tables') or {})
+                    if exp_t and int(v['tables_loaded']) != exp_t:
+                        out.append(('TYPE', f'{name}.tables_loaded', f'should be {exp_t} (matching the tables loaded)'))
+                # UAT-112: reconcile queue_stats totals and verdicts
+                rec_field = f.get('reconcile_with')
+                if rec_field:
+                    has_inc = ('inconclusive' in v) or (isinstance(t, dict) and 'inconclusive' in t)
+                    req_keys = ['reviewed', 'true_positives', 'false_positives'] + (['inconclusive'] if has_inc else [])
+                    if all(_whole_num(v.get(k)) and int(v[k]) >= 0 for k in req_keys):
+                        rev = int(v['reviewed']); tp_n = int(v['true_positives']); fp_n = int(v['false_positives'])
+                        inc_n = int(v.get('inconclusive', 0)) if has_inc else 0
+                        if tp_n + fp_n + inc_n != rev:
+                            out.append(('TYPE', name, 'totals do not add up to reviewed'))
+                        tri = ans.get(rec_field) if isinstance(ans, dict) else None
+                        if isinstance(tri, list) and tri:
+                            if rev != len(tri):
+                                out.append(('TYPE', f'{name}.reviewed', f'does not match the {len(tri)} record(s) in {rec_field}'))
+                            vcounts = {'tp': 0, 'fp': 0, 'inc': 0}
+                            for r_ in tri:
+                                if isinstance(r_, dict):
+                                    nv = _norm_verdict(r_.get('verdict'))
+                                    if nv: vcounts[nv] += 1
+                            if tp_n != vcounts['tp'] or fp_n != vcounts['fp'] or (has_inc and inc_n != vcounts['inc']):
+                                out.append(('TYPE', name, f'counts do not match the verdicts in {rec_field}'))
             if isinstance(v, list):
-                n = int(f.get('min_items') or 0); src = f.get('per_row_of')
+                n = int(f.get('min_items') or 0); src = f.get('per_row_of'); id_col = f.get('row_id_col'); ukey = f.get('unique_key')
                 if src: n = max(n, _rows(st, src))
-                if n and len(v) < n: out.append(('MISSING', name, f'has {len(v)} record(s); {n} are needed' + (f' (one for each row of {src})' if src else '')))
+                if ukey:
+                    if ukey == '*':
+                        ids = [str(x).strip() for x in v if isinstance(x, (str, int)) and str(x).strip() and not _todo(x) and not _placeholder(x)]
+                    else:
+                        ids = [str(x.get(ukey, '')).strip() for x in v if isinstance(x, dict) and str(x.get(ukey, '')).strip() and not _todo(x.get(ukey)) and not _placeholder(x.get(ukey))]
+                    dups = len(ids) - len(set(ids))
+                    if dups > 0:
+                        out.append(('TYPE', name, f'has {dups} duplicate ID(s); each ID must appear once'))
+                    if src and id_col:
+                        exp_ids = _col_values(st, src, id_col)
+                        if exp_ids:
+                            exp_set = set(exp_ids); got_set = set(ids)
+                            miss_n = len(exp_set - got_set); unk_n = len(got_set - exp_set)
+                            if miss_n > 0: out.append(('MISSING', name, f'is missing {miss_n} assigned ID(s) from {src}'))
+                            if unk_n > 0: out.append(('TYPE', name, f'has {unk_n} unknown ID(s) not in {src}'))
+                if n and len(v) < n:
+                    out.append(('MISSING', name, f'has {len(v)} record(s); {n} are needed' + (f' (one for each row of {src})' if src else '')))
         res.append((name, 'OK' if not out else ('MISSING' if any(k == 'MISSING' for k, _, _ in out) else 'TYPE'), out, f))
     return res
 def cmd_check(a):
@@ -323,9 +466,9 @@ def main():
     s.add_parser('list').set_defaults(f=cmd_list)
     x = s.add_parser('start'); x.add_argument('code'); x.add_argument('--form', default='P'); x.add_argument('--reset', action='store_true'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_start)
     s.add_parser('tables').set_defaults(f=cmd_tables)
-    s.add_parser('selftest').set_defaults(f=cmd_selftest)
-    x = s.add_parser('sql'); x.add_argument('sql'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_sql)
-    x = s.add_parser('query'); x.add_argument('kql', nargs='?'); x.add_argument('-f', '--file'); x.add_argument('--limit', type=int, default=60); x.set_defaults(f=cmd_query)
+    x = s.add_parser('selftest'); x.add_argument('--kql', action='store_true'); x.set_defaults(f=cmd_selftest)
+    x = s.add_parser('sql'); x.add_argument('sql'); x.add_argument('--limit', type=int, default=60); x.add_argument('--full', action='store_true'); x.set_defaults(f=cmd_sql)
+    x = s.add_parser('query'); x.add_argument('kql', nargs='?'); x.add_argument('-f', '--file'); x.add_argument('--limit', type=int, default=60); x.add_argument('--full', action='store_true'); x.set_defaults(f=cmd_query)
     x = s.add_parser('check'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_check)
     x = s.add_parser('submit'); x.add_argument('--learner', required=True); x.add_argument('--task'); x.add_argument('--no-hints', action='store_true'); x.set_defaults(f=cmd_submit)
     a = ap.parse_args(); a.f(a)

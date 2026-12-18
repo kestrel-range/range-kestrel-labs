@@ -11,6 +11,16 @@
    "reason": "TODO"
   }
  ],
+ "retriage": [
+  {
+   "alert": "TODO",
+   "inject_id": "TODO",
+   "technique": "TODO",
+   "initial_verdict": "TODO",
+   "revised_verdict": "TODO",
+   "reason": "TODO"
+  }
+ ],
  "bec_case": {
   "TODO": "TODO"
  },

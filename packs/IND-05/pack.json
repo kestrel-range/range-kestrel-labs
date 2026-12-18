@@ -148,10 +148,11 @@
   },
   {
    "name": "beacon_interval_seconds",
-   "type": "text",
+   "type": "number",
    "task": "IND-05-T1",
    "row": "C1",
-   "help": "Typical seconds between connections (number)."
+   "help": "Typical seconds between connections (number).",
+   "min_value": 0
   },
   {
    "name": "dns_findings",
@@ -341,10 +342,11 @@
     },
     {
      "name": "beacon_interval_seconds",
-     "type": "text",
+     "type": "number",
      "task": "IND-05-T1",
      "row": "C1",
-     "help": "Typical seconds between connections (number)."
+     "help": "Typical seconds between connections (number).",
+     "min_value": 0
     },
     {
      "name": "dns_findings",
@@ -526,10 +528,11 @@
     },
     {
      "name": "beacon_interval_seconds",
-     "type": "text",
+     "type": "number",
      "task": "IND-05-T1",
      "row": "C1",
-     "help": "Typical seconds between connections (number)."
+     "help": "Typical seconds between connections (number).",
+     "min_value": 0
     },
     {
      "name": "dns_findings",
@@ -711,10 +714,11 @@
     },
     {
      "name": "beacon_interval_seconds",
-     "type": "text",
+     "type": "number",
      "task": "IND-05-T1",
      "row": "C1",
-     "help": "Typical seconds between connections (number)."
+     "help": "Typical seconds between connections (number).",
+     "min_value": 0
     },
     {
      "name": "dns_findings",

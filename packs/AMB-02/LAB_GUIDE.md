@@ -18,7 +18,7 @@ Forms P and P2 show met or not met and a hint for every check, and you can submi
 | Book | Exercise | In this lab |
 |---|---|---|
 | 2.1 | Triage a seeded queue with true and false positives | form P; the change-record, stale-record and canary-token steps are in form P2 |
-| 2.2 | Retriage after an intelligence update, including the business-email-compromise chain | form P2 (the BEC chain, forwarding rule and verification route) |
+| 2.2 | Retriage after an intelligence update, including the business-email-compromise chain | form P2 (`ThreatIntelInject` mid-shift update + `retriage` field, plus the BEC chain, forwarding rule and verification route) |
 | 2.3, 2.4 | Timed triage brief, and the brief after an inject | form P (brief) and form P2 (brief on the combined case) |
 | 2.5 | Integrated scenario; its combined case (after Chapter 1K) | form P (the queue) and form P2 (the combined case) |
 | 2.6 | Rubric walk-through | run with your instructor, who hands out the sample work product |
@@ -32,7 +32,7 @@ Steps that need the live cloud lab consoles (Microsoft Sentinel, Defender and En
 
 ### The scenario
 
-Northwind Freight (fictional). A shift-length alert queue (`AlertQueue`, 30 alerts) holds true and false positives. Threat intelligence is in `ThreatIntel` and asset importance in `AssetCriticality`. Triage and enrich every alert, then give leadership a short brief on business impact, scope and the action you recommend.
+Northwind Freight (fictional). A shift-length alert queue (`AlertQueue`, 30 alerts) holds true positives, false positives, and alerts that are inconclusive until more investigation is done. Supporting telemetry is in `AlertEvidence`, threat intelligence is in `ThreatIntel`, and asset importance is in `AssetCriticality`. Do not rely on IP address prefixes; evaluate the telemetry and intelligence together. Triage and enrich every alert, reconcile your queue statistics, then give leadership a short brief on business impact, scope and the action you recommend.
 
 ### Tasks this form covers
 
@@ -45,24 +45,24 @@ Everything goes in `work/AMB-02/answers.json`.
 
 | Field | Task | Row | What goes in it |
 |---|---|---|---|
-| `triage` | AMB-02-T1 | C1 | Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority. |
+| `triage` | AMB-02-T1 | C1 | One record per AlertQueue row: alert, verdict (`true_positive` / `false_positive` / `inconclusive`), actor, enrichment (text citing `AlertEvidence` and `ThreatIntel`), asset_criticality, priority. |
 | `brief` | AMB-02-T2 | C2 | Leadership brief, 50 to 180 words: business impact, scope, recommended action. |
-| `queue_stats` | AMB-02-T1 | S2 | Object: reviewed, true_positives, false_positives, minutes_spent. |
-| `traceability` | AMB-02-T1 | S4 | Objects: alert, evidence (indicator or table row you used). |
+| `queue_stats` | AMB-02-T1 | S2 | Object: `reviewed`, `true_positives`, `false_positives`, `inconclusive`, `minutes_spent` (whole numbers 0 or more; verdicts must add up to `reviewed` and match `triage`). |
+| `traceability` | AMB-02-T1 | S4 | Objects: alert, evidence (indicator or `AlertEvidence` row you used). |
 
 ### What the checks look at
 
 | Row | What it checks |
 |---|---|
-| C1 (critical) | True and false positives separated; enrichment documented (AMB-02-T1) |
+| C1 (critical) | True positives, false positives, and inconclusive alerts separated; enrichment documented (AMB-02-T1) |
 | C2 (critical) | Brief states business impact, scope, and recommended action within time (AMB-02-T2) |
 | S1 | Enrichment quality |
-| S2 | Queue throughput |
+| S2 | Queue throughput and reconciled statistics |
 | S3 | Brief clarity |
 | S4 | Traceability |
-| S5 | Exposure to Slate tasks (scored by your instructor) |
+| S5 | Exposure to incident responder tasks (scored by your instructor) |
 
-**Tips.** Join each alert to ThreatIntel on the source address, then to AssetCriticality on the host. High-confidence matches on critical hosts lead the brief.
+**Tips.** Join `AlertQueue` to `AlertEvidence` on `AlertId`, to `ThreatIntel` on `SourceIp = Indicator`, and to `AssetCriticality` on `Host`. Low-confidence scanner hits do not make a true positive when change records explain the activity; mark genuinely ambiguous alerts `inconclusive`. High-confidence matches on critical hosts lead the brief.
 
 ## Form P2: The payment message and the mailbox takeover
 
@@ -70,15 +70,16 @@ About 120 minutes. Start with `python3 engine/kr.py start AMB-02 --form P2`.
 
 ### The scenario
 
-Northwind Freight (fictional), day 3 morning shift. Twelve alerts are in `AlertQueue`. One of them is a reported message asking accounts payable to change a supplier's bank details before Friday's payment run, and the same mailbox shows a risky sign-in and new mail forwarding from the evening before. Triage and enrich every alert (asset criticality from the CMDB, user context, threat intelligence, related alerts), using the change log to close what is truly benign and rejecting any change record that does not match. Work the payment-message case end to end as one case: read the headers, purge the message, contain the mailbox in order, verify on a number from your own records, hold the payment, check the lab assistant's summary claim by claim, cite the CI, and write first-seen with the clock line. Then give the operations director a brief: 4 minutes, impact, scope and recommended action first.
+Northwind Freight (fictional), Day 3 morning shift. Thirteen alerts are in `AlertQueue`, and a mid-shift intelligence update (`ThreatIntelInject`, released Day 3, 09:30 UTC) arrives with new indicators for Exercise 2.2 retriage. One alert is a reported message asking accounts payable to change a supplier's bank details before the Day 5, 15:00 UTC payment run, and the same mailbox shows a risky sign-in and new mail forwarding from Day 2 evening. Triage and enrich every alert (asset criticality from the CMDB, user context, threat intelligence, related alerts), using the change log to close what is truly benign and rejecting any change record that does not match. When the mid-shift intelligence update arrives, search your closed alerts for the new indicators, reopen any alert the update changes, and record both calls, the ATT&CK technique ID, and your reason in `retriage`. Work the payment-message case end to end as one case: read the headers, purge the message, contain the mailbox in order, verify on a number from your own records, hold the payment, check the lab assistant's summary claim by claim, cite the CI, and write first-seen with the clock line. Then give the operations director a brief: 4 minutes, impact, scope and recommended action first.
 
 ### What you hand in
 
-Everything goes in `work/AMB-02-P2/answers.json`. Every evidence entry is a record id from the data (for example a `RecordId`, `CiId` or `ChangeId`), so another analyst can rerun it.
+Everything goes in `work/AMB-02-P2/answers.json`. Every evidence entry is a record id from the data (for example a `RecordId`, `CiId`, `ChangeId` or `InjectId`), so another analyst can rerun it.
 
 | Field | Task | Row | What goes in it |
 |---|---|---|---|
-| `triage` | AMB-02-T1 | C1 | One object per alert: alert (AL-id), verdict (true positive / false positive), criticality, user_context, intel (TI-id or "none"), related (AL-ids or "none"), change (a change id that covers it, or "none"), reason. |
+| `triage` | AMB-02-T1 | C1 | One object per alert: alert (AL-id), verdict (true positive / false positive), criticality, user_context, intel (TI-id, INJ-id or "none"), related (AL-ids or "none"), change (a change id that covers it, or "none"), reason. |
+| `retriage` | AMB-02-T1 | C1 | Exercise 2.2 retriage after `ThreatIntelInject`: objects with alert (AL-id), inject_id (INJ-id), technique (ATT&CK ID), initial_verdict, revised_verdict, reason. |
 | `bec_case` | AMB-02-T1 | S1 | Object: lookalike_domain, auth_reading (what the Authentication-Results line does and does not prove), inbox_rule (MA-id), forwarding (MA-id), purge_from (the four message ids), verification_route (who and which number, from your own records), payment_action, escalation. |
 | `containment_steps` | AMB-02-T1 | S2 | Objects in order for the compromised mailbox: step, evidence (record id). |
 | `claim_table` | AMB-02-T1 | S3 | Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id). |
@@ -90,7 +91,7 @@ Everything goes in `work/AMB-02-P2/answers.json`. Every evidence entry is a reco
 
 | Row | What it checks |
 |---|---|
-| C1 (critical) | True and false positives separated; four enrichment fields documented (AMB-02-T1) |
+| C1 (critical) | True and false positives separated; four enrichment fields documented; mid-shift retriage recorded (AMB-02-T1) |
 | C2 (critical) | Brief states impact, scope and recommended action within 4 minutes (AMB-02-T2) |
 | S1 | The payment-message case: headers, purge, verification route, payment hold |
 | S2 | Mailbox containment in order |
@@ -98,7 +99,7 @@ Everything goes in `work/AMB-02-P2/answers.json`. Every evidence entry is a reco
 | S4 | Configuration and change records |
 | S5 | First-seen and the clock line |
 
-**Tips.** `python3 engine/kr.py sql "select RecordId, Timestamp, RecipientEmailAddress, AuthenticationResults from MessageTrace where SenderFromDomain not like '%northwind%'"`. An SPF or DKIM pass is not "safe". The assistant's summary contains three unsupported claims. A change only closes an alert when its window and its CI both match.
+**Tips.** `python3 engine/kr.py sql "select RecordId, Timestamp, RecipientEmailAddress, AuthenticationResults from MessageTrace where SenderFromDomain not like '%northwind%'" --full`. An SPF or DKIM pass on an unaligned relay is not "safe". Query `ThreatIntelInject` and join its `Indicator` against `AlertQueue.SourceIp` for Exercise 2.2 retriage. The assistant's summary contains three unsupported claims. A change only closes an alert when its window and its CI both match.
 
 ## Forms R1, R2 and R3: rehearsals and the practice Final Practical
 
@@ -120,10 +121,11 @@ Each form has two critical rows and five scored rows, the same 95-point shape as
 
 ```bash
 python3 engine/kr.py start AMB-02 --form P     # or --form P2 for the combined case
-python3 engine/kr.py tables                 # what data you have
+python3 engine/kr.py tables                    # what data you have
 python3 engine/kr.py sql "select * from <table> limit 10"
-python3 engine/kr.py query "<KQL>"          # KQL in the Kusto emulator (use the KQL workspace)
-python3 engine/kr.py check                   # preflight your answers
+python3 engine/kr.py sql "select * from AlertEvidence where AlertId='ALR-01'" --full
+python3 engine/kr.py query "<KQL>"             # KQL in the Kusto emulator (use the KQL workspace)
+python3 engine/kr.py check                     # preflight your answers
 python3 engine/kr.py submit --learner <LMS username>
 ```
 

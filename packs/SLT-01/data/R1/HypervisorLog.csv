@@ -1,0 +1,5 @@
+RecordId,TimeGenerated,HypervisorHost,Account,SourceIp,Event,TargetVm,Detail
+HV-001,2026-11-12T08:48:00Z,HV-CORE-02,esxi-ops,10.40.12.18,SSHLoginSuccess,host-mgmt,Root/admin SSH login to hypervisor HV-CORE-02 from STAGE-01 (10.40.12.18) outside maintenance window
+HV-002,2026-11-12T08:52:00Z,HV-CORE-02,esxi-ops,10.40.12.18,DeleteAllSnapshots,"VM-FILE-01, VM-APP-01",All VM snapshots deleted on HV-CORE-02 via esxcli/vim-cmd before datastore encryption attempt
+HV-003,2026-11-12T08:56:00Z,HV-CORE-02,esxi-ops,10.40.12.18,DatastoreEncryptAttempt,ds-prod-01,Unauthorized encryption binary staged in /tmp/esx_crypt on HV-CORE-02
+HV-004,2026-11-12T04:00:00Z,HV-CORE-02,svc-hv-health,10.40.10.5,HealthPoll,host-mgmt,Scheduled hypervisor health check (benign)

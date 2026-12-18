@@ -1,0 +1,4 @@
+Asset,Service,Port,ExposedSince,InInventory,OwnerTeam
+stage-rdp.oakridgeops.example,HTTPS remote management console,443,"Day 1, 05:15 UTC",no,Platform Engineering
+mail.oakridgeops.example,HTTPS webmail,443,"Day 1, 00:00 UTC",yes,Messaging Operations
+portal.oakridgeops.example,HTTPS client portal,443,"Day 1, 00:00 UTC",yes,Customer Engineering

@@ -106,10 +106,11 @@
   },
   {
    "name": "isolation_t",
-   "type": "text",
+   "type": "number",
    "task": "AMB-03-T1",
    "row": "S2",
-   "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+   "help": "Minute you isolated the host (number; the alert fired at minute 0).",
+   "min_value": 0
   }
  ],
  "tasks": [
@@ -568,10 +569,11 @@
     },
     {
      "name": "isolation_t",
-     "type": "text",
+     "type": "number",
      "task": "AMB-03-T1",
      "row": "S2",
-     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+     "help": "Minute you isolated the host (number; the alert fired at minute 0).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R1.json",
@@ -675,10 +677,11 @@
     },
     {
      "name": "isolation_t",
-     "type": "text",
+     "type": "number",
      "task": "AMB-03-T1",
      "row": "S2",
-     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+     "help": "Minute you isolated the host (number; the alert fired at minute 0).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R2.json",
@@ -782,10 +785,11 @@
     },
     {
      "name": "isolation_t",
-     "type": "text",
+     "type": "number",
      "task": "AMB-03-T1",
      "row": "S2",
-     "help": "Minute you isolated the host (number; the alert fired at minute 0)."
+     "help": "Minute you isolated the host (number; the alert fired at minute 0).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R3.json",

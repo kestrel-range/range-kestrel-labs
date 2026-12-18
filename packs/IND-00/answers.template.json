@@ -4,12 +4,12 @@
   "started_form": "TODO",
   "tables_loaded": 0
  },
- "high_severity_count": "TODO",
+ "high_severity_count": null,
  "open_items": [
   "TODO"
  ],
  "top_category": "TODO",
  "query_used": "TODO",
  "placement_reflection": "TODO",
- "minutes_spent": "TODO"
+ "minutes_spent": null
 }

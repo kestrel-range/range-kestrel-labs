@@ -31,6 +31,38 @@
     ]
    ]
   },
+  "AlertEvidence": {
+   "cols": [
+    [
+     "AlertId",
+     "string"
+    ],
+    [
+     "EventTime",
+     "datetime"
+    ],
+    [
+     "EventType",
+     "string"
+    ],
+    [
+     "ProcessOrAction",
+     "string"
+    ],
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ],
+    [
+     "ChangeOrTicket",
+     "string"
+    ]
+   ]
+  },
   "ThreatIntel": {
    "cols": [
     [
@@ -70,7 +102,10 @@
    "type": "list",
    "task": "AMB-02-T1",
    "row": "C1",
-   "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+   "per_row_of": "AlertQueue",
+   "row_id_col": "AlertId",
+   "unique_key": "alert",
+   "help": "One record per AlertQueue row: alert, verdict (true_positive / false_positive / inconclusive), actor, enrichment (text citing AlertEvidence and ThreatIntel), asset_criticality, priority."
   },
   {
    "name": "brief",
@@ -84,14 +119,15 @@
    "type": "object",
    "task": "AMB-02-T1",
    "row": "S2",
-   "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+   "reconcile_with": "triage",
+   "help": "Object: reviewed, true_positives, false_positives, inconclusive, minutes_spent (all whole numbers >= 0; verdicts must sum to reviewed)."
   },
   {
    "name": "traceability",
    "type": "list",
    "task": "AMB-02-T1",
    "row": "S4",
-   "help": "Objects: alert, evidence (indicator or table row you used)."
+   "help": "Objects: alert, evidence (indicator or AlertEvidence row you used)."
   }
  ],
  "tasks": [
@@ -316,6 +352,46 @@
       ]
      ]
     },
+    "ThreatIntelInject": {
+     "cols": [
+      [
+       "InjectId",
+       "string"
+      ],
+      [
+       "ReleasedAt",
+       "string"
+      ],
+      [
+       "Indicator",
+       "string"
+      ],
+      [
+       "Type",
+       "string"
+      ],
+      [
+       "TechniqueId",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ],
+      [
+       "Confidence",
+       "string"
+      ],
+      [
+       "Tlp",
+       "string"
+      ],
+      [
+       "SourceReliability",
+       "string"
+      ]
+     ]
+    },
     "CmdbExtract": {
      "cols": [
       [
@@ -455,7 +531,19 @@
      "type": "list",
      "task": "AMB-02-T1",
      "row": "C1",
-     "help": "One object per alert: alert (AL-id), verdict (true positive / false positive), criticality, user_context, intel (TI-id or \"none\"), related (AL-ids or \"none\"), change (a change id that covers it, or \"none\"), reason."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "RecordId",
+     "unique_key": "alert",
+     "help": "One object per alert: alert (AL-id), verdict (true positive / false positive), criticality, user_context, intel (TI-id, INJ-id or \"none\"), related (AL-ids or \"none\"), change (a change id that covers it, or \"none\"), reason."
+    },
+    {
+     "name": "retriage",
+     "type": "list",
+     "task": "AMB-02-T1",
+     "row": "C1",
+     "min_items": 1,
+     "unique_key": "alert",
+     "help": "Exercise 2.2 retriage after ThreatIntelInject: objects with alert (AL-id), inject_id (INJ-id), technique (ATT&CK ID), initial_verdict, revised_verdict, reason."
     },
     {
      "name": "bec_case",
@@ -476,6 +564,9 @@
      "type": "list",
      "task": "AMB-02-T1",
      "row": "S3",
+     "per_row_of": "AiSummary",
+     "row_id_col": "ClaimId",
+     "unique_key": "claim",
      "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (record id)."
     },
     {
@@ -525,6 +616,38 @@
       ]
      ]
     },
+    "AlertEvidence": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "EventTime",
+       "datetime"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "ProcessOrAction",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
+       "string"
+      ]
+     ]
+    },
     "ThreatIntel": {
      "cols": [
       [
@@ -564,7 +687,10 @@
      "type": "list",
      "task": "AMB-02-T1",
      "row": "C1",
-     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive / false_positive / inconclusive), actor, enrichment (text citing AlertEvidence and ThreatIntel), asset_criticality, priority."
     },
     {
      "name": "brief",
@@ -578,18 +704,18 @@
      "type": "object",
      "task": "AMB-02-T1",
      "row": "S2",
-     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+     "reconcile_with": "triage",
+     "help": "Object: reviewed, true_positives, false_positives, inconclusive, minutes_spent (all whole numbers >= 0; verdicts must sum to reviewed)."
     },
     {
      "name": "traceability",
      "type": "list",
      "task": "AMB-02-T1",
      "row": "S4",
-     "help": "Objects: alert, evidence (indicator or table row you used)."
+     "help": "Objects: alert, evidence (indicator or AlertEvidence row you used)."
     }
    ],
-   "template": "answers.template.R1.json",
-   "no_hints": true
+   "template": "answers.template.R1.json"
   },
   "R2": {
    "title": "Timed rehearsal 2",
@@ -614,6 +740,38 @@
       ]
      ]
     },
+    "AlertEvidence": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "EventTime",
+       "datetime"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "ProcessOrAction",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
+       "string"
+      ]
+     ]
+    },
     "ThreatIntel": {
      "cols": [
       [
@@ -653,7 +811,10 @@
      "type": "list",
      "task": "AMB-02-T1",
      "row": "C1",
-     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive / false_positive / inconclusive), actor, enrichment (text citing AlertEvidence and ThreatIntel), asset_criticality, priority."
     },
     {
      "name": "brief",
@@ -667,21 +828,21 @@
      "type": "object",
      "task": "AMB-02-T1",
      "row": "S2",
-     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+     "reconcile_with": "triage",
+     "help": "Object: reviewed, true_positives, false_positives, inconclusive, minutes_spent (all whole numbers >= 0; verdicts must sum to reviewed)."
     },
     {
      "name": "traceability",
      "type": "list",
      "task": "AMB-02-T1",
      "row": "S4",
-     "help": "Objects: alert, evidence (indicator or table row you used)."
+     "help": "Objects: alert, evidence (indicator or AlertEvidence row you used)."
     }
    ],
-   "template": "answers.template.R2.json",
-   "no_hints": true
+   "template": "answers.template.R2.json"
   },
   "R3": {
-   "title": "The practice Final Practical",
+   "title": "Practice Final Practical",
    "tables": {
     "AlertQueue": {
      "cols": [
@@ -703,6 +864,38 @@
       ]
      ]
     },
+    "AlertEvidence": {
+     "cols": [
+      [
+       "AlertId",
+       "string"
+      ],
+      [
+       "EventTime",
+       "datetime"
+      ],
+      [
+       "EventType",
+       "string"
+      ],
+      [
+       "ProcessOrAction",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
+       "string"
+      ]
+     ]
+    },
     "ThreatIntel": {
      "cols": [
       [
@@ -742,7 +935,10 @@
      "type": "list",
      "task": "AMB-02-T1",
      "row": "C1",
-     "help": "Per alert: alert, verdict (true_positive/false_positive), actor, enrichment (text), asset_criticality, priority."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive / false_positive / inconclusive), actor, enrichment (text citing AlertEvidence and ThreatIntel), asset_criticality, priority."
     },
     {
      "name": "brief",
@@ -756,18 +952,18 @@
      "type": "object",
      "task": "AMB-02-T1",
      "row": "S2",
-     "help": "Object: reviewed, true_positives, false_positives, minutes_spent."
+     "reconcile_with": "triage",
+     "help": "Object: reviewed, true_positives, false_positives, inconclusive, minutes_spent (all whole numbers >= 0; verdicts must sum to reviewed)."
     },
     {
      "name": "traceability",
      "type": "list",
      "task": "AMB-02-T1",
      "row": "S4",
-     "help": "Objects: alert, evidence (indicator or table row you used)."
+     "help": "Objects: alert, evidence (indicator or AlertEvidence row you used)."
     }
    ],
-   "template": "answers.template.R3.json",
-   "no_hints": true
+   "template": "answers.template.R3.json"
   }
  }
 }

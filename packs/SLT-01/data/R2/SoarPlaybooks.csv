@@ -1,0 +1,5 @@
+PlaybookId,Name,Scope,RequiresApproval,CheckStandard
+PB-01,Isolate compromised endpoints,"EDR host isolation for STAGE-01, FILE-01, APP-01",no,Confirm isolated=true in EDR console for all three hosts
+PB-02,Revoke cloud identity and lock backup vault,"Disable svc-sync-or, revoke active tokens, re-enable soft-delete on vault-or-prod",no,"Confirm account disabled, 0 active sessions, soft-delete enabled"
+PB-03,Isolate hypervisor management plane,"Block SSH/management access to HV-HOST-03 from production VLAN, rotate hv-maint credential, kill rogue process",yes (infra lead),"Confirm SSH disabled on HV-HOST-03, rogue process terminated, management VLAN restricted"
+PB-04,Remediate degraded EDR sensor and exposed service,Restart/reinstall EDR-SQL-02 on SQL-02 and restrict stage-rdp.oakridgeops.example,no,Confirm EDR-SQL-02 heartbeat < 5 min and stage-rdp.oakridgeops.example unreachable externally

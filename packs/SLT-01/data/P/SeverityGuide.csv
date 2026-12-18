@@ -1,7 +1,8 @@
-Category,IfConfirmed,Severity
-Phishing,credentials entered,High
-Phishing,no interaction,Low
-Brute force,success after failures,High
-Brute force,no success,Low
-Malware,executed,High
-Policy,any,Low
+Category,IfConfirmed,Severity,EscalationPath
+Phishing,credentials entered or link interaction,High,Escalate to incident response and reset session
+Phishing,no interaction or simulation,Low,Close with verification note
+Brute force,success after repeated failures,High,Escalate to incident response and revoke tokens
+Brute force,no external success,Low,Close with service desk confirmation
+Malware,unsigned payload executed,High,Isolate host and escalate to incident response
+Malware,signed update in approved change window,Low,Close citing change record
+Policy,unapproved external data export,Low,Log policy ticket and notify data owner

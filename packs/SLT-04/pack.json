@@ -128,10 +128,11 @@
   },
   {
    "name": "recheck_findings_count",
-   "type": "text",
+   "type": "number",
    "task": "SLT-04-T2",
    "row": "S4",
-   "help": "Number of findings open after your re-check (0 when clean)."
+   "help": "Number of findings open after your re-check (0 when clean).",
+   "min_value": 0
   }
  ],
  "tasks": [
@@ -266,10 +267,11 @@
     },
     {
      "name": "recheck_findings_count",
-     "type": "text",
+     "type": "number",
      "task": "SLT-04-T2",
      "row": "S4",
-     "help": "Number of findings open after your re-check (0 when clean)."
+     "help": "Number of findings open after your re-check (0 when clean).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R1.json",
@@ -396,10 +398,11 @@
     },
     {
      "name": "recheck_findings_count",
-     "type": "text",
+     "type": "number",
      "task": "SLT-04-T2",
      "row": "S4",
-     "help": "Number of findings open after your re-check (0 when clean)."
+     "help": "Number of findings open after your re-check (0 when clean).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R2.json",
@@ -526,10 +529,11 @@
     },
     {
      "name": "recheck_findings_count",
-     "type": "text",
+     "type": "number",
      "task": "SLT-04-T2",
      "row": "S4",
-     "help": "Number of findings open after your re-check (0 when clean)."
+     "help": "Number of findings open after your re-check (0 when clean).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R3.json",

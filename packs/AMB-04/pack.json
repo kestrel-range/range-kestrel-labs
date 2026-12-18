@@ -162,10 +162,11 @@
   },
   {
    "name": "time_spent_minutes",
-   "type": "text",
+   "type": "number",
    "task": "AMB-04-T3",
    "row": "S4",
-   "help": "Minutes spent (number)."
+   "help": "Minutes spent (number).",
+   "min_value": 0
   }
  ],
  "tasks": [
@@ -626,10 +627,11 @@
     },
     {
      "name": "time_spent_minutes",
-     "type": "text",
+     "type": "number",
      "task": "AMB-04-T3",
      "row": "S4",
-     "help": "Minutes spent (number)."
+     "help": "Minutes spent (number).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R1.json",
@@ -789,10 +791,11 @@
     },
     {
      "name": "time_spent_minutes",
-     "type": "text",
+     "type": "number",
      "task": "AMB-04-T3",
      "row": "S4",
-     "help": "Minutes spent (number)."
+     "help": "Minutes spent (number).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R2.json",
@@ -952,10 +955,11 @@
     },
     {
      "name": "time_spent_minutes",
-     "type": "text",
+     "type": "number",
      "task": "AMB-04-T3",
      "row": "S4",
-     "help": "Minutes spent (number)."
+     "help": "Minutes spent (number).",
+     "min_value": 0
     }
    ],
    "template": "answers.template.R3.json",

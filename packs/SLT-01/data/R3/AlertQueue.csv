@@ -1,11 +1,11 @@
-AlertId,Summary,Host,User,ThreatIntelMatch
-ALR-01,policy violation on WS-06,WS-17,ellis.p,match
-ALR-02,phishing email on WS-14,WS-13,casey.t,none
-ALR-03,malware detection on WS-13,WS-04,avery.k,match
-ALR-04,malware detection on WS-09,WS-05,avery.k,none
-ALR-05,repeated failed sign-ins on WS-16,WS-06,avery.k,none
-ALR-06,phishing email on WS-06,WS-07,harper.l,none
-ALR-07,phishing email on WS-11,WS-03,ellis.p,match
-ALR-08,phishing email on WS-04,WS-06,harper.l,match
-ALR-09,phishing email on WS-16,WS-13,harper.l,none
-ALR-10,malware detection on WS-03,WS-04,avery.k,none
+AlertId,MinuteFromStart,Category,Host,User,SourceIp,Summary,Detail,ThreatIntelMatch,ChangeOrTicket
+ALR-01,4,Phishing,WS-10,r.ellis@pinecrestsupport.example,198.51.100.144,Phishing alert on WS-10,Credential-harvest link clicked and password submitted on look-alike page; no change ticket,match,none
+ALR-02,9,Brute force,WS-12,a.brooks@pinecrestsupport.example,203.0.113.89,Brute force alert on WS-12,38 failed logons in 3 minutes followed by successful interactive sign-in from unfamiliar ASN,match,none
+ALR-03,14,Brute force,WS-15,m.chen@pinecrestsupport.example,203.0.113.132,Brute force alert on WS-15,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-04,19,Malware,WS-10,s.foster@pinecrestsupport.example,198.51.100.183,Malware alert on WS-10,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102
+ALR-05,24,Phishing,WS-15,r.ellis@pinecrestsupport.example,203.0.113.53,Phishing alert on WS-15,Quarterly awareness simulation email reported by user with no click; campaign SIM-2026-Q4,none,SIM-2026-Q4
+ALR-06,29,Malware,WS-12,j.kim@pinecrestsupport.example,203.0.113.119,Malware alert on WS-12,Unsigned payload executed from %TEMP% and attempted outbound beacon; quarantined only partially,match,none
+ALR-07,34,Policy,WS-14,r.ellis@pinecrestsupport.example,198.51.100.21,Policy alert on WS-14,"Approved vulnerability scan from authorized internal scanner; covered by CHG-6105 (Day 1, 07:00 UTC to Day 1, 12:00 UTC)",low_scanner,CHG-6105
+ALR-08,39,Policy,WS-12,d.patel@pinecrestsupport.example,198.51.100.81,Policy alert on WS-12,Unapproved bulk export of client directory to personal cloud storage; no exception ticket,none,none
+ALR-09,44,Brute force,WS-10,t.nguyen@pinecrestsupport.example,203.0.113.72,Brute force alert on WS-10,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-10,49,Malware,WS-15,m.chen@pinecrestsupport.example,198.51.100.188,Malware alert on WS-15,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102

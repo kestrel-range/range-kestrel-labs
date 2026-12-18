@@ -115,7 +115,9 @@
    "task": "AMB-01-T3",
    "row": "C1",
    "help": "One record per EventQueue row: event, category (a Categories name, from the evidence), severity (High/Medium/Low, from the evidence and SeverityAndTimelines), escalation (path), t_notified (minute), summary.",
-   "per_row_of": "EventQueue"
+   "per_row_of": "EventQueue",
+   "row_id_col": "EventId",
+   "unique_key": "event"
   },
   {
    "name": "handoffs",
@@ -137,7 +139,9 @@
    "task": "AMB-01-T3",
    "row": "S3",
    "help": "Every EventId, in the order you worked them.",
-   "per_row_of": "EventQueue"
+   "per_row_of": "EventQueue",
+   "row_id_col": "EventId",
+   "unique_key": "*"
   },
   {
    "name": "handoff_notes",
@@ -484,7 +488,9 @@
      "type": "list",
      "task": "AMB-01-T2",
      "row": "C1",
-     "help": "Objects: record (SI-id), is_user (yes/no), reason (location, device, browser, time). Cover every sign-in on day 3 from 08:45 and the day-2 travel sign-in."
+     "help": "Objects: record (SI-id), is_user (yes/no), reason (location, device, browser, time). Cover every sign-in on day 3 from 08:45 and the day-2 travel sign-in.",
+     "min_items": 4,
+     "unique_key": "record"
     },
     {
      "name": "persistence",
@@ -498,14 +504,18 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "C2",
-     "help": "Objects in the order you would do them: step, time (UTC), evidence (the record id behind it)."
+     "help": "Objects in the order you would do them: step, time (UTC), evidence (the record id behind it).",
+     "min_items": 5
     },
     {
      "name": "claim_table",
      "type": "list",
      "task": "AMB-01-T3",
      "row": "S1",
-     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (a record id from the data)."
+     "help": "Objects: claim (AI-id), mark (supported/unsupported/unknown), evidence (a record id from the data).",
+     "per_row_of": "AiSummary",
+     "row_id_col": "ClaimId",
+     "unique_key": "claim"
     },
     {
      "name": "ci_change",
@@ -533,14 +543,18 @@
      "type": "list",
      "task": "AMB-01-T2",
      "row": "S4",
-     "help": "Objects: finding, technique (ATT&CK ID) for the sign-in, the new method, the new device and the consent."
+     "help": "Objects: finding, technique (ATT&CK ID) for the sign-in, the new method, the new device and the consent.",
+     "min_items": 4,
+     "unique_key": "finding"
     },
     {
      "name": "baseline",
      "type": "list",
      "task": "AMB-01-T3",
      "row": "S5",
-     "help": "Part B. Objects: item, status (met / not met), evidence (record id) for the three baseline items."
+     "help": "Part B. Objects: item, status (met / not met), evidence (record id) for the three baseline items.",
+     "min_items": 3,
+     "unique_key": "item"
     }
    ],
    "template": "answers.template.P2.json"
@@ -559,11 +573,31 @@
        "int"
       ],
       [
-       "Description",
+       "Source",
        "string"
       ],
       [
+       "Asset",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ]
+     ]
+    },
+    "Categories": {
+     "cols": [
+      [
        "Category",
+       "string"
+      ],
+      [
+       "Meaning",
        "string"
       ]
      ]
@@ -579,7 +613,11 @@
        "int"
       ],
       [
-       "Examples",
+       "EscalationPath",
+       "string"
+      ],
+      [
+       "WhenToUse",
        "string"
       ]
      ]
@@ -627,7 +665,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "C1",
-     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "event"
     },
     {
      "name": "handoffs",
@@ -648,7 +689,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "S3",
-     "help": "EventIds in the order you worked them."
+     "help": "EventIds in the order you worked them.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "*"
     },
     {
      "name": "handoff_notes",
@@ -675,11 +719,31 @@
        "int"
       ],
       [
-       "Description",
+       "Source",
        "string"
       ],
       [
+       "Asset",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ]
+     ]
+    },
+    "Categories": {
+     "cols": [
+      [
        "Category",
+       "string"
+      ],
+      [
+       "Meaning",
        "string"
       ]
      ]
@@ -695,7 +759,11 @@
        "int"
       ],
       [
-       "Examples",
+       "EscalationPath",
+       "string"
+      ],
+      [
+       "WhenToUse",
        "string"
       ]
      ]
@@ -743,7 +811,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "C1",
-     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "event"
     },
     {
      "name": "handoffs",
@@ -764,7 +835,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "S3",
-     "help": "EventIds in the order you worked them."
+     "help": "EventIds in the order you worked them.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "*"
     },
     {
      "name": "handoff_notes",
@@ -791,11 +865,31 @@
        "int"
       ],
       [
-       "Description",
+       "Source",
        "string"
       ],
       [
+       "Asset",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Description",
+       "string"
+      ]
+     ]
+    },
+    "Categories": {
+     "cols": [
+      [
        "Category",
+       "string"
+      ],
+      [
+       "Meaning",
        "string"
       ]
      ]
@@ -811,7 +905,11 @@
        "int"
       ],
       [
-       "Examples",
+       "EscalationPath",
+       "string"
+      ],
+      [
+       "WhenToUse",
        "string"
       ]
      ]
@@ -859,7 +957,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "C1",
-     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary."
+     "help": "Per event: event, category, severity (High/Medium/Low), escalation (path), t_notified (minute), summary.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "event"
     },
     {
      "name": "handoffs",
@@ -880,7 +981,10 @@
      "type": "list",
      "task": "AMB-01-T3",
      "row": "S3",
-     "help": "EventIds in the order you worked them."
+     "help": "EventIds in the order you worked them.",
+     "per_row_of": "EventQueue",
+     "row_id_col": "EventId",
+     "unique_key": "*"
     },
     {
      "name": "handoff_notes",

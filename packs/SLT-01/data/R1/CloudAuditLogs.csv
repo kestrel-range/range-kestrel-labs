@@ -1,0 +1,5 @@
+RecordId,TimeGenerated,OperationName,Caller,CallerIpAddress,Resource,Detail
+CL-001,2026-11-12T07:15:00Z,SignIn-ServicePrincipal,svc-archive-cl,203.0.113.112,vault-cl-prod,Unfamiliar external IP authenticated with backup service credential
+CL-002,2026-11-12T07:23:00Z,ListBackupRecoveryPoints,svc-archive-cl,203.0.113.112,vault-cl-prod,Enumerated all recovery points in production backup vault
+CL-003,2026-11-12T08:58:00Z,DisableSoftDelete,svc-archive-cl,203.0.113.112,vault-cl-prod,Attempted to disable soft-delete protection on production backup vault
+CL-004,2026-11-12T05:00:00Z,GetBackupStatus,svc-monitor@cedarlinesupport.example,198.51.100.12,vault-cl-prod,Routine morning health check (benign)

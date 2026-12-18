@@ -1,0 +1,6 @@
+RecordId,TimeGenerated,Host,Account,Process,CommandLine,Detail
+ED-001,2026-11-12T08:25:00Z,STAGE-01,svc-archive-cl,wmic.exe,"wmic /node:FILE-01 process call create ""cmd /c C:\ProgramData\sync_svc.exe""",Lateral movement from STAGE-01 to FILE-01
+ED-002,2026-11-12T08:42:00Z,FILE-01,svc-archive-cl,vssadmin.exe,vssadmin.exe delete shadows /all /quiet,Volume shadow copies deleted on FILE-01 (T1490)
+ED-003,2026-11-12T08:55:00Z,FILE-01,svc-archive-cl,sync_svc.exe,sync_svc.exe --encrypt --ext .clcrypt D:\ClientShares,Mass file encryption in progress (.clcrypt); ransom note README_RECOVER.txt written (T1486)
+ED-004,2026-11-12T08:56:00Z,APP-01,svc-archive-cl,sync_svc.exe,sync_svc.exe --encrypt --ext .clcrypt C:\AppData,Encryption started on APP-01 (.clcrypt)
+ED-005,2026-11-12T07:00:00Z,WS-10,a.brooks@cedarlinesupport.example,outlook.exe,outlook.exe /recycle,Normal mail client launch (benign)

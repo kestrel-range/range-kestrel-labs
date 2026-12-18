@@ -1,11 +1,11 @@
-AlertId,Summary,Host,User,ThreatIntelMatch
-ALR-01,malware detection on WS-20,WS-19,devon.r,match
-ALR-02,policy violation on WS-10,WS-09,jules.n,match
-ALR-03,repeated failed sign-ins on WS-01,WS-17,indy.b,none
-ALR-04,phishing email on WS-13,WS-12,kai.o,match
-ALR-05,policy violation on WS-17,WS-07,devon.r,none
-ALR-06,policy violation on WS-18,WS-14,finley.w,match
-ALR-07,phishing email on WS-02,WS-11,blake.m,match
-ALR-08,repeated failed sign-ins on WS-19,WS-16,lane.d,none
-ALR-09,policy violation on WS-16,WS-13,devon.r,none
-ALR-10,malware detection on WS-17,WS-18,kai.o,none
+AlertId,MinuteFromStart,Category,Host,User,SourceIp,Summary,Detail,ThreatIntelMatch,ChangeOrTicket
+ALR-01,4,Phishing,WS-13,k.rivera@cedarlinesupport.example,203.0.113.86,Phishing alert on WS-13,Credential-harvest link clicked and password submitted on look-alike page; no change ticket,match,none
+ALR-02,9,Brute force,WS-14,k.rivera@cedarlinesupport.example,198.51.100.236,Brute force alert on WS-14,38 failed logons in 3 minutes followed by successful interactive sign-in from unfamiliar ASN,match,none
+ALR-03,14,Brute force,WS-13,a.brooks@cedarlinesupport.example,203.0.113.60,Brute force alert on WS-13,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-04,19,Malware,WS-13,s.foster@cedarlinesupport.example,198.51.100.159,Malware alert on WS-13,Unsigned payload executed from %TEMP% and attempted outbound beacon; quarantined only partially,match,none
+ALR-05,24,Malware,WS-15,r.ellis@cedarlinesupport.example,203.0.113.204,Malware alert on WS-15,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102
+ALR-06,29,Policy,WS-13,m.chen@cedarlinesupport.example,203.0.113.99,Policy alert on WS-13,Unapproved bulk export of client directory to personal cloud storage; no exception ticket,none,none
+ALR-07,34,Phishing,WS-10,r.ellis@cedarlinesupport.example,203.0.113.210,Phishing alert on WS-10,Quarterly awareness simulation email reported by user with no click; campaign SIM-2026-Q4,none,SIM-2026-Q4
+ALR-08,39,Policy,WS-15,s.foster@cedarlinesupport.example,198.51.100.73,Policy alert on WS-15,"Approved vulnerability scan from authorized internal scanner; covered by CHG-6105 (Day 1, 07:00 UTC to Day 1, 12:00 UTC)",low_scanner,CHG-6105
+ALR-09,44,Brute force,WS-13,s.foster@cedarlinesupport.example,198.51.100.163,Brute force alert on WS-13,"User locked out after password change; confirmed via service desk INC-7401, no success from external IP",none,INC-7401
+ALR-10,49,Malware,WS-12,r.ellis@cedarlinesupport.example,198.51.100.185,Malware alert on WS-12,"Scheduled signed security-agent update matched heuristic rule; covered by CHG-6102 (Day 1, 06:00 UTC to Day 1, 10:00 UTC)",none,CHG-6102

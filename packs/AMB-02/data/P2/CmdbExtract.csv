@@ -2,7 +2,7 @@ CiId,Name,Class,BusinessFunction,Owner,Criticality,Notes
 CI-11370,Mailbox finley.w@northwind.example,Mailbox,Corporate services (finance: accounts payable),lane.d@northwind.example,High,Exchange Online; ERP payments
 CI-11800,FS-02 file server,Server,Corporate services (file shares),infra-team@northwind.example,High,Backup vault BV-01
 CI-11810,APP-07 route optimizer,Server,Vehicle dispatch,former.owner@northwind.example,Low,Retired 2026-08-31 (decommissioned)
-CI-11820,WS-37 finance workstation,End-user device,Payroll and human resources,payroll-lead@northwind.example,Medium,none
-CI-11830,WS-46 sales workstation,End-user device,Customer service,sales-lead@northwind.example,Medium,none
+CI-11820,WS-27 finance workstation,End-user device,Payroll and human resources,payroll-lead@northwind.example,Medium,none
+CI-11830,WS-59 sales workstation,End-user device,Customer service,sales-lead@northwind.example,Medium,none
 CI-11050,User account quinn.h@northwind.example,Identity,Vehicle dispatch,identity-team@northwind.example,Medium,Entra ID
 CI-11001,Northwind VPN gateway,Network,All business functions,network-team@northwind.example,Critical,none

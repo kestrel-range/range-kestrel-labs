@@ -1,3 +1,0 @@
-Asset,Service,Port,InInventory
-test-portal.northwind.example,HTTPS admin portal,443,no
-mail.northwind.example,HTTPS,443,yes

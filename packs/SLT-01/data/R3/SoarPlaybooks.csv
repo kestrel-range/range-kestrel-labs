@@ -1,0 +1,5 @@
+PlaybookId,Name,Scope,RequiresApproval,CheckStandard
+PB-01,Isolate compromised endpoints,"EDR host isolation for STAGE-01, FILE-01, APP-01",no,Confirm isolated=true in EDR console for all three hosts
+PB-02,Revoke cloud identity and lock backup vault,"Disable svc-vault-ps, revoke active tokens, re-enable soft-delete on vault-ps-prod",no,"Confirm account disabled, 0 active sessions, soft-delete enabled"
+PB-03,Isolate hypervisor management plane,"Block SSH/management access to HV-ESXI-01 from production VLAN, rotate vsphere-svc credential, kill rogue process",yes (infra lead),"Confirm SSH disabled on HV-ESXI-01, rogue process terminated, management VLAN restricted"
+PB-04,Remediate degraded EDR sensor and exposed service,Restart/reinstall EDR-WEB-05 on WEB-05 and restrict support-console.pinecrestsupport.example,no,Confirm EDR-WEB-05 heartbeat < 5 min and support-console.pinecrestsupport.example unreachable externally

@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,The earliest sign of the intrusion is svc-sync-or signing into vault-or-prod from 203.0.113.193 at 2026-11-12T07:15:00Z.
+AI-2,Volume shadow copies were deleted and files are being encrypted with extension .orlock on FILE-01 and APP-01.
+AI-3,The hypervisor layer (HV-HOST-03) was not accessed and VM snapshots remain intact.
+AI-4,The attacker attempted to disable soft-delete protection on cloud backup vault vault-or-prod.
+AI-5,Only a single workstation is affected; no server or cloud resources are in scope.

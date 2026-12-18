@@ -1,0 +1,6 @@
+ClaimId,Claim
+AI-1,The earliest sign of the intrusion is svc-vault-ps signing into vault-ps-prod from 203.0.113.15 at 2026-11-12T07:15:00Z.
+AI-2,Volume shadow copies were deleted and files are being encrypted with extension .psenc on FILE-01 and APP-01.
+AI-3,The hypervisor layer (HV-ESXI-01) was not accessed and VM snapshots remain intact.
+AI-4,The attacker attempted to disable soft-delete protection on cloud backup vault vault-ps-prod.
+AI-5,Only a single workstation is affected; no server or cloud resources are in scope.

@@ -8,4 +8,4 @@ SI-006,2026-11-17T09:54:00Z,finley.w@northwind.example,198.51.100.61,Lincoln,US,
 SI-007,2026-11-17T11:09:00Z,finley.w@northwind.example,198.51.100.38,Lincoln,US,true,Edge 131.0.0,Microsoft Authenticator (push),0,none
 SI-008,2026-11-17T12:53:00Z,finley.w@northwind.example,198.51.100.89,Lincoln,US,true,Edge 131.0.0,Microsoft Authenticator (push),0,none
 SI-009,2026-11-17T14:00:00Z,finley.w@northwind.example,198.51.100.224,Lincoln,US,true,Edge 131.0.0,Microsoft Authenticator (push),0,none
-SI-010,2026-11-17T17:31:57Z,finley.w@northwind.example,203.0.113.11,Lagos,NG,false,Chrome 119 (unknown build),Previously satisfied,0,high
+SI-010,2026-11-17T17:31:41Z,finley.w@northwind.example,203.0.113.11,Lagos,NG,false,Chrome 119 (unknown build),Previously satisfied,0,high

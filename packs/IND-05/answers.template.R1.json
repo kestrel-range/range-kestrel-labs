@@ -5,7 +5,7 @@
  "beacon_hosts": [
   "TODO"
  ],
- "beacon_interval_seconds": "TODO",
+ "beacon_interval_seconds": null,
  "dns_findings": {
   "domain": "TODO",
   "host": "TODO",

@@ -4,7 +4,8 @@
    "alert": "ALR-01",
    "verdict": "TODO",
    "category": "TODO",
-   "severity": "TODO"
+   "severity": "TODO",
+   "enrichment": "TODO"
   }
  ],
  "exposure_ticket": {
@@ -16,35 +17,47 @@
  "sensor_log": [
   {
    "sensor": "TODO",
+   "host": "TODO",
    "finding": "TODO",
    "action": "TODO"
   }
  ],
+ "handoff_ack": {
+  "received_at": 60,
+  "summary": "TODO",
+  "confirmed": "TODO"
+ },
+ "claim_table": [
+  {
+   "claim": "AI-1",
+   "mark": "TODO",
+   "evidence": "TODO"
+  }
+ ],
  "scope": {
-  "identity": "TODO",
-  "key_id": "TODO",
-  "source_ips": [
+  "hosts": [
    "TODO"
   ],
-  "operations": [
+  "identities": [
    "TODO"
   ],
+  "cloud_resources": [
+   "TODO"
+  ],
+  "hypervisor": "TODO",
   "first_seen": "TODO",
-  "last_seen": "TODO"
+  "last_seen": "TODO",
+  "ransomware_indicator": "TODO"
  },
  "taskings": [
   {
    "task": "TODO",
    "owner": "TODO",
-   "due_minutes": 0,
-   "instruction": "TODO"
+   "due_minutes": 15,
+   "playbook": "TODO",
+   "check_standard": "TODO"
   }
  ],
- "handoff_ack": {
-  "received_at": 0,
-  "summary": "TODO",
-  "confirmed": "TODO"
- },
  "scope_confidence": "TODO",
  "status_to_soc": "TODO"
 }

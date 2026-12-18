@@ -17,7 +17,11 @@
      "string"
     ],
     [
-     "Summary",
+     "MinuteFromStart",
+     "int"
+    ],
+    [
+     "Category",
      "string"
     ],
     [
@@ -29,7 +33,23 @@
      "string"
     ],
     [
+     "SourceIp",
+     "string"
+    ],
+    [
+     "Summary",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ],
+    [
      "ThreatIntelMatch",
+     "string"
+    ],
+    [
+     "ChangeOrTicket",
      "string"
     ]
    ]
@@ -47,11 +67,127 @@
     [
      "Severity",
      "string"
+    ],
+    [
+     "EscalationPath",
+     "string"
     ]
    ]
   },
-  "AzureActivity": {
+  "SensorHealth": {
    "cols": [
+    [
+     "SensorId",
+     "string"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Status",
+     "string"
+    ],
+    [
+     "LastSeenMinutesAgo",
+     "int"
+    ],
+    [
+     "Detail",
+     "string"
+    ]
+   ]
+  },
+  "AsmConsole": {
+   "cols": [
+    [
+     "Asset",
+     "string"
+    ],
+    [
+     "Service",
+     "string"
+    ],
+    [
+     "Port",
+     "int"
+    ],
+    [
+     "ExposedSince",
+     "string"
+    ],
+    [
+     "InInventory",
+     "string"
+    ],
+    [
+     "OwnerTeam",
+     "string"
+    ]
+   ]
+  },
+  "HandoffBrief": {
+   "cols": [
+    [
+     "Field",
+     "string"
+    ],
+    [
+     "Value",
+     "string"
+    ]
+   ]
+  },
+  "AiSummary": {
+   "cols": [
+    [
+     "ClaimId",
+     "string"
+    ],
+    [
+     "Claim",
+     "string"
+    ]
+   ]
+  },
+  "EdrTelemetry": {
+   "cols": [
+    [
+     "RecordId",
+     "string"
+    ],
+    [
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "Host",
+     "string"
+    ],
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "Process",
+     "string"
+    ],
+    [
+     "CommandLine",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
+    ]
+   ]
+  },
+  "CloudAuditLogs": {
+   "cols": [
+    [
+     "RecordId",
+     "string"
+    ],
     [
      "TimeGenerated",
      "datetime"
@@ -69,47 +205,71 @@
      "string"
     ],
     [
-     "Country",
-     "string"
-    ],
-    [
-     "KeyId",
-     "string"
-    ],
-    [
      "Resource",
      "string"
+    ],
+    [
+     "Detail",
+     "string"
     ]
    ]
   },
-  "SensorStatus": {
+  "HypervisorLog": {
    "cols": [
     [
-     "Sensor",
+     "RecordId",
      "string"
     ],
     [
-     "LastSeenMinutesAgo",
-     "int"
+     "TimeGenerated",
+     "datetime"
+    ],
+    [
+     "HypervisorHost",
+     "string"
+    ],
+    [
+     "Account",
+     "string"
+    ],
+    [
+     "SourceIp",
+     "string"
+    ],
+    [
+     "Event",
+     "string"
+    ],
+    [
+     "TargetVm",
+     "string"
+    ],
+    [
+     "Detail",
+     "string"
     ]
    ]
   },
-  "ExposureFeed": {
+  "SoarPlaybooks": {
    "cols": [
     [
-     "Asset",
+     "PlaybookId",
      "string"
     ],
     [
-     "Service",
+     "Name",
      "string"
     ],
     [
-     "Port",
-     "int"
+     "Scope",
+     "string"
     ],
     [
-     "InInventory",
+     "RequiresApproval",
+     "string"
+    ],
+    [
+     "CheckStandard",
      "string"
     ]
    ]
@@ -121,56 +281,71 @@
    "type": "list",
    "task": "SLT-01-T2",
    "row": "C1",
-   "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+   "per_row_of": "AlertQueue",
+   "row_id_col": "AlertId",
+   "unique_key": "alert",
+   "help": "One record per AlertQueue row: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High), enrichment."
   },
   {
    "name": "exposure_ticket",
    "type": "object",
    "task": "SLT-01-T2",
    "row": "S2",
-   "help": "Object: asset, finding, owner_team, severity."
+   "help": "Object: asset, finding, owner_team, severity (route the newly exposed uninventoried service from AsmConsole)."
   },
   {
    "name": "sensor_log",
    "type": "list",
    "task": "SLT-01-T2",
    "row": "S2",
-   "help": "Objects: sensor, finding, action."
-  },
-  {
-   "name": "scope",
-   "type": "object",
-   "task": "SLT-01-T3",
-   "row": "C2",
-   "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
-  },
-  {
-   "name": "taskings",
-   "type": "list",
-   "task": "SLT-01-T3",
-   "row": "S4",
-   "help": "Objects: task, owner, due_minutes, instruction."
+   "min_items": 1,
+   "help": "Objects: sensor, host, finding, action (report the degraded EDR sensor from SensorHealth)."
   },
   {
    "name": "handoff_ack",
    "type": "object",
    "task": "SLT-01-T3",
    "row": "C2",
-   "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+   "help": "Object: received_at (whole number minute <= 75), summary, confirmed (yes/no)."
+  },
+  {
+   "name": "claim_table",
+   "type": "list",
+   "task": "SLT-01-T3",
+   "row": "C2",
+   "per_row_of": "AiSummary",
+   "row_id_col": "ClaimId",
+   "unique_key": "claim",
+   "help": "Check every AiSummary claim before scoping: objects with claim (AI-id), mark (supported/unsupported/unknown), evidence (CL-, ED-, or HV- record id)."
+  },
+  {
+   "name": "scope",
+   "type": "object",
+   "task": "SLT-01-T3",
+   "row": "C2",
+   "help": "Object: hosts (list), identities (list), cloud_resources (list), hypervisor (text naming host and action), first_seen (UTC), last_seen (UTC), ransomware_indicator."
+  },
+  {
+   "name": "taskings",
+   "type": "list",
+   "task": "SLT-01-T3",
+   "row": "S4",
+   "min_items": 3,
+   "help": "Objects: task, owner, due_minutes (whole number), playbook (SOAR PB-id or manual), check_standard (how completion is verified)."
   },
   {
    "name": "scope_confidence",
    "type": "text",
    "task": "SLT-01-T3",
    "row": "S3",
-   "help": "What you know, what you do not, and what would change the scope (30+ words)."
+   "help": "What you know, what is still unknown, and what would change the scope (30+ words)."
   },
   {
    "name": "status_to_soc",
    "type": "text",
    "task": "SLT-01-T3",
    "row": "S5",
-   "help": "Status message to the SOC (30+ words, include next update time)."
+   "help": "Final status to the SOC (30+ words, include earliest-sign time, hypervisor impact, and next update time)."
   }
  ],
  "tasks": [
@@ -198,7 +373,11 @@
        "string"
       ],
       [
-       "Summary",
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Category",
        "string"
       ],
       [
@@ -210,7 +389,23 @@
        "string"
       ],
       [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
        "ThreatIntelMatch",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
        "string"
       ]
      ]
@@ -228,11 +423,127 @@
       [
        "Severity",
        "string"
+      ],
+      [
+       "EscalationPath",
+       "string"
       ]
      ]
     },
-    "AzureActivity": {
+    "SensorHealth": {
      "cols": [
+      [
+       "SensorId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "AsmConsole": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "ExposedSince",
+       "string"
+      ],
+      [
+       "InInventory",
+       "string"
+      ],
+      [
+       "OwnerTeam",
+       "string"
+      ]
+     ]
+    },
+    "HandoffBrief": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    },
+    "EdrTelemetry": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "CommandLine",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "CloudAuditLogs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
       [
        "TimeGenerated",
        "datetime"
@@ -250,47 +561,71 @@
        "string"
       ],
       [
-       "Country",
-       "string"
-      ],
-      [
-       "KeyId",
-       "string"
-      ],
-      [
        "Resource",
        "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "SensorStatus": {
+    "HypervisorLog": {
      "cols": [
       [
-       "Sensor",
+       "RecordId",
        "string"
       ],
       [
-       "LastSeenMinutesAgo",
-       "int"
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "HypervisorHost",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ],
+      [
+       "TargetVm",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "ExposureFeed": {
+    "SoarPlaybooks": {
      "cols": [
       [
-       "Asset",
+       "PlaybookId",
        "string"
       ],
       [
-       "Service",
+       "Name",
        "string"
       ],
       [
-       "Port",
-       "int"
+       "Scope",
+       "string"
       ],
       [
-       "InInventory",
+       "RequiresApproval",
+       "string"
+      ],
+      [
+       "CheckStandard",
        "string"
       ]
      ]
@@ -302,60 +637,74 @@
      "type": "list",
      "task": "SLT-01-T2",
      "row": "C1",
-     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High), enrichment."
     },
     {
      "name": "exposure_ticket",
      "type": "object",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Object: asset, finding, owner_team, severity."
+     "help": "Object: asset, finding, owner_team, severity (route the newly exposed uninventoried service from AsmConsole)."
     },
     {
      "name": "sensor_log",
      "type": "list",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Objects: sensor, finding, action."
-    },
-    {
-     "name": "scope",
-     "type": "object",
-     "task": "SLT-01-T3",
-     "row": "C2",
-     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
-    },
-    {
-     "name": "taskings",
-     "type": "list",
-     "task": "SLT-01-T3",
-     "row": "S4",
-     "help": "Objects: task, owner, due_minutes, instruction."
+     "min_items": 1,
+     "help": "Objects: sensor, host, finding, action (report the degraded EDR sensor from SensorHealth)."
     },
     {
      "name": "handoff_ack",
      "type": "object",
      "task": "SLT-01-T3",
      "row": "C2",
-     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+     "help": "Object: received_at (whole number minute <= 75), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "per_row_of": "AiSummary",
+     "row_id_col": "ClaimId",
+     "unique_key": "claim",
+     "help": "Check every AiSummary claim before scoping: objects with claim (AI-id), mark (supported/unsupported/unknown), evidence (CL-, ED-, or HV- record id)."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: hosts (list), identities (list), cloud_resources (list), hypervisor (text naming host and action), first_seen (UTC), last_seen (UTC), ransomware_indicator."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "min_items": 3,
+     "help": "Objects: task, owner, due_minutes (whole number), playbook (SOAR PB-id or manual), check_standard (how completion is verified)."
     },
     {
      "name": "scope_confidence",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S3",
-     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+     "help": "What you know, what is still unknown, and what would change the scope (30+ words)."
     },
     {
      "name": "status_to_soc",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S5",
-     "help": "Status message to the SOC (30+ words, include next update time)."
+     "help": "Final status to the SOC (30+ words, include earliest-sign time, hypervisor impact, and next update time)."
     }
    ],
-   "template": "answers.template.R1.json",
-   "no_hints": true
+   "template": "answers.template.R1.json"
   },
   "R2": {
    "title": "Timed rehearsal 2",
@@ -367,7 +716,11 @@
        "string"
       ],
       [
-       "Summary",
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Category",
        "string"
       ],
       [
@@ -379,7 +732,23 @@
        "string"
       ],
       [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
        "ThreatIntelMatch",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
        "string"
       ]
      ]
@@ -397,11 +766,127 @@
       [
        "Severity",
        "string"
+      ],
+      [
+       "EscalationPath",
+       "string"
       ]
      ]
     },
-    "AzureActivity": {
+    "SensorHealth": {
      "cols": [
+      [
+       "SensorId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "AsmConsole": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "ExposedSince",
+       "string"
+      ],
+      [
+       "InInventory",
+       "string"
+      ],
+      [
+       "OwnerTeam",
+       "string"
+      ]
+     ]
+    },
+    "HandoffBrief": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    },
+    "EdrTelemetry": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "CommandLine",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "CloudAuditLogs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
       [
        "TimeGenerated",
        "datetime"
@@ -419,47 +904,71 @@
        "string"
       ],
       [
-       "Country",
-       "string"
-      ],
-      [
-       "KeyId",
-       "string"
-      ],
-      [
        "Resource",
        "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "SensorStatus": {
+    "HypervisorLog": {
      "cols": [
       [
-       "Sensor",
+       "RecordId",
        "string"
       ],
       [
-       "LastSeenMinutesAgo",
-       "int"
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "HypervisorHost",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ],
+      [
+       "TargetVm",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "ExposureFeed": {
+    "SoarPlaybooks": {
      "cols": [
       [
-       "Asset",
+       "PlaybookId",
        "string"
       ],
       [
-       "Service",
+       "Name",
        "string"
       ],
       [
-       "Port",
-       "int"
+       "Scope",
+       "string"
       ],
       [
-       "InInventory",
+       "RequiresApproval",
+       "string"
+      ],
+      [
+       "CheckStandard",
        "string"
       ]
      ]
@@ -471,63 +980,77 @@
      "type": "list",
      "task": "SLT-01-T2",
      "row": "C1",
-     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High), enrichment."
     },
     {
      "name": "exposure_ticket",
      "type": "object",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Object: asset, finding, owner_team, severity."
+     "help": "Object: asset, finding, owner_team, severity (route the newly exposed uninventoried service from AsmConsole)."
     },
     {
      "name": "sensor_log",
      "type": "list",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Objects: sensor, finding, action."
-    },
-    {
-     "name": "scope",
-     "type": "object",
-     "task": "SLT-01-T3",
-     "row": "C2",
-     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
-    },
-    {
-     "name": "taskings",
-     "type": "list",
-     "task": "SLT-01-T3",
-     "row": "S4",
-     "help": "Objects: task, owner, due_minutes, instruction."
+     "min_items": 1,
+     "help": "Objects: sensor, host, finding, action (report the degraded EDR sensor from SensorHealth)."
     },
     {
      "name": "handoff_ack",
      "type": "object",
      "task": "SLT-01-T3",
      "row": "C2",
-     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+     "help": "Object: received_at (whole number minute <= 75), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "per_row_of": "AiSummary",
+     "row_id_col": "ClaimId",
+     "unique_key": "claim",
+     "help": "Check every AiSummary claim before scoping: objects with claim (AI-id), mark (supported/unsupported/unknown), evidence (CL-, ED-, or HV- record id)."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: hosts (list), identities (list), cloud_resources (list), hypervisor (text naming host and action), first_seen (UTC), last_seen (UTC), ransomware_indicator."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "min_items": 3,
+     "help": "Objects: task, owner, due_minutes (whole number), playbook (SOAR PB-id or manual), check_standard (how completion is verified)."
     },
     {
      "name": "scope_confidence",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S3",
-     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+     "help": "What you know, what is still unknown, and what would change the scope (30+ words)."
     },
     {
      "name": "status_to_soc",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S5",
-     "help": "Status message to the SOC (30+ words, include next update time)."
+     "help": "Final status to the SOC (30+ words, include earliest-sign time, hypervisor impact, and next update time)."
     }
    ],
-   "template": "answers.template.R2.json",
-   "no_hints": true
+   "template": "answers.template.R2.json"
   },
   "R3": {
-   "title": "The practice Final Practical",
+   "title": "Practice Final Practical",
    "tables": {
     "AlertQueue": {
      "cols": [
@@ -536,7 +1059,11 @@
        "string"
       ],
       [
-       "Summary",
+       "MinuteFromStart",
+       "int"
+      ],
+      [
+       "Category",
        "string"
       ],
       [
@@ -548,7 +1075,23 @@
        "string"
       ],
       [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Summary",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ],
+      [
        "ThreatIntelMatch",
+       "string"
+      ],
+      [
+       "ChangeOrTicket",
        "string"
       ]
      ]
@@ -566,11 +1109,127 @@
       [
        "Severity",
        "string"
+      ],
+      [
+       "EscalationPath",
+       "string"
       ]
      ]
     },
-    "AzureActivity": {
+    "SensorHealth": {
      "cols": [
+      [
+       "SensorId",
+       "string"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Status",
+       "string"
+      ],
+      [
+       "LastSeenMinutesAgo",
+       "int"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "AsmConsole": {
+     "cols": [
+      [
+       "Asset",
+       "string"
+      ],
+      [
+       "Service",
+       "string"
+      ],
+      [
+       "Port",
+       "int"
+      ],
+      [
+       "ExposedSince",
+       "string"
+      ],
+      [
+       "InInventory",
+       "string"
+      ],
+      [
+       "OwnerTeam",
+       "string"
+      ]
+     ]
+    },
+    "HandoffBrief": {
+     "cols": [
+      [
+       "Field",
+       "string"
+      ],
+      [
+       "Value",
+       "string"
+      ]
+     ]
+    },
+    "AiSummary": {
+     "cols": [
+      [
+       "ClaimId",
+       "string"
+      ],
+      [
+       "Claim",
+       "string"
+      ]
+     ]
+    },
+    "EdrTelemetry": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
+      [
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "Host",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "Process",
+       "string"
+      ],
+      [
+       "CommandLine",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
+      ]
+     ]
+    },
+    "CloudAuditLogs": {
+     "cols": [
+      [
+       "RecordId",
+       "string"
+      ],
       [
        "TimeGenerated",
        "datetime"
@@ -588,47 +1247,71 @@
        "string"
       ],
       [
-       "Country",
-       "string"
-      ],
-      [
-       "KeyId",
-       "string"
-      ],
-      [
        "Resource",
        "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "SensorStatus": {
+    "HypervisorLog": {
      "cols": [
       [
-       "Sensor",
+       "RecordId",
        "string"
       ],
       [
-       "LastSeenMinutesAgo",
-       "int"
+       "TimeGenerated",
+       "datetime"
+      ],
+      [
+       "HypervisorHost",
+       "string"
+      ],
+      [
+       "Account",
+       "string"
+      ],
+      [
+       "SourceIp",
+       "string"
+      ],
+      [
+       "Event",
+       "string"
+      ],
+      [
+       "TargetVm",
+       "string"
+      ],
+      [
+       "Detail",
+       "string"
       ]
      ]
     },
-    "ExposureFeed": {
+    "SoarPlaybooks": {
      "cols": [
       [
-       "Asset",
+       "PlaybookId",
        "string"
       ],
       [
-       "Service",
+       "Name",
        "string"
       ],
       [
-       "Port",
-       "int"
+       "Scope",
+       "string"
       ],
       [
-       "InInventory",
+       "RequiresApproval",
+       "string"
+      ],
+      [
+       "CheckStandard",
        "string"
       ]
      ]
@@ -640,60 +1323,74 @@
      "type": "list",
      "task": "SLT-01-T2",
      "row": "C1",
-     "help": "Objects per alert: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High)."
+     "per_row_of": "AlertQueue",
+     "row_id_col": "AlertId",
+     "unique_key": "alert",
+     "help": "One record per AlertQueue row: alert, verdict (true_positive/false_positive), category, severity (Low/Medium/High), enrichment."
     },
     {
      "name": "exposure_ticket",
      "type": "object",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Object: asset, finding, owner_team, severity."
+     "help": "Object: asset, finding, owner_team, severity (route the newly exposed uninventoried service from AsmConsole)."
     },
     {
      "name": "sensor_log",
      "type": "list",
      "task": "SLT-01-T2",
      "row": "S2",
-     "help": "Objects: sensor, finding, action."
-    },
-    {
-     "name": "scope",
-     "type": "object",
-     "task": "SLT-01-T3",
-     "row": "C2",
-     "help": "Object: identity, key_id, source_ips (list), operations (list), first_seen, last_seen."
-    },
-    {
-     "name": "taskings",
-     "type": "list",
-     "task": "SLT-01-T3",
-     "row": "S4",
-     "help": "Objects: task, owner, due_minutes, instruction."
+     "min_items": 1,
+     "help": "Objects: sensor, host, finding, action (report the degraded EDR sensor from SensorHealth)."
     },
     {
      "name": "handoff_ack",
      "type": "object",
      "task": "SLT-01-T3",
      "row": "C2",
-     "help": "Object: received_at (minute), summary, confirmed (yes/no)."
+     "help": "Object: received_at (whole number minute <= 75), summary, confirmed (yes/no)."
+    },
+    {
+     "name": "claim_table",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "per_row_of": "AiSummary",
+     "row_id_col": "ClaimId",
+     "unique_key": "claim",
+     "help": "Check every AiSummary claim before scoping: objects with claim (AI-id), mark (supported/unsupported/unknown), evidence (CL-, ED-, or HV- record id)."
+    },
+    {
+     "name": "scope",
+     "type": "object",
+     "task": "SLT-01-T3",
+     "row": "C2",
+     "help": "Object: hosts (list), identities (list), cloud_resources (list), hypervisor (text naming host and action), first_seen (UTC), last_seen (UTC), ransomware_indicator."
+    },
+    {
+     "name": "taskings",
+     "type": "list",
+     "task": "SLT-01-T3",
+     "row": "S4",
+     "min_items": 3,
+     "help": "Objects: task, owner, due_minutes (whole number), playbook (SOAR PB-id or manual), check_standard (how completion is verified)."
     },
     {
      "name": "scope_confidence",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S3",
-     "help": "What you know, what you do not, and what would change the scope (30+ words)."
+     "help": "What you know, what is still unknown, and what would change the scope (30+ words)."
     },
     {
      "name": "status_to_soc",
      "type": "text",
      "task": "SLT-01-T3",
      "row": "S5",
-     "help": "Status message to the SOC (30+ words, include next update time)."
+     "help": "Final status to the SOC (30+ words, include earliest-sign time, hypervisor impact, and next update time)."
     }
    ],
-   "template": "answers.template.R3.json",
-   "no_hints": true
+   "template": "answers.template.R3.json"
   }
  }
 }

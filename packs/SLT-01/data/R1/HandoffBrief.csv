@@ -1,0 +1,5 @@
+Field,Value
+ArrivedAt,"Day 1, 09:00 UTC (minute 60 of shift)"
+From,Front-line monitoring queue
+Subject,Suspected intrusion on Cedarline Business Services file and application servers (possible ransomware)
+Note,"Review AiSummary carefully: check every claim against CloudAuditLogs, EdrTelemetry, and HypervisorLog before scoping."

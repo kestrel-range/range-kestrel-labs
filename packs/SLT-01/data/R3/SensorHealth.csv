@@ -1,0 +1,6 @@
+SensorId,Host,Status,LastSeenMinutesAgo,Detail
+EDR-WEB-05,WEB-05,Degraded,485,Last heartbeat 485 minutes ago; telemetry queue stalled after agent crash
+EDR-APP-01,APP-01,Healthy,2,Normal telemetry
+EDR-FILE-01,FILE-01,Healthy,1,Normal telemetry
+EDR-STAGE-01,STAGE-01,Healthy,3,Normal telemetry
+EDR-SQL-01,SQL-01,Healthy,2,Normal telemetry

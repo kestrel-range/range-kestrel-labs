@@ -14,6 +14,7 @@
   "reviewed": 0,
   "true_positives": 0,
   "false_positives": 0,
+  "inconclusive": 0,
   "minutes_spent": 0
  },
  "traceability": [

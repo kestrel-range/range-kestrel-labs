@@ -42,10 +42,11 @@
   },
   {
    "name": "high_severity_count",
-   "type": "text",
+   "type": "number",
    "task": "IND-00-T1",
    "row": "C2",
-   "help": "How many items have Severity High."
+   "help": "How many items have Severity High.",
+   "min_value": 0
   },
   {
    "name": "open_items",
@@ -77,10 +78,11 @@
   },
   {
    "name": "minutes_spent",
-   "type": "text",
+   "type": "number",
    "task": "IND-00-T1",
    "row": "S4",
-   "help": "Minutes spent (number)."
+   "help": "Minutes spent (number).",
+   "min_value": 0
   }
  ],
  "tasks": [
