@@ -49,7 +49,7 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | S2 | Detection quality | Scored by the grader checks |
 | S3 | Test results recorded | Scored by the grader checks |
 | S4 | Versioning and review | Scored by the grader checks |
-| S5 | Cumulative front-line and response-bench quality | Scored by the evaluator in the LMS |
+| S5 | Cumulative front-line and incident responders quality | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
@@ -60,7 +60,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-02-T2-P1** (180 min): Build detections and run planted-event tests
 - **IND-02-T2-P2** (180 min): Tune detections that exceed the FP threshold
 - **IND-02-T2-P3** (180 min): Version, review, and hand off a detection set
-- **IND-02-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-02-P1** (180 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-02-P2** (180 min): Timed rehearsal 1: Signal Design
 - **IND-02-P3** (180 min): Coached clinic lab: fix your open defects
 - **IND-02-P4** (180 min): Timed rehearsal 2: Signal Design

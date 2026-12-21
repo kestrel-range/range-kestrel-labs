@@ -22,7 +22,7 @@ Everything goes in `work/IND-00/answers.json`. Each field below belongs to a pri
 
 | Field | Task | Row | What goes in it |
 |---|---|---|---|
-| `tool_check` | IND-00-T1 | C1 | Object: python_version, started_form (P or A), tables_loaded (number of tables kr tables showed). |
+| `tool_check` | IND-00-T1 | C1 | Object: python_version, started_form (P), tables_loaded (number of tables kr tables showed). |
 | `high_severity_count` | IND-00-T1 | C2 | How many items have Severity High. |
 | `open_items` | IND-00-T1 | C2 | Item ids still open. |
 | `top_category` | IND-00-T1 | S1 | The category with the most items. |

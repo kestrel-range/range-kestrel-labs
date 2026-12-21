@@ -1,6 +1,6 @@
 Item,Rule
 In scope,"172.20.2.11, 172.20.2.10, 172.20.2.20"
 Out of scope,"172.20.9.5, 172.20.2.250 (production load balancer and the payroll network)"
-Window,Nov 9 22:00 to Nov 10 02:00 only
+Window,"Day 7, 22:00 UTC to Day 8, 02:00 UTC"
 Prohibited,"No denial of service, no data exfiltration, no social engineering"
 Stop rule,Stop and call the white cell if you touch anything out of scope

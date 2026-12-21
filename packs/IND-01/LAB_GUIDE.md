@@ -14,7 +14,7 @@ The graded Final Practicals are part of the Indigo Final Evaluation, which staff
 
 ## 1. The scenario
 
-Northwind Freight (fictional) is under active intrusion on five fronts (`Incidents`). You lead a role-played team: front-line (triage, sensors, exposure) and response-bench (incident response, cloud). Capacity is in `TeamCapacity`.
+Northwind Freight (fictional) is under active intrusion on five fronts (`Incidents`). You lead a role-played team: front-line (triage, sensors, exposure) and incident responders (incident response, cloud). Capacity is in `TeamCapacity`.
 
 Decide the order by business impact, task each incident to the right team, check the work products that come back (`WorkProducts`, `WorkProductDetail`), keep the common operating picture current and deliver a five-minute brief to leadership.
 
@@ -22,7 +22,7 @@ Decide the order by business impact, task each incident to the right team, check
 
 - **IND-01-T1**: Profile and fit review
 - **IND-01-T2**: Threat-informed analysis and the leadership brief
-- **IND-01-T3**: Direct front-line and response-bench tasks
+- **IND-01-T3**: Direct front-line and incident responders tasks
 
 ## 3. What you hand in
 
@@ -31,7 +31,7 @@ Everything goes in `work/IND-01/answers.json`. Each field below belongs to a pri
 | Field | Task | Row | What goes in it |
 |---|---|---|---|
 | `priority_order` | IND-01-T3 | S1 | Incident IDs, highest priority first (business impact decides). |
-| `tasking_log` | IND-01-T3 | C2 | Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction. |
+| `tasking_log` | IND-01-T3 | C2 | Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Incident Responders incident response / Incident Responders cloud response), priority (1 = first), t (minute), instruction. |
 | `work_product_defects` | IND-01-T3 | S3 | Work product IDs you checked and found defective. |
 | `cop` | IND-01-T3 | S4 | Common operating picture: object with t and summary strings. |
 | `brief` | IND-01-T2 | C1 | Five-minute leadership brief, 90 to 260 words, bottom line first. |
@@ -44,12 +44,12 @@ Critical rows are 25 points each, all or nothing. Scored rows are 0, 3, 6 or 9. 
 | Row | Criterion | Standard |
 |---|---|---|
 | C1 (critical) | Leadership brief meets the IND-01-T2 standard | Brief delivered within the time limit; states operational risk, priorities, and decisions required; every claim consistent with the readiness data. |
-| C2 (critical) | Front-line and response-bench tasks directed to standard (IND-01-T3) | All scenario tasks assigned, prioritized by business impact, and each work product checked and meeting its rubric standard. |
+| C2 (critical) | Front-line and incident responders tasks directed to standard (IND-01-T3) | All scenario tasks assigned, prioritized by business impact, and each work product checked and meeting its rubric standard. |
 | S1 | Prioritization rationale | Scored by the grader checks |
 | S2 | Tasking clarity | Scored by the grader checks |
 | S3 | Verification of work products | Scored by the grader checks |
 | S4 | Common operating picture | Scored by the grader checks |
-| S5 | Front-line and response-bench task quality (cumulative) | Scored by the evaluator in the LMS |
+| S5 | Front-line and incident responders task quality (cumulative) | Scored by the evaluator in the LMS |
 
 ## 5. Practice exercises in the course
 
@@ -57,7 +57,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 
 - **IND-01-T3-P1** (120 min): Cloud lab orientation and SOC toolset walkthrough
 - **IND-01-T2-P1** (150 min): Readiness brief practice: business scenario with readiness data
-- **IND-01-T3-P2** (240 min): Mixed scenario: direct front-line and response-bench tasks
+- **IND-01-T3-P2** (240 min): Mixed scenario: direct front-line and incident responders tasks
 
 ## Forms R1, R2 and R3: rehearsals and the practice Final Practical
 

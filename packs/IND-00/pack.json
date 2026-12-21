@@ -38,7 +38,7 @@
    "type": "object",
    "task": "IND-00-T1",
    "row": "C1",
-   "help": "Object: python_version, started_form (P or A), tables_loaded (number of tables kr tables showed)."
+   "help": "Object: python_version, started_form (P), tables_loaded (number of tables kr tables showed)."
   },
   {
    "name": "high_severity_count",

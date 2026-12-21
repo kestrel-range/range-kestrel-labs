@@ -96,7 +96,7 @@
    "type": "list",
    "task": "IND-01-T3",
    "row": "C2",
-   "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+   "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Incident Responders incident response / Incident Responders cloud response), priority (1 = first), t (minute), instruction."
   },
   {
    "name": "work_product_defects",
@@ -138,7 +138,7 @@
   },
   {
    "id": "IND-01-T3",
-   "name": "Direct front-line and response-bench tasks"
+   "name": "Direct front-line and incident responders tasks"
   }
  ],
  "form_meta": {
@@ -231,7 +231,7 @@
      "type": "list",
      "task": "IND-01-T3",
      "row": "C2",
-     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Incident Responders incident response / Incident Responders cloud response), priority (1 = first), t (minute), instruction."
     },
     {
      "name": "work_product_defects",
@@ -354,7 +354,7 @@
      "type": "list",
      "task": "IND-01-T3",
      "row": "C2",
-     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Incident Responders incident response / Incident Responders cloud response), priority (1 = first), t (minute), instruction."
     },
     {
      "name": "work_product_defects",
@@ -477,7 +477,7 @@
      "type": "list",
      "task": "IND-01-T3",
      "row": "C2",
-     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Response-bench incident response / Response-bench cloud response), priority (1 = first), t (minute), instruction."
+     "help": "Objects: incident, team (Front-line triage / Front-line sensor care / Front-line exposure handling / Incident Responders incident response / Incident Responders cloud response), priority (1 = first), t (minute), instruction."
     },
     {
      "name": "work_product_defects",

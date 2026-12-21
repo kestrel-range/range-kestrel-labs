@@ -63,7 +63,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-03-T2-P2** (150 min): Floor direction with sensor fault and leadership inject
 - **IND-03-T1-P2** (120 min): Update a priorities and taskings document through two intelligence changes
 - **IND-03-T2-P3** (120 min): Take over the floor at a shift change and brief leadership
-- **IND-03-P1** (150 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-03-P1** (150 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-03-P2** (240 min): Timed rehearsal 1: Floor Direction
 - **IND-03-P3** (60 min): Coached clinic lab: fix your open defects
 - **IND-03-P4** (240 min): Timed rehearsal 2: Floor Direction

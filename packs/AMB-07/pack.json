@@ -354,7 +354,7 @@
      "type": "text",
      "task": "AMB-07-T1",
      "row": "S1",
-     "help": "The current federal logging memo, by number."
+     "help": "The current federal logging memo taught in Chapter 7, by number."
     },
     {
      "name": "silent_sensor",

@@ -58,7 +58,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-04-T2-P2** (180 min): Repeatability drill: hand off a hunt notebook
 - **IND-04-T1-P2** (180 min): Build a ranked hunt backlog from an intelligence and exposure package
 - **IND-04-T2-P3** (180 min): Scope planted activity and hand over a repeatable notebook
-- **IND-04-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-04-P1** (180 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-04-P2** (180 min): Timed rehearsal 1: Hypothesis Studio
 - **IND-04-P3** (180 min): Coached clinic lab: fix your open defects
 - **IND-04-P4** (180 min): Timed rehearsal 2: Hypothesis Studio
