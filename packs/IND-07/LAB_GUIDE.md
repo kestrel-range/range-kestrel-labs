@@ -14,7 +14,7 @@ The graded Final Practicals are part of the Indigo Final Evaluation, which staff
 
 ## 1. The scenario
 
-Northwind Freight (fictional). Analysts review too many sign-ins. `Train` has labelled history (Compromised = 1 or 0). `Test` has the same features but no labels; the labels are held by the grader. The current rule (`BaselineRule`) flags 5 or more failed logins. Build a model (scikit-learn is installed, or write your own rule scoring), submit predictions for every `Test` event, report your validation F1 honestly, and write an assessment of where it can and cannot be used.
+Northwind Freight (fictional). Analysts review too many sign-ins. `Train` has labeled history (Compromised = 1 or 0). `Test` has the same features but no labels; the labels are held by the grader. The current rule (`BaselineRule`) flags 5 or more failed logins. Build a model (scikit-learn is installed, or write your own rule scoring), submit predictions for every `Test` event, report your validation F1 honestly, and write an assessment of where it can and cannot be used.
 
 ## 2. Primary training tasks this lab covers
 
@@ -54,8 +54,8 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 
 - **IND-07-T1-P1** (150 min): Train and evaluate against a baseline
 - **IND-07-T2-P1** (150 min): Produce an operational-use assessment
-- **IND-07-P1** (150 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
-- **IND-07-T1-P2** (150 min): Remove leakage, choose a threshold on validation data and analyse the errors
+- **IND-07-P1** (150 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-07-T1-P2** (150 min): Remove leakage, choose a threshold on validation data and analyze the errors
 - **IND-07-T2-P2** (150 min): Assess six weeks of model outputs and write the oversight statement for leadership
 - **IND-07-P2** (180 min): Rubric walk-through: score a sample IND-07 work product
 - **IND-07-P3** (180 min): Timed rehearsal 1: Model Studio

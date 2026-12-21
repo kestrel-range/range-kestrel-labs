@@ -58,7 +58,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-06-T2-P2** (180 min): Pipeline-plus-analysis integrated practice
 - **IND-06-T1-P2** (180 min): Fix a pipeline losing late events, duplicating retries and failing on schema drift
 - **IND-06-T2-P3** (180 min): Answer a leadership question with baselines, a confounder check and supported findings
-- **IND-06-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-06-P1** (180 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-06-P2** (180 min): Timed rehearsal 1: Data Pipelines
 - **IND-06-P3** (180 min): Coached clinic lab: fix your open defects
 - **IND-06-P4** (180 min): Timed rehearsal 2: Data Pipelines

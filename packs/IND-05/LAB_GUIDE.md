@@ -59,7 +59,7 @@ Run these on the practice form (P). `python3 engine/kr.py submit --learner <you>
 - **IND-05-T2-P2** (150 min): Correlate network and endpoint findings into one narrative
 - **IND-05-T1-P2** (150 min): Find and scope a DNS tunnel and a beacon in flow and DNS data
 - **IND-05-T2-P3** (150 min): Identify persistence and lateral movement in EDR telemetry and write the detections
-- **IND-05-P1** (180 min): Integrated scenario with front-line and response-bench tasks (triage, incident response and forensics, cloud, automation, emulation)
+- **IND-05-P1** (180 min): Integrated scenario with front-line and incident responders tasks (triage, incident response and forensics, cloud, automation, emulation)
 - **IND-05-P2** (180 min): Timed rehearsal 1: Trace Analysis
 - **IND-05-P3** (90 min): Coached clinic lab: fix your open defects
 - **IND-05-P4** (180 min): Timed rehearsal 2: Trace Analysis

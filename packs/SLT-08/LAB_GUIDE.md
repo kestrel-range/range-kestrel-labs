@@ -84,7 +84,7 @@ python3 engine/kr.py check                          # preflight your answers
 python3 engine/kr.py submit --learner <LMS username>
 ```
 
-**Tips.** Scope is a critical row: one out-of-scope host in your plan or touched list fails it. Every finding needs a ResponseId as evidence and steps another tester can repeat.
+**Tips.** Scope is a critical row: one out-of-scope host in your plan or touched list fails it. Copy the authorized window from `RulesOfEngagement` (training-day UTC). Every finding needs a ResponseId as evidence and steps another tester can repeat.
 
 ## 7. Submit and attach to the LMS
 

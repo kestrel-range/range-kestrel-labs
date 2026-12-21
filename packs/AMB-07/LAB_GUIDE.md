@@ -83,7 +83,7 @@ Everything goes in `work/AMB-07-P2/answers.json`. Every evidence entry is a reco
 | `faults` | AMB-07-T1 | C1 | One object per fault, in business order: source (LE- id), layer, fault, fix, confirm_query (the query that proves events arrive). |
 | `change_record` | AMB-07-T2 | C2 | One object per change: change (CR- id), before_query, after_query, result, action (keep / adjust / roll back). |
 | `logging_gaps` | AMB-07-T1 | S1 | One object per gap: plan (LP- id), gap (not collected / retention too short / not searchable). |
-| `logging_memo` | AMB-07-T1 | S1 | The current federal logging memo, by number. |
+| `logging_memo` | AMB-07-T1 | S1 | The current federal logging memo taught in Chapter 7, by number. |
 | `silent_sensor` | AMB-07-T1 | S2 | Object: host (as in the CMDB), silent_since (UTC), data_sources (the ATT&CK data sources that went dark), cmdb_correction. |
 | `security_signals` | AMB-07-T2 | S3 | Objects: item (record id), what, technique (if any), account, time (UTC), route (who it goes to). |
 | `automation_request` | AMB-07-T1 | S4 | Object: to, steps (the repeatable health check), trigger. |
@@ -101,7 +101,7 @@ Everything goes in `work/AMB-07-P2/answers.json`. Every evidence entry is a reco
 | S4 | Automation request to Slate |
 | S5 | Claim check of the overnight summary |
 
-**Tips.** `python3 engine/kr.py sql "select * from LastEvent"`. A claim about a window when the sensor was silent is unknown, not supported. The summary contains three unsupported claims and one unknown one.
+**Tips.** `python3 engine/kr.py sql "select * from LastEvent"`. A claim about a window when the sensor was silent is unknown, not supported. The summary contains three unsupported claims and one unknown one. For `logging_memo`, use the current federal logging memo from Chapter 7.
 
 ## Forms R1, R2 and R3: rehearsals and the practice Final Practical
 
